@@ -55,6 +55,40 @@ import * as path from 'path';
  */
 const SPEC_SUBDIR = 'spec';
 
+// Git's repository, index, object store and discovery overrides.
+const gitRepositoryEnv = [
+  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+  'GIT_CEILING_DIRECTORIES',
+  'GIT_COMMON_DIR',
+  'GIT_DIR',
+  'GIT_DISCOVERY_ACROSS_FILESYSTEM',
+  'GIT_GRAFT_FILE',
+  'GIT_IMPLICIT_WORK_TREE',
+  'GIT_INDEX_FILE',
+  'GIT_NAMESPACE',
+  'GIT_NO_REPLACE_OBJECTS',
+  'GIT_OBJECT_DIRECTORY',
+  'GIT_PREFIX',
+  'GIT_REPLACE_REF_BASE',
+  'GIT_SHALLOW_FILE',
+  'GIT_WORK_TREE',
+];
+/** Configure Git for the disposable test repositories, including handler subprocesses. */
+export function isolateTestGit(env) {
+  for (const key of Object.keys(env)) {
+    if (gitRepositoryEnv.includes(key) || key === 'GIT_CONFIG' || key.startsWith('GIT_CONFIG_')) {
+      delete env[key];
+    }
+  }
+  Object.assign(env, {
+    GIT_CONFIG_GLOBAL: os.devNull,
+    GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_COUNT: '1',
+    GIT_CONFIG_KEY_0: 'user.useConfigOnly',
+    GIT_CONFIG_VALUE_0: 'true',
+  });
+}
+
 function git(args, cwd) {
   return execFileSync('git', args, {
     cwd,
@@ -88,6 +122,8 @@ function git(args, cwd) {
  * }>}
  */
 export async function createSRSFixture(opts) {
+  // Direct callers can also create fixtures outside the npm test runner.
+  isolateTestGit(process.env);
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'exsrs-test-'));
   const specRoot = path.join(root, SPEC_SUBDIR);
 

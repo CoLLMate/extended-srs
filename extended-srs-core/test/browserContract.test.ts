@@ -8,6 +8,8 @@ import ts from 'typescript';
 
 const entry = fileURLToPath(new URL('./contracts/browser-consumer.ts', import.meta.url));
 
+// Creating a TypeScript program with the DOM lib can exceed Vitest's default
+// five seconds on a busy CI runner while coverage is collected.
 it('type-checks consumers against the built package with browser types and package exports', () => {
   const program = ts.createProgram([entry], {
     strict: true,
@@ -22,7 +24,7 @@ it('type-checks consumers against the built package with browser types and packa
   expect(errors.map((error) => ts.flattenDiagnosticMessageText(error.messageText, '\n'))).toEqual(
     [],
   );
-});
+}, 30000);
 
 it('bundles and executes the published entry points without Node globals or Node polyfills', async () => {
   const built = await build({

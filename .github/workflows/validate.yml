@@ -35,6 +35,13 @@ jobs:
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: user.useConfigOnly
           GIT_CONFIG_VALUE_0: 'true'
+      - run: npm --prefix mcp-server run test:package
+        env:
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_CONFIG_NOSYSTEM: '1'
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: user.useConfigOnly
+          GIT_CONFIG_VALUE_0: 'true'
       - name: Upload coverage reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

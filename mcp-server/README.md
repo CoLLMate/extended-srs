@@ -55,15 +55,20 @@ npm ci
 npm run build
 npm test
 npm run test:coverage
+npm run test:package
 ```
 
 core は `.npmrc` の `install-links=true` により、リンクではなくビルド済みの内容のコピーとして `node_modules` に入る。core を変更した場合は、core をビルドし直してから、このディレクトリで `npm ci` を再実行する。
 
 `npm pack` で作るパッケージには、core とその実行時の依存を同梱する（`package.json` の `bundleDependencies`）。パッケージは隣に `extended-srs-core/` がない環境でも、単体でインストールして起動できる。
 
-test の前処理でサーバーを再ビルドする。テストは、状態遷移・レビュー・履歴に加えて、stdio で起動したサーバーの 13 ツールの定義と SRS ルートの検証、パッケージに core と依存が欠けずに入ることを確認する。
+test の前処理でサーバーを再ビルドする。テストは、状態遷移・レビュー・履歴に加えて、stdio で起動したサーバーの 13 ツールの定義と SRS ルートの検証、パッケージに core と依存が欠けずに入ることを確認する。テストの Git 操作は一時リポジトリだけで行う。各テストワーカーの起動時に Git のリポジトリ・index・設定の上書きを外し、`user.useConfigOnly=true` を設定する。コミットの名前とメールは fixture が一時リポジトリに用意する。
 
 `test:coverage` のレポートは `coverage/` に出力する。
+
+`test:package` は配布パッケージを利用者と同じ経路で確認する。現在のソースとインストール済み依存をリポジトリ外の一時ディレクトリにコピーし、そこで `dist` がない状態から `npm pack`（`prepack` のビルドを含む）でアーカイブを作る。ビルド用コピーと別の空のプロジェクトにインストールして、インストールされた `extended-srs-mcp-server` コマンドを stdio で起動する。ツール定義がスナップショットと一致すること、同梱の core と Schema による検証、状態変更・履歴・レビューの各ワーカーが動くことを確認する。同梱の core のファイル一覧が `../extended-srs-core` の `npm pack` の一覧と一致しない場合や、内容（版と実行時の依存を含む `package.json` を含む）が異なる場合も失敗する。
+
+`test:package` のビルド先は実行ごとに独立しており、同じ checkout の `test:coverage` と並列に実行できる。配布 E2E は npm のローカルモードと一時プロジェクトの prefix を明示する。依存取得には利用者の npm 設定（レジストリ・オフライン・キャッシュなど）を使う。このパッケージの `.npmrc` と `npm run` が設定する変数、`NODE_PATH`・`NODE_OPTIONS`、このリポジトリの `node_modules/.bin`、別のリポジトリや index を指す Git の変数は渡さない。実行時の依存を取得するため、npm レジストリへの接続か npm のキャッシュが必要。
 
 静的検査と整形はリポジトリ共通の ESLint / Prettier を使用する。リポジトリのルートで `npm ci` を実行し、`npm run check:style` でソース・テスト・補助スクリプトを確認する。修正時は `npm run lint:fix`、`npm run format` を使用する。
 
