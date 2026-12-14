@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as YAML from 'yaml';
 import { parseYamlDocument } from '../parsing/yamlDocument';
-import { extractYAMLBlocks, parseYAMLBlock } from '../parsing/yamlParser';
+import { extractYAMLBlocks, parseYAMLBlock, type YAMLBlock } from '../parsing/yamlParser';
 import { ExtendedSRSTreeManager } from '../tree/manager';
 import { containsElementById, findElementStatus, ID_FIELDS } from './elementSearch';
 import {
@@ -12,6 +12,7 @@ import {
   type LifecycleContext,
 } from './lifecycle';
 import { SRSRuleError } from './errors';
+import { getProjectState } from './project';
 
 export interface RuleDocument {
   path: string;
@@ -39,14 +40,92 @@ export function planElementStatusChange(
   request: LifecycleRequest,
   context: LifecycleContext = {},
 ): StatusChange {
+  const transition = authorizeDocumentTransition(documents, request, context);
+  const { element_id: id, new_status: target } = transition;
+  for (const file of [...documents].reverse()) {
+    for (const block of extractYAMLBlocks(file.content).reverse()) {
+      const parsed = parseYAMLBlock(block);
+      if (parsed.error || !containsElementById(parsed.data, id)) {
+        continue;
+      }
+      const base = {
+        element_id: id,
+        previous_status: transition.previous_status,
+        new_status: target,
+        file: file.path,
+        original: file.content,
+        content: file.content,
+        no_op: transition.previous_status === target,
+      };
+      if (base.no_op) {
+        return base;
+      }
+      for (const content of rewrittenStatusDocuments(file.content, id, target, block)) {
+        const change = { ...base, content };
+        const preview = documentData(
+          documents.map((document) =>
+            document.path === change.file
+              ? { path: change.file, content: change.content }
+              : document,
+          ),
+        );
+        const observed = observeElement(preview, change.element_id);
+        if (
+          observed.listed === transition.listed &&
+          observed.status === change.new_status &&
+          observed.frame === transition.frame
+        ) {
+          return change;
+        }
+      }
+    }
+  }
+  throw new SRSRuleError(`Cannot safely update the effective definition of "${id}"`);
+}
+
+function documentData(documents: readonly RuleDocument[]) {
   const tree = new ExtendedSRSTreeManager();
   tree.loadDocuments(documents.map((file) => ({ filepath: file.path, content: file.content })));
-  const data = tree.getTree().data;
+  return tree.getTree().data;
+}
+
+function observeElement(data: unknown, id: string) {
+  const matches = getProjectState(data).elements.filter((element) => element.element_id === id);
+  if (matches.length > 1) {
+    throw new SRSRuleError(
+      `Cannot safely update the effective definition of "${id}": multiple project elements match`,
+    );
+  }
+  const found = matches[0];
+  return {
+    listed: found !== undefined,
+    status: found?.status ?? findElementStatus(data, id),
+    frame: documentWithoutElementStatus(data, id),
+  };
+}
+
+/** Compare the effective SRS on both sides of a change, including YAML alias expansion. */
+function documentWithoutElementStatus(data: unknown, elementId: string) {
+  return JSON.stringify(data, function (this: Record<string, unknown>, key, value) {
+    if (key === 'status' && ID_FIELDS.some((field) => this[field] === elementId)) {
+      return undefined;
+    }
+    return value;
+  });
+}
+
+function authorizeDocumentTransition(
+  documents: readonly RuleDocument[],
+  request: LifecycleRequest,
+  context: LifecycleContext,
+) {
+  const data = documentData(documents);
   const id = request.element_id;
   if (!containsElementById(data, id)) {
     throw new SRSRuleError(`Element "${id}" is not defined by any SRS document`);
   }
-  const previous = findElementStatus(data, id) ?? 'draft';
+  const observed = observeElement(data, id);
+  const previous = observed.status ?? 'draft';
   let target: string;
   if (request.action === 'approve') {
     target = approvalTarget(previous);
@@ -56,132 +135,53 @@ export function planElementStatusChange(
     target = request.new_status ?? '';
   }
   assertLifecycleTransition(data, id, previous, target, request.reason, context);
-  for (const file of [...documents].reverse()) {
-    for (const block of extractYAMLBlocks(file.content).reverse()) {
-      const parsed = parseYAMLBlock(block);
-      if (parsed.error || !containsElementById(parsed.data, id)) {
-        continue;
-      }
-      const base = {
-        element_id: id,
-        previous_status: previous,
-        new_status: target,
-        file: file.path,
-        original: file.content,
-        content: file.content,
-        no_op: previous === target,
-      };
-      if (base.no_op) {
-        return base;
-      }
-      const rewritten = rewriteFileContentForStatus(file.content, id, target, block.startLine);
-      if (!rewritten) {
-        throw new SRSRuleError(`Element "${id}" could not be rewritten`);
-      }
-      const preview = new ExtendedSRSTreeManager();
-      preview.loadDocuments(
-        documents.map((document) => ({
-          filepath: document.path,
-          content: document.path === file.path ? rewritten.newContent : document.content,
-        })),
-      );
-      if (findElementStatus(preview.getTree().data, id) !== target) {
-        throw new SRSRuleError(`Cannot safely update the effective definition of "${id}"`);
-      }
-      return { ...base, content: rewritten.newContent };
-    }
-  }
-  throw new SRSRuleError(`Element "${id}" has no editable definition`);
+  return {
+    element_id: id,
+    previous_status: previous,
+    new_status: target,
+    listed: observed.listed,
+    frame: observed.frame,
+  };
 }
 
-function updateStatusInDoc(
-  doc: YAML.Document.Parsed,
-  elementId: string,
-  newStatus: string,
-): { previous: string } | undefined {
-  let result: { previous: string } | undefined;
-
-  YAML.visit(doc, {
-    Map(_key, node) {
-      for (const idField of ID_FIELDS) {
-        const idValueNode = node.get(idField, true);
-        const idValue =
-          idValueNode && YAML.isScalar(idValueNode) ? idValueNode.value : node.get(idField);
-        if (idValue === elementId) {
-          const statusNode = node.get('status', true);
-          if (statusNode && YAML.isScalar(statusNode)) {
-            result = { previous: String(statusNode.value ?? '(unset)') };
-            statusNode.value = newStatus;
-          } else {
-            result = { previous: '(unset)' };
-            node.set('status', newStatus);
-          }
-          return YAML.visit.BREAK;
-        }
-      }
-      return undefined;
-    },
-  });
-
-  return result;
-}
-
-/**
- * Locate the YAML block in ``content`` that defines ``elementId``,
- * mutate its status in place, and return the rewritten file content
- * along with the previous status. Returns ``null`` if no defining
- * block exists.
- *
- * The mutation operates on the YAML block in isolation and splices the
- * re-serialized block back into the original markdown line-by-line, so
- * surrounding markdown content (headings, prose, other YAML blocks) is
- * preserved exactly.
- */
-function rewriteFileContentForStatus(
+/** A block can contain extension metadata with the same ID as a public element. */
+function* rewrittenStatusDocuments(
   content: string,
   elementId: string,
   newStatus: string,
-  blockStart: number,
-): { newContent: string; previous: string } | null {
-  const blocks = extractYAMLBlocks(content);
+  block: YAMLBlock,
+) {
+  const doc = parseYamlDocument(block.content);
+  const definitions: YAML.YAMLMap[] = [];
+  YAML.visit(doc, {
+    Map(_key, node) {
+      if (ID_FIELDS.some((field) => node.get(field) === elementId)) {
+        definitions.push(node);
+      }
+    },
+  });
   const lines = content.split('\n');
-
-  for (const block of blocks) {
-    if (block.startLine !== blockStart) {
-      continue;
+  const before = lines.slice(0, block.yamlStartLine);
+  const after = lines.slice(block.yamlEndLine + 1);
+  for (const definition of definitions) {
+    const hadStatus = definition.has('status');
+    const status = definition.get('status', true);
+    const previous = YAML.isScalar(status) ? status.value : status;
+    if (YAML.isScalar(status)) {
+      status.value = newStatus;
+    } else {
+      definition.set('status', newStatus);
     }
-    const parsed = parseYAMLBlock(block);
-    if (parsed.error || !parsed.data) {
-      continue;
+    const rendered = doc.toString().replace(/\n$/, '');
+    // Restore the original node before checking the next candidate. Only the
+    // returned candidate may change, including its scalar style and comments.
+    if (YAML.isScalar(status)) {
+      status.value = previous;
+    } else if (hadStatus) {
+      definition.set('status', status);
+    } else {
+      definition.delete('status');
     }
-    if (!containsElementById(parsed.data, elementId)) {
-      continue;
-    }
-
-    const doc = parseYamlDocument(block.content);
-    const updated = updateStatusInDoc(doc, elementId, newStatus);
-    if (!updated) {
-      continue;
-    }
-
-    const newBlockText = doc.toString();
-    // doc.toString() always ends with a trailing newline; the original
-    // block content captured by extractYAMLBlocks does not, so we drop
-    // the final empty entry to keep line counts aligned.
-    const newBlockLines = newBlockText.split('\n');
-    if (newBlockLines.length > 0 && newBlockLines[newBlockLines.length - 1] === '') {
-      newBlockLines.pop();
-    }
-
-    const before = lines.slice(0, block.yamlStartLine);
-    const after = lines.slice(block.yamlEndLine + 1);
-    const newLines = [...before, ...newBlockLines, ...after];
-
-    return {
-      newContent: newLines.join('\n'),
-      previous: updated.previous,
-    };
+    yield [...before, rendered, ...after].join('\n');
   }
-
-  return null;
 }

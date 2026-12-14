@@ -39,6 +39,9 @@
     },
     "workflow": {
       "$ref": "./schemas/workflow-schema.json"
+    },
+    "verification-policy": {
+      "$ref": "./schemas/verification-policy-schema.json"
     }
   },
   "x-spec-template": {

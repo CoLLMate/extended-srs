@@ -1,0 +1,14 @@
+# The shared Lake package with the executable specs of the aggregates and their invariant proofs.
+[[require]]
+name = "order-saga-aggregates"
+path = "../lean"
+
+# Aeneas and Mathlib come from ../lean/.lake/packages (see ../README.md for seeding it).
+[lake]
+packages-dir = "../lean/.lake/packages"
+
+[check]
+require = "proved"
+
+[embed.rust]
+paths = ["."]

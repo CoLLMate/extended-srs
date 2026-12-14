@@ -109,6 +109,7 @@
                 description: "string"  # 説明：フローの目的や発生条件
         acceptance_criteria:  # 受け入れ条件：Given-When-Then形式でユースケースの検証条件を構造化記述。各シナリオは独立して実行可能に設計。自動テスト生成の基礎となるため、具体的な値を含めて記述
           - #
+            id: "string"  # 受け入れ条件ID：受け入れ条件シナリオを安定識別する任意のID（例: AC-UC001-01）。Gherkin（.feature）のタグや VerificationOutcome の ref と紐付け、シナリオの並び替えに影響されない検証追跡に使う
             scenario: "string"  # シナリオ名：テストシナリオを識別する簡潔な名称
             flow_path:  # フローパス：このシナリオで通るステップIDの順序
               - "string"  #
@@ -225,6 +226,7 @@
 3. **受け入れ条件との対応**
    - 各シナリオのflow_pathを明示
    - ステップ遷移と期待結果の整合性確認
+   - 自動検証（BDD / E2E）や `VerificationOutcome` と紐付けるシナリオには任意の安定 ID（`id`、例: `AC-UC001-01`）を付与する
 
 ## 4. ベストプラクティス
 以下の YAML は注目するフィールドのみの抜粋で、必須フィールドを省略している。完全な記述例は「6. 実例」を参照する。（有向グラフ版）
@@ -468,7 +470,8 @@ list:
           - "process-payment"
           - "create-order"
     acceptance_criteria:
-      - scenario: "正常な商品注文"
+      - id: "AC-UC001-01"
+        scenario: "正常な商品注文"
         given:
           - "顧客がログインしている"
           - "商品Aの在庫が10個ある"

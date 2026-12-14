@@ -1,0 +1,14 @@
+# The Lake package of the spike; the block imports StockExec from it, next to Aeneas.
+[[require]]
+name = "stock-chain"
+path = "../lean"
+
+# Reuse the packages that ../lean already fetched and built (Veil and its dependencies).
+[lake]
+packages-dir = "../lean/.lake/packages"
+
+[check]
+require = "proved"
+
+[embed.rust]
+paths = ["."]

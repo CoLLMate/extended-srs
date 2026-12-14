@@ -113,7 +113,9 @@ manifest:
 | [schema-docs/](schema-docs/) | Schema から生成した[仕様書](schema-docs/extended-srs-spec.md)と[利用ガイド](schema-docs/usage-guides/)。直接編集しない |
 | [schemadocs-generator/](schemadocs-generator/) | Schema から仕様書と利用ガイドを生成する Python ツール |
 | [extended-srs-core/](extended-srs-core/README.md) | 公式 core ライブラリ。TypeScript による解析・検証・集約 |
-| [mcp-server/](mcp-server/README.md) | 公式 MCP サーバー。stdio 接続で SRS を参照・更新する 13 ツール |
+| [mcp-server/](mcp-server/README.md) | 公式 MCP サーバー。stdio 接続で SRS を参照・更新するツールとガイドリソース |
+| [adapters/](adapters/README.md) | 選択して導入できる検証アダプター。Quint・MBT・Lean・BDD / E2E・PBT / Mutation を実行して証拠を生成する |
+| [skills/](skills/extended-srs-verification/SKILL.md) | AI エージェント向け Agent Skill（`SKILL.md`）。MCP ツール・ガイドリソース・外付け検証アダプターの運用手順 |
 
 Schema と仕様書は、SRS を記述する人と対応ツールを実装する人のための資料です。core と MCP サーバーは、CoLLMate, Inc. が開発・提供する公式実装です。公式 MCP サーバーを AI エージェントに接続して仕様書の検証・操作に利用でき、core ライブラリはアプリケーションに組み込めます。
 
@@ -124,7 +126,41 @@ Schema と仕様書は、SRS を記述する人と対応ツールを実装する
 | Extended SRS で要求仕様を書く | [仕様書](schema-docs/extended-srs-spec.md)と[利用ガイド](schema-docs/usage-guides/) |
 | エディターやアプリケーションに解析・検証を組み込む | [core ライブラリ](extended-srs-core/README.md) |
 | AI エージェントとの対話で仕様を作成・検証・レビューする | [公式 MCP サーバー](mcp-server/README.md) |
+| AI エージェントから自然言語で形式検証ワークフローを回す | [Agent Skill](skills/extended-srs-verification/SKILL.md) |
+| 仕様や実装を外部ツールで検査し、結果を SRS に記録する | [検証アダプターの選び方](#検証アダプターの選び方) |
 | 対応ツールを実装する | [JSON Schema](schema/extended-srs-schema.json)、[仕様書](schema-docs/extended-srs-spec.md) |
+
+## 検証アダプターの選び方
+
+本体と同じリリースの [`adapters/`](adapters/README.md) に5種の実装があります。必要なアダプターを選んでインストールし、CLI または TypeScript API に対象プロジェクトの SRS を渡します。公式 MCP は各ツールの結果（`VerificationOutcome`）を要件 ID に結び付け、網羅状況・証拠の鮮度・否定対照の結果を返します。
+
+| 確かめたいこと | 導入・実行手順 |
+| --- | --- |
+| モデルが不変条件を満たすか | [Quint](adapters/quint/README.md) |
+| 実装がモデルの状態遷移を再現するか | [MBT](adapters/mbt/README.md) |
+| 仕様や実装の性質を証明できるか | [Lean](adapters/lean/README.md) |
+| 実装が受け入れ条件を満たすか | [BDD / E2E](adapters/bdd-e2e/README.md) |
+| 性質を破る入力や、既存テストを通り抜ける変異があるか | [PBT / Mutation](adapters/pbt-mutation/README.md) |
+
+初回は [Quint の結果を MCP に登録する例](examples/order-saga/quint/README.md#quint-の結果を-mcp-に登録する)で、ひとつの要件を最後まで確認できます。正常なモデルと否定対照を実行し、生成した JSON を `record_verification` で登録した後、`get_verification_gaps` で残った検証項目を確認します。
+
+## AI エージェント向け Skill の導入
+
+`skills/extended-srs-verification/` に、[Agent Skills](https://agentskills.io/) 仕様に準拠した `SKILL.md` を同梱しています。公式 MCP サーバーと必要なアダプターを準備し、対象プロジェクトの実行コマンドをエージェントに伝えます。エージェントは「SRS を検証して」「未検証ギャップを埋めて」といった依頼に応じて、検証を実行し、MCP から結果を確認できます。
+
+利用している AI エージェントのスキル配置先へ `skills/extended-srs-verification` ディレクトリをコピーまたはシンボリックリンクして導入します。
+
+```sh
+# プロジェクトローカルへ導入する例（Claude Code / Codex / Antigravity 等）
+mkdir -p .agents/skills
+cp -R path/to/extended-srs/skills/extended-srs-verification .agents/skills/
+
+# Claude Code のプロジェクトスキルとして配置する例
+mkdir -p .claude/skills
+cp -R path/to/extended-srs/skills/extended-srs-verification .claude/skills/
+```
+
+導入後、公式 MCP サーバー（`mcp-server/`）をエージェントに接続した状態で依頼すると、`extended-srs://guides/*` の詳細ガイドを参照しながら検証ループやブラウンフィールド 2 段階フローを実行できます。
 
 ビルドとローカル検証の手順は各パッケージの README にまとめています。
 

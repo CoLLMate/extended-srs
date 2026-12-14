@@ -1,0 +1,73 @@
+<!-- Copyright (c) 2026 CoLLMate, Inc. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 860" width="1560" height="860" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Noto Sans JP, Noto Sans CJK JP, sans-serif"><title>検証の分担</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15364a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0077ad"/></marker></defs><rect width="1560" height="860" fill="#fff"/><rect x="10" y="10" width="1540" height="350" rx="6" fill="#f6fafc" stroke="#0077ad" stroke-width="1.5"/>
+<text x="30" y="42" font-size="18" text-anchor="start" fill="#0077ad" font-weight="700">仕様（srs.md・Quint）</text>
+<rect x="10" y="380" width="1540" height="420" rx="6" fill="#f5f5f3" stroke="#5b7585" stroke-width="1.5"/>
+<text x="30" y="412" font-size="18" text-anchor="start" fill="#5b7585" font-weight="700">実装（TS・Go・Rust 共通）</text>
+<rect x="30" y="60" width="330" height="126" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="46" y="103.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">要求仕様</text>
+<text x="46" y="129.0" font-size="18" text-anchor="start" fill="#15364a">(srs.md)</text>
+<text x="46" y="155.0" font-size="18" text-anchor="start" fill="#15364a">GWT 12 件を含む</text>
+<rect x="30" y="210" width="330" height="126" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="46" y="266.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">Quint 仕様</text>
+<text x="46" y="292.0" font-size="18" text-anchor="start" fill="#15364a">(order_saga.qnt)</text>
+<rect x="30" y="432" width="330" height="172" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="46" y="498.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">副作用の外殻</text>
+<text x="46" y="524.0" font-size="18" text-anchor="start" fill="#15364a">並行処理・再試行・</text>
+<text x="46" y="550.0" font-size="18" text-anchor="start" fill="#15364a">外部 I/O（3 言語）</text>
+<rect x="30" y="660" width="330" height="118" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="46" y="699.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">純粋関数のコア</text>
+<text x="46" y="725.0" font-size="18" text-anchor="start" fill="#15364a">（3 集約・全 6 DP）</text>
+<text x="46" y="751.0" font-size="18" text-anchor="start" fill="#15364a">状態 + コマンド → 次状態</text>
+<rect x="440" y="60" width="660" height="126" rx="4" fill="#fff" stroke="#0077ad" stroke-width="2"/>
+<text x="456" y="90.0" font-size="18" text-anchor="start" fill="#15364a">既存検証: extended-srs（JSON Schema / validate）が</text>
+<text x="456" y="116.0" font-size="18" text-anchor="start" fill="#0077ad">要求仕様 srs.md の構造・整合性を検証する</text>
+<text x="456" y="142.0" font-size="18" text-anchor="start" fill="#15364a">＋ GWT（acceptance_criteria 12 件）から</text>
+<text x="456" y="168.0" font-size="18" text-anchor="start" fill="#0077ad">.feature を自動生成し BDD・Quint へ渡す</text>
+<rect x="440" y="210" width="660" height="126" rx="4" fill="#fff" stroke="#0077ad" stroke-width="2"/>
+<text x="456" y="240.0" font-size="18" text-anchor="start" fill="#15364a">モデル検査（quint tlc / Apalache / tlc2）・</text>
+<text x="456" y="266.0" font-size="18" text-anchor="start" fill="#15364a">quint test（GWT 12 シナリオ到達性）・</text>
+<text x="456" y="292.0" font-size="18" text-anchor="start" fill="#15364a">Lean 仕様証明（Veil）が</text>
+<text x="456" y="318.0" font-size="18" text-anchor="start" fill="#0077ad">Quint 仕様を検証する</text>
+<rect x="440" y="432" width="660" height="172" rx="4" fill="#fff" stroke="#0077ad" stroke-width="2"/>
+<text x="456" y="472.0" font-size="18" text-anchor="start" fill="#15364a">MBT: quint-connect / 自作 ITF（350 本）</text>
+<text x="456" y="498.0" font-size="18" text-anchor="start" fill="#15364a">BDD: Cucumber.js / Godog / cucumber-rs（12 本）</text>
+<text x="456" y="524.0" font-size="18" text-anchor="start" fill="#15364a">PBT: fast-check / rapid / proptest</text>
+<text x="456" y="550.0" font-size="18" text-anchor="start" fill="#15364a">ミューテーション: StrykerJS / gremlins / cargo-mutants</text>
+<text x="456" y="576.0" font-size="18" text-anchor="start" fill="#0077ad">外殻の振る舞い・境界・テスト品質を検証する</text>
+<rect x="440" y="660" width="660" height="118" rx="4" fill="#fff" stroke="#0077ad" stroke-width="2"/>
+<text x="456" y="699.0" font-size="18" text-anchor="start" fill="#15364a">Lean 証明: leanfran（TS・Go・Rust）＋</text>
+<text x="456" y="725.0" font-size="18" text-anchor="start" fill="#15364a">Charon + Aeneas（Rust）が</text>
+<text x="456" y="751.0" font-size="18" text-anchor="start" fill="#0077ad">コアの実装が仕様を満たすことを証明する</text>
+<rect x="1180" y="60" width="350" height="126" rx="4" fill="#fff" stroke="#15364a" stroke-width="1.5"/>
+<text x="1196" y="103.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">要求の構造・整合性</text>
+<text x="1196" y="129.0" font-size="18" text-anchor="start" fill="#15364a">（既存基盤）</text>
+<text x="1196" y="155.0" font-size="18" text-anchor="start" fill="#15364a">GWT → .feature 自動生成</text>
+<rect x="1180" y="210" width="350" height="126" rx="4" fill="#fff" stroke="#15364a" stroke-width="1.5"/>
+<text x="1196" y="253.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">集約をまたぐ安全性・結果整合</text>
+<text x="1196" y="279.0" font-size="18" text-anchor="start" fill="#15364a">(SAF-* / EVC-*)</text>
+<text x="1196" y="305.0" font-size="18" text-anchor="start" fill="#15364a">GWT 12 シナリオ到達性</text>
+<rect x="1180" y="432" width="350" height="172" rx="4" fill="#fff" stroke="#15364a" stroke-width="1.5"/>
+<text x="1196" y="485.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">サーガの振る舞い (CONF-SHELL)</text>
+<text x="1196" y="511.0" font-size="18" text-anchor="start" fill="#15364a">受け入れ基準 (CONF-BDD 12/12)</text>
+<text x="1196" y="537.0" font-size="18" text-anchor="start" fill="#15364a">DP 境界・金額計算 (PBT)</text>
+<text x="1196" y="563.0" font-size="18" text-anchor="start" fill="#15364a">テストの穴の可視化 (Mutation)</text>
+<rect x="1180" y="660" width="350" height="118" rx="4" fill="#fff" stroke="#15364a" stroke-width="1.5"/>
+<text x="1196" y="699.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">集約の不変条件</text>
+<text x="1196" y="725.0" font-size="18" text-anchor="start" fill="#15364a">(INV-*)</text>
+<text x="1196" y="751.0" font-size="18" text-anchor="start" fill="#15364a">6 DP の型安全</text>
+<path d="M440,123.0 L360,123.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M1100,123.0 L1180,123.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M440,273.0 L360,273.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M1100,273.0 L1180,273.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M440,518.0 L360,518.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M1100,518.0 L1180,518.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M440,719.0 L360,719.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M1100,719.0 L1180,719.0" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<path d="M90,604 L90,660" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="106" y="638.0" font-size="18" text-anchor="start" fill="#15364a">実行時に状態遷移の計算を呼ぶ</text>
+<text x="30" y="837" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">凡例</text>
+<path d="M90,831 L140,831" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="150" y="837" font-size="18" text-anchor="start" fill="#15364a">＝中央の検証が、左の対象を検証し、右のことを確かめる</text>
+<path d="M800,831 L850,831" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="860" y="837" font-size="18" text-anchor="start" fill="#15364a">＝外殻が実行時にコアを呼ぶ（依存）</text></svg>

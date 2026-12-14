@@ -1,0 +1,1421 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "typescript": {
+      "inputs": {
+        "compiler": "11/4.35.0",
+        "library": "e2f1aa1537d866e13cba46e80c81b049a35e9293c96ee0e0310c097a1ae6e94f",
+        "host": "2260c0060335e6c8d1e282347ed63d285f608949d548e2695f70680e4d2143ed",
+        "proofs": "02022e2895bcc8c3140629e5ecd5d938275312950ff971e86873d14f7cdec4a7"
+      },
+      "blocks": [
+        {
+          "name": "src/inventory.ts:spec",
+          "source": "src/inventory.ts",
+          "hash": "733d45161124423c9c06c83f87d39efaf23426889494afa9e9027105a9ad9f0d"
+        },
+        {
+          "name": "src/order.ts:spec",
+          "source": "src/order.ts",
+          "hash": "7a97037abde4454723af49395b5764ca7399ac0ed50e91f9c5f223031039b8c7"
+        },
+        {
+          "name": "src/payment.ts:spec",
+          "source": "src/payment.ts",
+          "hash": "b35e4c47b963bac8066a882bf925c01fec90954ccc49684c8c1f2a12034d798c"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "src/inventory.ts:appendRecord",
+          "source": "src/inventory.ts",
+          "hash": "9b81f3f0aa3bcb518024f797b5b52433a8f610b0407dfe67ce4c656fcaeb24a2",
+          "model": "LeanTsModel.inventory.appendRecord",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 138
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.appendRecordSpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#appendRecord(_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:heldQuantity",
+          "source": "src/inventory.ts",
+          "hash": "01adbf3aa1aac1262e9e0dac5fa60ad3fb198ade085afac50538f00705cb275b",
+          "model": "LeanTsModel.inventory.heldQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 130
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.heldQuantitySpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#heldQuantity(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:newOrderId",
+          "source": "src/inventory.ts",
+          "hash": "83c0081aad07ecf8f382d92fe39ab5e4b10b143a8af396c68d674385a5989066",
+          "model": "LeanTsModel.inventory.newOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 82
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 89
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.newOrderIdSpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#newOrderId(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:newQuantity",
+          "source": "src/inventory.ts",
+          "hash": "e639701215e5ed1f42ea1b64037fb6cdb77b476241f49563b835d49f0b9dcbd9",
+          "model": "LeanTsModel.inventory.newQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 114
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 121
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.newQuantitySpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#newQuantity(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:newSku",
+          "source": "src/inventory.ts",
+          "hash": "a5298992eddb505ed21eafc67e3260a89717bd8975c68ef0b1e3fc89912261c4",
+          "model": "LeanTsModel.inventory.newSku",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 98
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 105
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.newSkuSpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#newSku(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:release",
+          "source": "src/inventory.ts",
+          "hash": "4294443f645d679d53c95a4a09d288bf5599d038d2ed8ad45718beb0a4e375d9",
+          "model": "LeanTsModel.inventory.release",
+          "dependencies": ["src/inventory.ts:releaseRecords"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 248
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 257
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 266
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 200
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:releaseRecords",
+          "source": "src/inventory.ts",
+          "hash": "93c9c4fdd0a0d79e63d40881b865eeb79867fc1933288a29f108c26979c2fe58",
+          "model": "LeanTsModel.inventory.releaseRecords",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 144
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.inventory.spec.releaseRecordsSpec",
+              "module": "LeanTsEmbed.inventory.spec",
+              "extern": "ts:src/inventory.ts#releaseRecords(_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/inventory.ts:reserve",
+          "source": "src/inventory.ts",
+          "hash": "6b1cea7be5709536084c595b106f199f018b84f437297b7308fe452254ddd79a",
+          "model": "LeanTsModel.inventory.reserve",
+          "dependencies": ["src/inventory.ts:appendRecord", "src/inventory.ts:heldQuantity"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 221
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 230
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 239
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 163
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:confirm",
+          "source": "src/order.ts",
+          "hash": "ffac80d7122bf7b113fa158ac8143779842412a949153a4d96abeadb2f611e12",
+          "model": "LeanTsModel.order.confirm",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 454
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 461
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 468
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 475
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 482
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 489
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 496
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 503
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 510
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 161
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:newCustomerId",
+          "source": "src/order.ts",
+          "hash": "c8ef30f945912df41dedff18387340d319f2ddb913715922619a765c7290c919",
+          "model": "LeanTsModel.order.newCustomerId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 62
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 69
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.newCustomerIdSpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#newCustomerId(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:newMoney",
+          "source": "src/order.ts",
+          "hash": "a1918272a5f0b3d6b31e649baa53c9fe480cd50cb44427f7a878bb86f234ab11",
+          "model": "LeanTsModel.order.newMoney",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 110
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 117
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.newMoneySpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#newMoney(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:newOrderId",
+          "source": "src/order.ts",
+          "hash": "b833701528e8580025488b863ae9cd2df8a8a4d13600fcf0d99bd76ea7d7c09d",
+          "model": "LeanTsModel.order.newOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 46
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 53
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.newOrderIdSpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#newOrderId(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:newQuantity",
+          "source": "src/order.ts",
+          "hash": "29f2c3876ba88453685969a0f93f4dc66eca96c0c822222cf30b285bdd4d180e",
+          "model": "LeanTsModel.order.newQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 94
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 101
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.newQuantitySpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#newQuantity(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:newSku",
+          "source": "src/order.ts",
+          "hash": "57ecff2fdc7852b72cff09fb54ae8b807956f73ef23571fcee2677834855f5fe",
+          "model": "LeanTsModel.order.newSku",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 78
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 85
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.newSkuSpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#newSku(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:place",
+          "source": "src/order.ts",
+          "hash": "ed0778a3f28fc5fe2b57f44a72a1c56f246c484d3a9327a1f1bdf44c6c7cc0a3",
+          "model": "LeanTsModel.order.place",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 193
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 208
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 223
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 238
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 253
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 268
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 283
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 298
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 313
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 126
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.order.spec.placeSpec",
+              "module": "LeanTsEmbed.order.spec",
+              "extern": "ts:src/order.ts#place(_,_,_,_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:recordAuthorizationResult",
+          "source": "src/order.ts",
+          "hash": "1d04fa032f7a6ac0f969ab8d5b80f69b1ebbfee30ec9f57b80220ab6e28166fd",
+          "model": "LeanTsModel.order.recordAuthorizationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 391
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 398
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 405
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 412
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 419
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 426
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 433
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 440
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 447
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 153
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:recordCaptured",
+          "source": "src/order.ts",
+          "hash": "57d0388e00253c07b9714ad63bf919bc830a17904b995676892e97828d2ff047",
+          "model": "LeanTsModel.order.recordCaptured",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 517
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 524
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 531
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 538
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 545
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 552
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 559
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 566
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 573
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 169
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:recordReleased",
+          "source": "src/order.ts",
+          "hash": "7b9d08ecb3aee21f0eea11b15619149f0d2732c1552e48e4679d442a80c4ebbb",
+          "model": "LeanTsModel.order.recordReleased",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 643
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 650
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 657
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 664
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 671
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 678
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 685
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 692
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 699
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 185
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:recordReservationResult",
+          "source": "src/order.ts",
+          "hash": "ecf675d3b56a5b86cd13baf9d37d598b974c233a1c79051a9a04ee6fd7056d1d",
+          "model": "LeanTsModel.order.recordReservationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 328
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 335
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 342
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 349
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 356
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 363
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 370
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 377
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 384
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 145
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:recordVoided",
+          "source": "src/order.ts",
+          "hash": "0f9b66e565a7b772ac27c713ed250075a362cfd3f91db39596d8ab72a5fed03a",
+          "model": "LeanTsModel.order.recordVoided",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 580
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 587
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 594
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 601
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 608
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 615
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 622
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 629
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 636
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 177
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/order.ts:requestCancel",
+          "source": "src/order.ts",
+          "hash": "347bb356ecc5e1e489d03d65412237e7e17907e26792fc01ffa2bca79dd58711",
+          "model": "LeanTsModel.order.requestCancel",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 201
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 216
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 231
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 246
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 261
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 276
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 291
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 306
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 321
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 136
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:capture",
+          "source": "src/payment.ts",
+          "hash": "e54d9647e742847fb4a16d738293c968a53e14f767862419f1231a3f67199ddc",
+          "model": "LeanTsModel.payment.capture",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 218
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 225
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 232
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 117
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:newMoney",
+          "source": "src/payment.ts",
+          "hash": "76520df696cc6f9ab79fccc3714345d24bd06a4ce87ef92301ea625655aef048",
+          "model": "LeanTsModel.payment.newMoney",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 71
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 78
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.payment.spec.newMoneySpec",
+              "module": "LeanTsEmbed.payment.spec",
+              "extern": "ts:src/payment.ts#newMoney(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:newOrderId",
+          "source": "src/payment.ts",
+          "hash": "7e19b8a940be179c1b23e49b88480ce56e4b36b87d82260277cc0ca6a3788dfc",
+          "model": "LeanTsModel.payment.newOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 39
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 46
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.payment.spec.newOrderIdSpec",
+              "module": "LeanTsEmbed.payment.spec",
+              "extern": "ts:src/payment.ts#newOrderId(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:newPaymentId",
+          "source": "src/payment.ts",
+          "hash": "8ec08e0fbda841783fbd69ca9a2dc82284164da184075a9514dafb9c3490e9ef",
+          "model": "LeanTsModel.payment.newPaymentId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 55
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 62
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.payment.spec.newPaymentIdSpec",
+              "module": "LeanTsEmbed.payment.spec",
+              "extern": "ts:src/payment.ts#newPaymentId(_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:recordAuthorizationResult",
+          "source": "src/payment.ts",
+          "hash": "e590b4dd2d581878e25ae29676dea859d7441c8da187908706ecd2c3090bc24f",
+          "model": "LeanTsModel.payment.recordAuthorizationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 155
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 162
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 169
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 96
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:recordQueryResult",
+          "source": "src/payment.ts",
+          "hash": "567f18600b55f4bf26b9c3f946bf2fd68b1bca08843fe15a5dd75d51a25229df",
+          "model": "LeanTsModel.payment.recordQueryResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 197
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 204
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 211
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 110
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:recordTimeout",
+          "source": "src/payment.ts",
+          "hash": "d03bee2fccf1d1467c3d3a35551c934ceae334f18a9c80dbb4a4b17ac0136ec9",
+          "model": "LeanTsModel.payment.recordTimeout",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 176
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 183
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 190
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 103
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:requestAuthorization",
+          "source": "src/payment.ts",
+          "hash": "a1d37468d449b7a86acf1a8f389df8fd332bfd623a0dd298dd4b85307bb12652",
+          "model": "LeanTsModel.payment.requestAuthorization",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 131
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 139
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 147
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 87
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.payment.spec.requestAuthorizationSpec",
+              "module": "LeanTsEmbed.payment.spec",
+              "extern": "ts:src/payment.ts#requestAuthorization(_,_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/payment.ts:voidAuthorization",
+          "source": "src/payment.ts",
+          "hash": "ce9f9868ce05e93a5f2aed135e782d467f0c00ff8418d2472298b96043afa734",
+          "model": "LeanTsModel.payment.voidAuthorization",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 239
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 246
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 253
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 124
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

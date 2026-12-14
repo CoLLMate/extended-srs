@@ -469,6 +469,12 @@
         "then"
       ],
       "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "受け入れ条件ID",
+          "description": "受け入れ条件シナリオを安定識別する任意のID（例: AC-UC001-01）。Gherkin（.feature）のタグや VerificationOutcome の ref と紐付け、シナリオの並び替えに影響されない検証追跡に使う"
+        },
         "scenario": {
           "type": "string",
           "title": "シナリオ名",
@@ -637,7 +643,8 @@
       "",
       "3. **受け入れ条件との対応**",
       "   - 各シナリオのflow_pathを明示",
-      "   - ステップ遷移と期待結果の整合性確認"
+      "   - ステップ遷移と期待結果の整合性確認",
+      "   - 自動検証（BDD / E2E）や `VerificationOutcome` と紐付けるシナリオには任意の安定 ID（`id`、例: `AC-UC001-01`）を付与する"
     ],
     "best_practices": [
       "## 4. ベストプラクティス",
@@ -884,7 +891,8 @@
       "          - \"process-payment\"",
       "          - \"create-order\"",
       "    acceptance_criteria:",
-      "      - scenario: \"正常な商品注文\"",
+      "      - id: \"AC-UC001-01\"",
+      "        scenario: \"正常な商品注文\"",
       "        given:",
       "          - \"顧客がログインしている\"",
       "          - \"商品Aの在庫が10個ある\"",

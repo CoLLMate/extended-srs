@@ -1,0 +1,40 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "typescript": {
+      "compiler": "11/4.35.0",
+      "require": [
+        {
+          "name": "order-saga-aggregates",
+          "path": "../lean"
+        }
+      ],
+      "inputs": "8d3434a093e9c076610671ef3eaf97a5c7c2d4d288152a0dfb7b68c58ae20527",
+      "blocks": [
+        {
+          "name": "src/inventory.ts:spec",
+          "source": "src/inventory.ts",
+          "hash": "d205a53780b189d71004d6a0ec831852fab5cba550fd86e795f9958dd32650c8",
+          "support": "99e28f08bfcbd2a7965c01f7e2b714b36a9042ebbb7c2b09acd50f187f9e2700",
+          "files": ["src/_lean/inventory.ts", "src/_lean/inventory__spec.block.ts", "src/_lean/inventory__spec.ts"]
+        },
+        {
+          "name": "src/order.ts:spec",
+          "source": "src/order.ts",
+          "hash": "01f8f6bf6e56570abe6b0241fc13a5110beb33e9ca1acb5d9806523ecda38287",
+          "support": "f03b1f2437eb542ad64768adccd0dbcd3a79d0c99500d39025370205ce651e76",
+          "files": ["src/_lean/order.ts", "src/_lean/order__spec.block.ts", "src/_lean/order__spec.ts"]
+        },
+        {
+          "name": "src/payment.ts:spec",
+          "source": "src/payment.ts",
+          "hash": "357327c287609ca515e620028caacb1dc18901b7d25597de352ab35ee2de5230",
+          "support": "d9e39e53c7b10ce3ce0c735ddbb331ff6302978fb0091208bb17ba150d99b4f9",
+          "files": ["src/_lean/payment.ts", "src/_lean/payment__spec.block.ts", "src/_lean/payment__spec.ts"]
+        }
+      ],
+      "files": []
+    }
+  }
+}

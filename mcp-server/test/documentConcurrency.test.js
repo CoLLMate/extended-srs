@@ -15,6 +15,44 @@ const source = document({
   },
 });
 
+test('one status transition cannot start a second element through a shared YAML scalar', async () => {
+  const text = `# Linked statuses
+
+<!--@srs
+manifest:
+  format: extended-srs/v1
+  project_name: Shared status
+  files: []
+functional-requirements:
+  requirements:
+    - req_id: FR-FIRST
+      name: Start work
+      status: &shared approved
+      priority: must
+    - req_id: FR-SECOND
+      name: Waiting for a dependency
+      status: *shared
+      priority: must
+      depends_on: [FR-MISSING]
+@srs-->
+`;
+  const fx = await createSRSFixture({ files: { 'srs.md': text } });
+  try {
+    const result = await withMCP(fx, (call) =>
+      call('set_element_status', { element_id: 'FR-FIRST', new_status: 'in_progress' }),
+    );
+    const view = await withMCP(fx, (call) => call('get_project_state'));
+    assert.equal(view.elements.find((e) => e.element_id === 'FR-SECOND').status, 'approved');
+    if (!result.success) {
+      assert.equal(await fx.readFile('srs.md'), text);
+    } else {
+      assert.equal(view.elements.find((e) => e.element_id === 'FR-FIRST').status, 'in_progress');
+    }
+  } finally {
+    await fx.cleanup();
+  }
+});
+
 async function preload(fx, body, run) {
   const filename = path.join(fx.root, 'concurrency-hook.cjs');
   await fs.writeFile(filename, body);

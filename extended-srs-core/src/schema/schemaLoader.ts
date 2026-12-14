@@ -25,6 +25,8 @@ import constraintsSchema from '../../schema/schemas/constraints-schema.json';
 import developmentImplementationSchema from '../../schema/schemas/development-implementation-schema.json';
 import workflowSchema from '../../schema/schemas/workflow-schema.json';
 import commonDefinitionsSchema from '../../schema/schemas/common-definitions-schema.json';
+import verificationPolicySchema from '../../schema/schemas/verification-policy-schema.json';
+import verificationOutcomeSchema from '../../schema/schemas/verification-outcome-schema.json';
 
 // Extended SRS Schema types
 export interface ExtendedSRSSchema {
@@ -88,6 +90,8 @@ export const schemaMap: Record<string, any> = {
   'development-implementation-schema.json': developmentImplementationSchema,
   'workflow-schema.json': workflowSchema,
   'common-definitions-schema.json': commonDefinitionsSchema,
+  'verification-policy-schema.json': verificationPolicySchema,
+  'verification-outcome-schema.json': verificationOutcomeSchema,
 };
 
 // Load schema from static imports

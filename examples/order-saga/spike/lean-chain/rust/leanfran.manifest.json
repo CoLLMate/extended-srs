@@ -1,0 +1,31 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "rust": {
+      "compiler": "8/4.35.0",
+      "require": [
+        {
+          "name": "stock-chain",
+          "path": "../lean"
+        },
+        {
+          "git": "https://github.com/AeneasVerif/aeneas",
+          "name": "aeneas",
+          "rev": "c5eb4a28cef65e0aa27743105308243e535a2a2b",
+          "subDir": "backends/lean"
+        }
+      ],
+      "inputs": "70d6d39caa29b5c73a6a2bc938a3c82a90c951315b0b86b1f75bb041321a3026",
+      "blocks": [
+        {
+          "name": "stock_chain::spec",
+          "source": "src/lib.rs",
+          "hash": "f967750cdab28e66fe19f5d85c67213b5977b4e39d564e5aedaeae5755b552fd",
+          "files": [".leanfran/rust/cache/f967750cdab28e66fe19f5d85c67213b5977b4e39d564e5aedaeae5755b552fd.rs"]
+        }
+      ],
+      "files": []
+    }
+  }
+}

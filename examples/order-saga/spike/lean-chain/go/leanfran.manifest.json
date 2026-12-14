@@ -1,0 +1,25 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "go": {
+      "compiler": "15/4.35.0",
+      "require": [
+        {
+          "name": "stock-chain",
+          "path": "../lean"
+        }
+      ],
+      "inputs": "70d6d39caa29b5c73a6a2bc938a3c82a90c951315b0b86b1f75bb041321a3026",
+      "blocks": [
+        {
+          "name": "example.com/stockchain/stock",
+          "source": "stock/stock.go",
+          "hash": "42c8fc69fbd544de0c30c59c3aa4961d6307822e6f43e91d4c157c1f33cac2ac",
+          "files": ["stock/leanfran_funcs_gen.go", "stock/leanfran_lean_gen.go", "stock/leanfran_types_gen.go"]
+        }
+      ],
+      "files": ["stock/leanfran_model_test.go"]
+    }
+  }
+}

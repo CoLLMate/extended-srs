@@ -4,6 +4,20 @@ import Ajv from 'ajv';
 import schema from '../../schema/schemas/workflow-schema.json';
 import { findElementById } from './elementSearch';
 import { SRSRuleError } from './errors';
+import {
+  canAutoApproveDecision,
+  gateAppliesToTransition,
+  humanApprovalGateType,
+  isBlockingGateReviewValid,
+  isHumanApprovalRequired,
+  requiredChecksSatisfied,
+} from './kernel';
+import {
+  latestReviewId,
+  reviewMatchesGate,
+  reviewSubjectMatches,
+  workflowApproval,
+} from './decisionGuards';
 import type { ReviewRecord } from './reviews';
 
 export type GateType = 'content' | 'implementation' | 'verification' | 'architecture';
@@ -125,9 +139,10 @@ export function requiredChecksPass(
   gate: ApprovalGate,
   checks: Record<string, boolean> = {},
 ): boolean {
-  return (gate.automated_checks ?? []).every(
+  const passedChecks = Object.keys(checks).filter(
     (check) => Object.prototype.hasOwnProperty.call(checks, check) && checks[check] === true,
   );
+  return requiredChecksSatisfied(gate.automated_checks ?? [], passedChecks);
 }
 
 export function canAutoApprove(
@@ -135,7 +150,9 @@ export function canAutoApprove(
   checks: Record<string, boolean>,
   context: WorkflowContext,
 ): boolean {
-  return allConditions(gate.auto_approve_conditions, context) && requiredChecksPass(gate, checks);
+  const conditions = gate.auto_approve_conditions ?? [];
+  const allMet = allConditions(conditions, context);
+  return canAutoApproveDecision(conditions.length > 0, allMet, requiredChecksPass(gate, checks));
 }
 
 export function gatesForTransition(
@@ -144,12 +161,12 @@ export function gatesForTransition(
   to: string,
 ): ApprovalGate[] {
   return (config.approval_gates ?? []).filter((gate) =>
-    gate.required_for?.length
-      ? gate.required_for.some(
-          (operation) =>
-            operation === `${from}_to_${to}` || operation === `status_${from}_to_${to}`,
-        )
-      : gate.on_approval_status_transition === to,
+    gateAppliesToTransition(
+      gate.required_for ?? [],
+      gate.on_approval_status_transition ?? '',
+      from,
+      to,
+    ),
   );
 }
 
@@ -160,13 +177,19 @@ function latestReview(
   gate: ApprovalGate | undefined,
   gateType?: GateType,
 ): ReviewRecord | undefined {
-  const matches = reviews.filter(
-    (review) =>
-      review.element_id === elementId &&
-      (gate ? review.gate_id === gate.gate_id : review.gate_type === gateType),
+  const matches = reviews.filter((review) =>
+    reviewMatchesGate(
+      review.element_id,
+      elementId,
+      gate ? (review.gate_id ?? '') : review.gate_type,
+      gate ? gate.gate_id : (gateType ?? ''),
+    ),
   );
-  const latest = [...matches].sort((a, b) => b.review_id - a.review_id)[0];
-  return latest?.subject === reviewSubject(srs, elementId) ? latest : undefined;
+  const id = latestReviewId(matches.map((review) => review.review_id));
+  const latest = matches.find((review) => review.review_id === id);
+  return latest && reviewSubjectMatches(latest.subject ?? '', reviewSubject(srs, elementId))
+    ? latest
+    : undefined;
 }
 
 /** Gate checks apply to every client, including lifecycle mutations outside MCP. */
@@ -180,22 +203,21 @@ export function assertWorkflowTransition(
   const config = getWorkflowConfig(srs);
   const reviews = context.reviews ?? [];
   const gates = gatesForTransition(config, from, to);
-  for (const gate of gates) {
+  const failedGate = gates.find((gate) => {
     if (gate.blocking === false) {
-      continue;
+      return false;
     }
     const review = latestReview(srs, elementId, reviews, gate);
-    const valid =
-      review?.status === 'approved' &&
-      requiredChecksPass(gate, review.checks) &&
-      (!gate.approver_role || review.approver_role === gate.approver_role) &&
-      (review.resolved_by_role === 'human' || canAutoApprove(gate, review.checks ?? {}, context));
-    if (!valid) {
-      throw new SRSRuleError(`Approval required for gate "${gate.gate_id}"`, {
-        required_gate: gate.gate_id,
-      });
-    }
-  }
+    const valid = isBlockingGateReviewValid(
+      review?.status ?? '',
+      review ? requiredChecksPass(gate, review.checks) : false,
+      gate.approver_role ?? '',
+      review?.approver_role ?? '',
+      review?.resolved_by_role ?? '',
+      review ? canAutoApprove(gate, review.checks ?? {}, context) : false,
+    );
+    return !valid;
+  });
   const policy = config.autonomy_policy;
   const operation = `status_${from}_to_${to}`;
   const level =
@@ -203,32 +225,40 @@ export function assertWorkflowTransition(
       ? policy.operations[operation]
       : undefined;
   // Without an evaluator, conditional policy cannot weaken human approval.
-  const conditionalGate = level?.conditions?.length
-    ? (context.resolveAutonomyGate?.(operation, level) ?? true)
-    : undefined;
-  const humanRequired = conditionalGate ?? level?.gate ?? policy?.default_gate ?? false;
-  if (!humanRequired) {
-    return;
-  }
-  let gateType: GateType;
-  if (to === 'implemented') {
-    gateType = 'implementation';
-  } else if (to === 'verified') {
-    gateType = 'verification';
-  } else {
-    gateType = 'content';
-  }
-  const relevant = gates.length
-    ? gates.map((gate) => latestReview(srs, elementId, reviews, gate))
-    : [latestReview(srs, elementId, reviews, undefined, gateType)];
-  if (
-    !relevant.some(
+  const conditionalGate =
+    !failedGate && level?.conditions?.length
+      ? context.resolveAutonomyGate?.(operation, level)
+      : undefined;
+  const humanRequired =
+    !failedGate &&
+    isHumanApprovalRequired(
+      level !== undefined,
+      Boolean(level?.conditions?.length),
+      conditionalGate !== undefined,
+      conditionalGate ?? false,
+      level?.gate ?? false,
+      policy?.default_gate ?? false,
+    );
+  const gateType = humanApprovalGateType(to) as GateType;
+  let hasHumanApproval = false;
+  if (humanRequired) {
+    const relevant = gates.length
+      ? gates.map((gate) => latestReview(srs, elementId, reviews, gate))
+      : [latestReview(srs, elementId, reviews, undefined, gateType)];
+    hasHumanApproval = relevant.some(
       (review) =>
         review?.status === 'approved' &&
         review.resolved_by_role === 'human' &&
         (!level?.approver_role || review.approver_role === level.approver_role),
-    )
-  ) {
+    );
+  }
+  const decision = workflowApproval(Boolean(failedGate), humanRequired, hasHumanApproval);
+  if (decision === 'gate') {
+    throw new SRSRuleError(`Approval required for gate "${failedGate!.gate_id}"`, {
+      required_gate: failedGate!.gate_id,
+    });
+  }
+  if (decision === 'human') {
     throw new SRSRuleError(`Human approval required for ${operation}`, {
       required_operation: operation,
     });

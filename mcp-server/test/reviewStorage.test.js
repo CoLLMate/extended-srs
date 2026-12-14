@@ -16,8 +16,16 @@ import {
 import { createSRSFixture, sampleSRSFiles } from './fixture.js';
 import { readReviews, writeReview } from '../dist/io/reviewStorage.js';
 
-const pending = (review_id = 1) =>
-  JSON.stringify({ review_id, element_id: 'FR-001', gate_type: 'content', status: 'pending' });
+import { core } from '../dist/core.js';
+const project = await core.aggregateDocuments(
+  Object.entries(sampleSRSFiles).map(([path, content]) => ({ path, content })),
+);
+const submitted = core.createReview(
+  project.aggregate.srs,
+  { element_id: 'FR-001', gate_type: 'content' },
+  { id: 1, actor: 'author', timestamp: '2026-01-01T00:00:00.000Z' },
+);
+const pending = (review_id = 1) => JSON.stringify({ ...submitted, review_id });
 
 const worker = fileURLToPath(new URL('../dist/io/reviewStorageWorker.js', import.meta.url));
 
@@ -87,11 +95,23 @@ test('review auto-commit includes only its own record, including literal metacha
       process.env.EXTSRS_AUTO_COMMIT = previous;
     }
   });
-  await fx.writeFile('reviews/FR-[1]/0001.json', pending().replace('FR-001', 'FR-[1]'));
+  const document = await fx.readFile('functional-requirements.md');
+  await fx.writeFile(
+    'functional-requirements.md',
+    document.replace('req_id: "FR-001"', 'req_id: "FR-[1]"'),
+  );
+  const creation = await handleSubmitForReview(fx.specRoot, {
+    element_id: 'FR-[1]',
+    gate_type: 'content',
+  });
+  assert.equal(creation.success, true, creation.error);
+  const record = 'reviews/FR-[1]/0001.json';
+  const { subject, ...legacy } = JSON.parse(await fx.readFile(record));
+  assert.equal(typeof subject, 'string');
+  await fx.writeFile(record, JSON.stringify(legacy));
   await fx.writeFile('reviews/FR-1/0001.json', pending());
   const prefix = path.relative(fx.root, fx.specRoot);
   fx.git(['add', `${prefix}/reviews/FR-1/0001.json`]);
-  // Persisted legacy records can have an arbitrary single-component element ID.
   const result = await handleApproveReview(fx.specRoot, { element_id: 'FR-[1]', review_id: 1 });
   assert.equal(result.success, true);
   assert.deepEqual(

@@ -1,16 +1,21 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
+import { approvalMatchesSubmission, pendingReview, rejectionNeedsReason } from './decisionGuards';
 import { extractElements } from './project';
 import { SRSRuleError } from './errors';
-import { assertLifecycleTransition } from './lifecycle';
+import { resolveReviewTransitionAction } from './kernel';
+import { assertLifecycleTransition, LIFECYCLE_STATES } from './lifecycle';
 import { findElementStatus } from './elementSearch';
 import {
   AUTOMATED_CHECKS,
   canAutoApprove,
+  gatesForTransition,
   getWorkflowConfig,
   requiredChecksPass,
   reviewSubject,
   selectApprovalGate,
+  type ApprovalGate,
+  type WorkflowConfig,
   type WorkflowContext,
 } from './workflow';
 
@@ -85,8 +90,7 @@ export function createReview(
   };
 }
 
-/** Resolve a record without mutating input or writing files. The host applies any returned transition. */
-export function resolveReview(
+function decideReview(
   srs: any,
   reviews: readonly ReviewRecord[],
   args: ReviewResolution,
@@ -94,7 +98,9 @@ export function resolveReview(
   metadata: { actor: string; timestamp: string },
   context: WorkflowContext = {},
 ) {
-  if (decision === 'rejected' && (typeof args.reason !== 'string' || !args.reason.trim())) {
+  if (
+    rejectionNeedsReason(decision, typeof args.reason === 'string' && Boolean(args.reason.trim()))
+  ) {
     throw new SRSRuleError('reason is required for reject_review');
   }
   const review = reviews.find(
@@ -103,16 +109,29 @@ export function resolveReview(
   if (!review) {
     throw new SRSRuleError(`Review #${args.review_id} not found for element "${args.element_id}"`);
   }
-  if (review.status !== 'pending') {
+  if (!pendingReview(review.status)) {
     throw new SRSRuleError(`Review #${args.review_id} is already ${review.status}`);
   }
   const role = args.reviewer_role ?? 'human';
   if (role !== 'human' && role !== 'agent') {
     throw new SRSRuleError(`Invalid reviewer_role "${role}"`);
   }
-  const gate = selectApprovalGate(getWorkflowConfig(srs), review.gate_type, review.gate_id);
+  const config = getWorkflowConfig(srs);
+  const gate = selectApprovalGate(config, review.gate_type, review.gate_id);
   if (decision === 'approved') {
-    if (review.subject !== undefined && review.subject !== reviewSubject(srs, args.element_id)) {
+    if (review.subject === undefined) {
+      throw new SRSRuleError('Submission snapshot unavailable; submit a new review');
+    }
+    if (
+      !approvalMatchesSubmission(
+        review.element_id,
+        args.element_id,
+        review.gate_id ?? '',
+        gate?.gate_id ?? '',
+        review.subject,
+        reviewSubject(srs, args.element_id),
+      )
+    ) {
       throw new SRSRuleError(
         'Review is stale; submit a new review for the current element and workflow',
       );
@@ -150,35 +169,70 @@ export function resolveReview(
       ? { comment: args.comment, checks: args.checks }
       : { reason: args.reason, requested_changes: args.requested_changes }),
   };
-  const target = decision === 'approved' ? gate?.on_approval_status_transition : undefined;
+  return { review, resolved, config, gate };
+}
+
+/** Resolve a record without mutating input or writing files. The host applies any returned transition. */
+export function resolveReview(
+  srs: any,
+  reviews: readonly ReviewRecord[],
+  args: ReviewResolution,
+  decision: 'approved' | 'rejected',
+  metadata: { actor: string; timestamp: string },
+  context: WorkflowContext = {},
+) {
+  const { review, resolved, config, gate } = decideReview(
+    srs,
+    reviews,
+    args,
+    decision,
+    metadata,
+    context,
+  );
+  let target = decision === 'approved' ? gate?.on_approval_status_transition : undefined;
   let transitionPending: { error: string; [key: string]: unknown } | undefined;
   if (target) {
+    const status = findElementStatus(srs, args.element_id) ?? 'draft';
     try {
-      assertLifecycleTransition(
-        srs,
-        args.element_id,
-        findElementStatus(srs, args.element_id) ?? 'draft',
-        target,
-        undefined,
-        { ...context, reviews: reviews.map((record) => (record === review ? resolved : record)) },
-      );
+      assertLifecycleTransition(srs, args.element_id, status, target, undefined, {
+        ...context,
+        reviews: reviews.map((record) => (record === review ? resolved : record)),
+      });
     } catch (error) {
-      if (
-        !(error instanceof SRSRuleError) ||
-        !(
-          error.details.required_gate ||
-          error.details.required_operation ||
-          error.details.unmet_dependencies
-        )
-      ) {
+      const isRuleError = error instanceof SRSRuleError;
+      const action = resolveReviewTransitionAction(
+        true,
+        false,
+        Boolean(isRuleError && error.details.allowed_from_current),
+        Boolean(gate),
+        Boolean(gate && gateAppliesFrom(config, gate, status)),
+        Boolean(
+          isRuleError &&
+          (error.details.required_gate ||
+            error.details.required_operation ||
+            error.details.unmet_dependencies),
+        ),
+      );
+      if (action === 'clear') {
+        // A gate scoped by required_for approves only the operations it names.
+        // Approved where none of them starts, the review is evidence for another
+        // rule, such as a human-only operation, and the status stays as it is.
+        target = undefined;
+      } else if (action === 'pending' && isRuleError) {
+        // Multiple blocking gates can be approved independently. Their final
+        // approval performs the transition; earlier approvals remain recorded.
+        transitionPending = { error: error.message, ...error.details };
+      } else {
         throw error;
       }
-      // Multiple blocking gates can be approved independently. Their final
-      // approval performs the transition; earlier approvals remain recorded.
-      transitionPending = { error: error.message, ...error.details };
     }
   }
   return { review: resolved, new_status: target, transition_pending: transitionPending };
+}
+
+/** Whether the gate governs a transition that starts at status (gatesForTransition). */
+function gateAppliesFrom(config: WorkflowConfig, gate: ApprovalGate, status: string): boolean {
+  return LIFECYCLE_STATES.some((to) => gatesForTransition(config, status, to).includes(gate));
 }
 
 export function getReviewHistory(reviews: readonly ReviewRecord[]) {

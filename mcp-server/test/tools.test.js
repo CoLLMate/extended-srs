@@ -38,7 +38,7 @@ const minimalProject = {
   ].join('\n'),
 };
 
-async function withServer(fx, run) {
+async function withServer(fx, run, autoCommit = false) {
   const client = new Client(
     { name: 'extended-srs-mcp-test', version: '1.0.0' },
     { capabilities: {} },
@@ -49,7 +49,7 @@ async function withServer(fx, run) {
     env: {
       ...process.env,
       EXTENDED_SRS_ROOT: fx.specRoot,
-      EXTSRS_AUTO_COMMIT: 'false',
+      EXTSRS_AUTO_COMMIT: String(autoCommit),
       AGENT_COMMUNICATION_URL: '',
     },
     stderr: 'pipe',
@@ -67,7 +67,7 @@ test('stdio server: tool definitions match the snapshot and the SRS root validat
   try {
     await withServer(fx, async (client) => {
       const { tools } = await client.listTools();
-      assert.equal(tools.length, 13);
+      assert.equal(tools.length, 17);
 
       const snapshot = JSON.stringify({ tools }, null, 2) + '\n';
       if (process.env.UPDATE_SNAPSHOT) {
@@ -211,3 +211,74 @@ test('stdio server: all review tools return an error for a symlinked review dire
     await fx.cleanup();
   }
 });
+
+for (const scenario of [
+  'matching',
+  'changed',
+  'different submission',
+  'unrecorded',
+  'original had no snapshot',
+  'unknown author',
+  'malformed original',
+  'reused review path',
+]) {
+  test(`stdio approve_review checks the legacy submission snapshot: ${scenario}`, async (t) => {
+    const fx = await createSRSFixture({ files: sampleSRSFiles });
+    t.after(() => fx.cleanup());
+    await withServer(
+      fx,
+      async (client) => {
+        const key = { element_id: 'FR-001', review_id: 1 };
+        const creation = await client.callTool({
+          name: 'submit_for_review',
+          arguments: { element_id: key.element_id, gate_type: 'content' },
+        });
+        const submission = JSON.parse(creation.content[0].text);
+        assert.equal(submission.success, true);
+        const record = 'reviews/FR-001/0001.json';
+        const { subject, ...legacy } = JSON.parse(await fx.readFile(record));
+        assert.equal(typeof subject, 'string');
+        if (scenario === 'different submission') {
+          legacy.submitted_at = '2000-01-01T00:00:00Z';
+        }
+        if (scenario === 'unknown author') {
+          delete legacy.submitted_by;
+        }
+        if (scenario === 'malformed original') {
+          await fx.writeFile(record, '{');
+          fx.commitAll('review: submit FR-001 for content review (#1)');
+        }
+        if (scenario === 'reused review path') {
+          await fs.unlink(path.join(fx.specRoot, record));
+          fx.commitAll('Remove retired review');
+          await fx.writeFile(record, JSON.stringify({ ...legacy, subject }));
+          fx.commitAll('review: submit FR-001 for content review (#1)');
+        }
+        await fx.writeFile(record, JSON.stringify(legacy));
+        if (scenario === 'original had no snapshot') {
+          fx.commitAll('review: submit FR-001 for content review (#1)');
+        }
+        if (scenario === 'changed') {
+          const original = await fx.readFile('functional-requirements.md');
+          await fx.writeFile(
+            'functional-requirements.md',
+            original.replace('Auth check', 'New requirement'),
+          );
+        }
+        const approval = await client.callTool({ name: 'approve_review', arguments: key });
+        const result = JSON.parse(approval.content[0].text);
+        const saved = JSON.parse(await fx.readFile(record));
+        if (scenario === 'matching') {
+          assert.equal(result.success, true, result.error);
+          assert.equal(saved.status, 'approved');
+          assert.equal(saved.subject, subject);
+        } else {
+          assert.equal(result.success, false);
+          assert.match(result.error, /submit a new review/i);
+          assert.deepEqual(saved, legacy);
+        }
+      },
+      ['matching', 'changed', 'different submission', 'reused review path'].includes(scenario),
+    );
+  });
+}

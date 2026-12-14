@@ -1,0 +1,11 @@
+{
+  "name": "order-saga-aggregates-ts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "leanfran": "0.16.0"
+  }
+}

@@ -50,6 +50,7 @@
       - "string"  # 作成者名（「役割: 氏名」形式を推奨）
     files:  # 分割されたファイルリスト：分散ファイル構成時の統合対象ファイルパス配列。配列順序で各ファイルを読み込み、後勝ちルールで統合（後続ファイルの同一パスメタデータが前のファイルを上書き）。セキュリティのため相対パス指定のみ許可、../によるディレクトリ遡りは禁止。単一ファイル構成では省略
       - "string"  # 相対パス
+    verification_evidence_dir: "string"  # 検証証拠ディレクトリ：機械生成される検証証拠JSONファイル（VerificationOutcome）を配置するディレクトリへのSRSルートからの相対パス（例: ".verification/evidence"）。セキュリティのため先頭/や\による絶対パス指定および..による上位ディレクトリ参照は禁止
 ```
 
 ## 2. ベストプラクティス
@@ -143,6 +144,7 @@ files:
   - "chapters/04-constraints.md"
   - "design/domain-model.md"
   - "design/system-architecture.md"
+verification_evidence_dir: ".verification/evidence"
 @srs-->
 ```
-**特徴**: files配列で統合順序を明示、チャプター分割による役割分担
+**特徴**: files配列で統合順序を明示、チャプター分割による役割分担、verification_evidence_dirで機械生成証拠の配置先を参照

@@ -1,5 +1,6 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
+import { dependencyIsUnmet, readyForWork } from './decisionGuards';
 import { findElementById } from './elementSearch';
 import { SRSRuleError } from './errors';
 import { assertWorkflowTransition, getWorkflowConfig, type WorkflowContext } from './workflow';
@@ -246,29 +247,26 @@ function unmetFromIndex(
   index: Map<string, ProjectElement[]>,
 ): TypedDependency[] {
   return element.depends_on.filter((dep) => {
-    if (dep.dependency_type === 'soft') {
-      return false;
-    }
     const target = index
       .get(dep.ref_id)
       ?.find((candidate) => !dep.ref_type || candidate.element_type === dep.ref_type);
+    let interfaceAvailable = false;
     if (dep.dependency_type === 'interface') {
-      if (evidence.interfaces?.includes(dep.ref_id)) {
-        return false;
+      interfaceAvailable = evidence.interfaces?.includes(dep.ref_id) ?? false;
+      if (!interfaceAvailable && target) {
+        const definition = findElementById(srs, target.element_id);
+        interfaceAvailable =
+          Array.isArray(definition?.provided_interfaces) &&
+          definition.provided_interfaces.some((contract) => validateInterface(contract));
       }
-      const definition = target && findElementById(srs, target.element_id);
-      // The module schema supplies actual interface contracts. An arbitrary
-      // referenced id (or a completed element) alone does not prove a contract.
-      return (
-        !Array.isArray(definition?.provided_interfaces) ||
-        !definition.provided_interfaces.some((contract) => validateInterface(contract))
-      );
     }
-    if (target) {
-      return target.status !== 'implemented' && target.status !== 'verified';
-    }
-    // Missing references are unresolved, not implicitly completed externals.
-    return !evidence.completed?.includes(dep.ref_id);
+    return dependencyIsUnmet(
+      dep.dependency_type ?? 'hard',
+      target !== undefined,
+      target?.status ?? '',
+      evidence.completed?.includes(dep.ref_id) ?? false,
+      interfaceAvailable,
+    );
   });
 }
 
@@ -321,8 +319,7 @@ export function getUnblockedElements(
       : undefined;
     if (
       !ready ||
-      (workType && ready !== workType) ||
-      unmetFromIndex(srs, element, evidence, index).length
+      !readyForWork(ready, workType ?? '', unmetFromIndex(srs, element, evidence, index).length)
     ) {
       return [];
     }

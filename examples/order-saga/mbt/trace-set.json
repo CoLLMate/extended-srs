@@ -1,0 +1,10 @@
+{
+  "spec": "quint/order_saga_mbt.qnt",
+  "main": "order_saga_mbt",
+  "rows": [
+    { "name": "model-step", "step": "step", "seed": "0x5a6a0001", "samples": 50, "maxSteps": 40 },
+    { "name": "mbt-step", "step": "mbtStep", "seed": "0x5a6a0002", "samples": 100, "maxSteps": 60 },
+    { "name": "no-cancel", "step": "noCancelStep", "seed": "0x5a6a0003", "samples": 100, "maxSteps": 60 },
+    { "name": "late-cancel", "step": "lateCancelStep", "seed": "0x5a6a0004", "samples": 100, "maxSteps": 60 }
+  ]
+}

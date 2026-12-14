@@ -1,0 +1,16 @@
+{
+  "name": "extended-srs-bdd-e2e-adapter",
+  "private": true,
+  "description": "External BDD / E2E adapter for Extended SRS (Gherkin .feature generation from stable AC IDs, channel-separated E2E contract, multi-target equivalence comparison, and VerificationOutcome output)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "extended-srs-core": "file:../../extended-srs-core"
+  }
+}

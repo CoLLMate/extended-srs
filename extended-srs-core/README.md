@@ -111,7 +111,7 @@ console.log({ isValid: validation.isValid, errors: validation.errors });
 - 状態遷移は `common-definitions-schema.json` の遷移図に対応し、テストで図との一致を確認する。`draft → approved` の省略経路にも、`draft → tentative → approved` の承認条件を適用する。不正な現在状態を任意の状態へ変更する経路は設けない。
 - `hard` 依存は依存先が `implemented` または `verified` のときに成立する。`soft` は先行作業を妨げない。`interface` はモジュールの `provided_interfaces`、または呼び出し側が確認した契約の存在を必要とする。見つからない参照を自動的に完了扱いにしない。
 - 外部依存の完了や契約の確認結果は `DependencyEvidence` の `completed` / `interfaces` に ID の配列で渡す。`getUnblockedElements(srs, workType, evidence, workflowContext)` と状態変更の `LifecycleContext.dependency_evidence` で同じ判定を使う。
-- `workflow.config` の `approval_gates` と `autonomy_policy` を参照する。承認ゲートの役割・必須チェック・ブロック指定を確認し、構成や対象要素が変わった古いレビューは承認根拠にしない。複数ゲートがある場合、途中の承認は保存でき、全条件が揃うまで `transition_pending` を返す。
+- `workflow.config` の `approval_gates` と `autonomy_policy` を参照する。承認ゲートの役割・必須チェック・ブロック指定を確認し、構成や対象要素が変わった古いレビューは承認根拠にしない。複数ゲートがある場合、途中の承認は保存でき、全条件が揃うまで `transition_pending` を返す。`required_for` で操作を限定したゲートを、現在の状態から始まる対象操作がない状態で承認した場合、`on_approval_status_transition` へ遷移できなければ状態を変えずに承認だけを返す。
 - 条件式の評価言語は schema に定義されていないため、文字列をコードとして実行しない。自動承認条件は `WorkflowContext.evaluateCondition`、条件付きの自律度判定は `resolveAutonomyGate` を呼び出し側が提供する。評価結果がない場合、自動承認や人間承認の省略は行わない。レビュー基準の自然言語評価やテストの実行も呼び出し側の役割。
 
 レビューの `reviewer_role` は `human` / `agent` の区別、`approver_role` は `product_owner` などプロジェクト上の役割。これらやチェック結果は呼び出し側が確認して渡す情報であり、core 自体は認証やテスト実行を行わない。

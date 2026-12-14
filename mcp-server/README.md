@@ -62,7 +62,7 @@ core は `.npmrc` の `install-links=true` により、リンクではなくビ�
 
 `npm pack` で作るパッケージには、core とその実行時の依存を同梱する（`package.json` の `bundleDependencies`）。パッケージは隣に `extended-srs-core/` がない環境でも、単体でインストールして起動できる。
 
-test の前処理でサーバーを再ビルドする。テストは、状態遷移・レビュー・履歴に加えて、stdio で起動したサーバーの 13 ツールの定義と SRS ルートの検証、パッケージに core と依存が欠けずに入ることを確認する。テストの Git 操作は一時リポジトリだけで行う。各テストワーカーの起動時に Git のリポジトリ・index・設定の上書きを外し、`user.useConfigOnly=true` を設定する。コミットの名前とメールは fixture が一時リポジトリに用意する。
+test の前処理でサーバーを再ビルドする。テストは、状態遷移・レビュー・履歴に加えて、stdio で起動したサーバーのツール定義と SRS ルートの検証、パッケージに core と依存が欠けずに入ることを確認する。テストの Git 操作は一時リポジトリだけで行う。各テストワーカーの起動時に Git のリポジトリ・index・設定の上書きを外し、`user.useConfigOnly=true` を設定する。コミットの名前とメールは fixture が一時リポジトリに用意する。
 
 `test:coverage` のレポートは `coverage/` に出力する。
 
@@ -74,11 +74,14 @@ test の前処理でサーバーを再ビルドする。テストは、状態遷
 
 ## ツール
 
-現行の 13 ツールを提供する。
+現行の 17 ツールを用途別に示す。
 
 | 操作 | ツール |
 | --- | --- |
 | 文書の検証・集約 | `validate_extended_srs` |
+| SRS の説明・ルール原文と形式モデルの定義・注釈の照合 | `inspect_formal_traceability` |
+| 外部ツールが生成した検証証拠の登録 | `record_verification` |
+| 要件ごとの網羅状況・鮮度と、未検証項目・不足した否定対照の取得 | `get_verification_coverage`、`get_verification_gaps` |
 | 要素の状態と着手可能な要素の取得 | `get_project_state`、`get_unblocked_elements` |
 | 本文とメタデータの整合性を評価するための情報取得 | `check_consistency` |
 | 状態・変更履歴の取得 | `get_status_history`、`get_change_log` |
@@ -87,6 +90,17 @@ test の前処理でサーバーを再ビルドする。テストは、状態遷
 
 `check_consistency` は評価対象の本文とメタデータの組を返す。意味的な整合性の判定は、呼び出し側の AI エージェントや利用者が行う。入力パラメーターは [test/mcp-tools.json](test/mcp-tools.json) を参照する。
 
+### 外部ツールの結果を登録する
+
+検証を実行する環境では、Extended SRS に同梱したアダプターから必要なレーンを選べます。[検証アダプターの導入](../adapters/README.md)
+
+1. `EXTENDED_SRS_ROOT` を対象の `srs.md` のあるディレクトリに設定し、manifest の `verification_evidence_dir` に保存先を指定する。`validate_extended_srs` で SRS とモデル参照を確認する。
+2. `inspect_formal_traceability` に要件 ID（例 `{"ref":"SAF-001"}`）を渡す。`matched` の行では SRS の記述とモデルの式を読み比べる。不変条件に `rule` があれば、説明とルールの両方を原文で確認できる。
+3. 選んだ外部ツールで検証を実行する。SRS ルートの `verification-run/quint.json` に結果を出力した場合は、`record_verification` を `{"file_path":"verification-run/quint.json"}` で呼び出す。JSON を直接渡す場合は `outcome` を使う。登録に成功すると `written_path` が SRS ルートからの相対パスで返る。
+4. `get_verification_coverage` と `get_verification_gaps` を `{}` で呼び出す。必要なレーンの未検証項目、`stale_outcomes`、不足・失敗した否定対照を確認する。壊したモデルで期待した違反を検出した証拠は `control: true`、`result: "failed"` となる。
+
+入力から証拠ファイルを生成する手順は[注文サーガの実行例](../examples/order-saga/quint/README.md#quint-の結果を-mcp-に登録する)を参照する。
+
 ## ソースの責務
 
 SRS の解釈は `extended-srs-core/api` の `CoreApiV1` を通して実行する。`tools/` は core の処理と I/O を組み合わせるハンドラーで、Schema のルールを再実装しない。
@@ -94,6 +108,7 @@ SRS の解釈は `extended-srs-core/api` の `CoreApiV1` を通して実行す�
 | ソース | 責務 |
 | --- | --- |
 | `tools/validate.ts` | 文書を取得し、core の検証結果を応答に整形する |
+| `tools/verification.ts` | 形式モデルとの照合、証拠の登録、検証網羅・ギャップの取得 |
 | `tools/project.ts` | core に状態一覧・着手可否を問い合わせ、必要なレビュー記録を渡す |
 | `tools/consistency.ts` | 安全に文書を読み、core の YAML と本文の対応付けを返す |
 | `tools/lifecycle.ts` | core が作成した変更案を競合確認付きで保存し、自動 commit を行う |
@@ -181,7 +196,7 @@ Git 履歴の取得も、処理開始時のルートディレクトリを保持�
 
 `draft → approved` にも省略した `tentative` の承認条件を適用する。`rejected` への変更には理由が必要で、不正な現在状態からの強制遷移は受け付けない。
 
-レビューの承認・差戻しと要素のライフサイクル操作は別のツール。`workflow.config.approval_gates` に `on_approval_status_transition` がある場合、レビュー承認後に指定の状態変更も行う。承認ゲートの役割と必須チェック、自律度ポリシーの人間承認を core が確認し、`set_element_status` / `approve_element` からの変更にも同じ条件を適用する。
+レビューの承認・差戻しと要素のライフサイクル操作は別のツール。`workflow.config.approval_gates` に `on_approval_status_transition` がある場合、レビュー承認後に指定の状態変更も行う。`required_for` で操作を限定したゲートは、現在の状態から始まる対象操作がなく、指定の状態へ遷移できないとき、承認だけを記録して状態を変えない。この承認は、ゲートのない人間承認の操作（例: `status_in_progress_to_in_review`）の根拠に使える。承認ゲートの役割と必須チェック、自律度ポリシーの人間承認を core が確認し、`set_element_status` / `approve_element` からの変更にも同じ条件を適用する。
 
 同じ `gate_type` のゲートが複数ある場合、提出時に `gate_id` を指定する。承認時の `approver_role` は `product_owner` 等のプロジェクト上の役割で、`reviewer_role`（human / agent）とは別。必須の自動チェック結果は `checks` に渡す。MCP はチェックを実行せず、呼び出し側が実施・確認した結果を受け取る。条件式を評価する仕組みは MCP に組み込んでいないため、未評価の自動承認条件は人間レビューを必要とする。
 
@@ -205,7 +220,7 @@ Plan の保存・タスク実行・ディスパッチはこの MCP の範囲に�
 
 ## インターフェースの変更検知
 
-[test/mcp-tools.json](test/mcp-tools.json) は、13 ツールの名前・説明・入力 Schema を保存した検証用スナップショット。
+[test/mcp-tools.json](test/mcp-tools.json) は、公開ツールの名前・説明・入力 Schema を保存した検証用スナップショット。
 サーバーや接続するエージェントが実行時に読み込む設定ファイルではない。
 ツール定義は [src/protocol/tools.ts](src/protocol/tools.ts) にあり、MCP のツール一覧として接続先へ返す。
 

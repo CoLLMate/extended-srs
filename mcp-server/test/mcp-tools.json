@@ -223,6 +223,15 @@
               },
               "performance_benchmark_met": {
                 "type": "boolean"
+              },
+              "verification_complete": {
+                "type": "boolean"
+              },
+              "no_stale_evidence": {
+                "type": "boolean"
+              },
+              "controls_passed": {
+                "type": "boolean"
               }
             },
             "additionalProperties": false
@@ -408,6 +417,74 @@
           "element_id",
           "reason"
         ]
+      }
+    },
+    {
+      "name": "get_verification_gaps",
+      "description": "List verification gaps for the SRS project: unverified required properties, not-applicable cells, stale verification evidence, missing or failed/stale negative controls, and uncovered/partial/omitted/contradictory formal model mappings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lane": {
+            "type": "string",
+            "description": "Optional verification lane filter (e.g., \"model_check\", \"e2e\"). Omit to inspect all lanes."
+          }
+        }
+      }
+    },
+    {
+      "name": "get_verification_coverage",
+      "description": "Summarize verification coverage across properties and verification lanes, combining formal model coverage (domain-model.formal_models) and machine-generated verification evidence (manifest.verification_evidence_dir) with SHA-256 freshness checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lane": {
+            "type": "string",
+            "description": "Optional verification lane filter (e.g., \"model_check\", \"e2e\"). Omit to return all lanes."
+          }
+        }
+      }
+    },
+    {
+      "name": "record_verification",
+      "description": "Validate a VerificationOutcome JSON object (inline or from a relative file path inside the SRS root) against extended-srs-core contracts and safely store it under manifest.verification_evidence_dir.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "object",
+            "description": "Inline VerificationOutcome JSON object produced by an external verification adapter. Mutually exclusive with file_path."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Relative path inside the SRS root to a VerificationOutcome JSON file to validate and import. Mutually exclusive with outcome."
+          },
+          "filename": {
+            "type": "string",
+            "description": "Optional sanitized destination filename under manifest.verification_evidence_dir (must be a plain filename without path separators)."
+          }
+        }
+      }
+    },
+    {
+      "name": "inspect_formal_traceability",
+      "description": "Compare SRS requirements 1-to-1 against formal model definitions (.qnt / .tla). Returns paired SRS natural-language requirements, formal code snippets, preceding @srs-ref comments, bidirectional match status, and review hints for checking missing conditions, partial flags, and negative controls.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "description": "Optional formal model ID filter (from domain-model.formal_models[].id)."
+          },
+          "ref": {
+            "type": "string",
+            "description": "Optional SRS element/property ID filter (e.g., \"INV-LC-001\", \"SAF-001\")."
+          },
+          "file": {
+            "type": "string",
+            "description": "Optional formal model relative file path filter (e.g., \"quint/lifecycle.qnt\")."
+          }
+        }
       }
     }
   ]

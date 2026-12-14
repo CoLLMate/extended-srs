@@ -21,7 +21,19 @@
 | `false` | 人間承認を要求しない | 実行可否は状態・依存条件なども含めて判定する |
 | `true` | 人間の承認を要求する | 公式 core / MCP は対応する状態遷移・レビューで判定する |
 設定したすべての操作を公式 MCP が実行・制御するわけではない。実行者の認証と役割の確認は利用側が行う。条件式の評価、自動チェックの実行、コミット時の整合性チェックには利用側の連携が必要。
-### 1.4 意思決定記録
+### 1.4 承認ゲートの範囲と承認後の遷移
+| 設定 | 意味 |
+|------|------|
+| `required_for` | このゲートが守る操作（例: `tentative_to_approved`）。省略すると、`on_approval_status_transition` へのすべての遷移を守る |
+| `on_approval_status_transition` | ゲートのレビューを承認したときに遷移する状態 |
+
+承認したときは、`on_approval_status_transition` へ遷移する。ほかのゲートや人間承認、依存関係の条件が揃っていない場合は、承認を記録して遷移を保留する。承認先へライフサイクル上遷移できない場合は、ゲートの範囲で扱いが分かれる。
+
+- 範囲内（現在の状態から始まる対象操作がある。`required_for` を省略したゲートは常に範囲内）: 設定の誤りとして承認を拒否する
+- 範囲外（現在の状態から始まる対象操作がない）: 状態を変えずに承認だけを記録する。この承認は、ゲートのない人間承認の操作（例: `status_in_progress_to_in_review` の `gate: true`）の根拠になる
+
+範囲外でも承認先へ遷移できる場合（例: `draft → approved`）は遷移する。
+### 1.5 意思決定記録
 プロジェクトレベルの決定事項（`decisions`）と未解決の意思決定（`pending_decisions`）を構造化して管理する。これにより決定の経緯と根拠をトレーサブルに保持し、AI/人間どちらが後から参照しても意図を正確に理解できる。
 
 ## YAML構造
@@ -139,7 +151,7 @@
         - # 承認ゲート設定
           gate_id: "string"  # ✅
           gate_type: "content"/"implementation"/"verification"/"architecture"  # ✅
-          required_for:
+          required_for:  # このゲートが守る操作（`<from>_to_<to>` または `status_<from>_to_<to>`）。省略すると on_approval_status_transition へのすべての遷移を守る
             - "string"  #
           approver_role: "string"
           auto_approve_conditions:
@@ -147,7 +159,7 @@
           automated_checks:
             - "string"  #
           blocking: boolean
-          on_approval_status_transition: "approved"/"in_progress"/"implemented"/"verified"  # ゲート承認時に遷移する SRS ステータス値（例: content ゲート承認 → approved、implementation ゲート承認 → implemented）
+          on_approval_status_transition: "approved"/"in_progress"/"implemented"/"verified"  # ゲート承認時に遷移する SRS ステータス値（例: content ゲート承認 → approved、implementation ゲート承認 → implemented）。ゲートの範囲外（現在の状態から始まる対象操作がない）で遷移できないときは、状態を変えずに承認だけを記録する。範囲内で遷移できない設定では承認を拒否する
       consistency_check:  # 整合性チェック設定：YAML ↔ Markdown 双方向整合性チェックの設定
         enabled: boolean
         check_on_commit: boolean  # commit 時に自動チェックを要求する方針。実行には利用側での連携が必要で、公式 MCP は自動実行しない

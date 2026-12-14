@@ -1,0 +1,1510 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "go": {
+      "inputs": {
+        "compiler": "15/4.35.0",
+        "library": "2e50203e272af87130394c258690df13f3fb60bb5ec51f571828981df32ff88c",
+        "host": "08acd7ee41fb54c7cc74c8105f952836e6372d80967d33fa30eb05f31875f92f",
+        "proofs": "11b93d0119c1b32945c55e3d931c69d40883d27fce71c7da030ef0de7eceaf02"
+      },
+      "blocks": [
+        {
+          "name": "example.com/ordersaga/inventory",
+          "source": "inventory/inventory.go",
+          "hash": "55cec2ab023450332855a1c18f6bf64b5ed70588d000825e7e149a08bd7ef357"
+        },
+        {
+          "name": "example.com/ordersaga/order",
+          "source": "order/order.go",
+          "hash": "f703a9efc5906ea5f546212b12bb515c5a8c1642bead23b47a8bb52eee4a6d0f"
+        },
+        {
+          "name": "example.com/ordersaga/payment",
+          "source": "payment/payment.go",
+          "hash": "d6a42daa25b00eee65905b0fcecd8e2c43b063b8f759bcebcdd7b0ae46267d0e"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "example.com/ordersaga/inventory.HeldQuantity",
+          "source": "inventory/inventory.go",
+          "hash": "e08be4a6870d79bb87961c50793258c8486d012fe45a48525b224f54d7e8f365",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.HeldQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 124
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.NewOrderId",
+          "source": "inventory/inventory.go",
+          "hash": "c9f931b735a0e127d568f75a880e3593f075059fedb58cf6993224fb07cd9489",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.NewOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 254
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 261
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.newOrderIdSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279",
+              "extern": "go:example.com/ordersaga/inventory#NewOrderId(string)example.com/ordersaga/inventory.OrderId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.OrderId,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.NewQuantity",
+          "source": "inventory/inventory.go",
+          "hash": "7831bd2da6bcbb9bee7786566030b424a9d4ba827897a38e6cc7f3c8bdaa711a",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.NewQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 286
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 295
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.newQuantitySpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279",
+              "extern": "go:example.com/ordersaga/inventory#NewQuantity(int64)example.com/ordersaga/inventory.Quantity@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.Quantity,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.NewSku",
+          "source": "inventory/inventory.go",
+          "hash": "6df589c31fafcc478a5b654d8202aa66307a4b29c251c9e15a27cedd0f0e8adb",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.NewSku",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 270
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 277
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.newSkuSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279",
+              "extern": "go:example.com/ordersaga/inventory#NewSku(string)example.com/ordersaga/inventory.Sku@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.Sku,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.PushInt",
+          "source": "inventory/inventory.go",
+          "hash": "7097c9675683fa43ce34fa78cc7b25c6d113eb202e69b8e53999ac09600cc86a",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.PushInt",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 84
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.PushString",
+          "source": "inventory/inventory.go",
+          "hash": "396340cfabb5c8ca46de5b5ba303cd899a40192940291131a88ece1a349afe56",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.PushString",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 81
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.Release",
+          "source": "inventory/inventory.go",
+          "hash": "dc4651452ae5772824eb0a9a80ea297dad0ad54d841b2a221e11bf7711009132",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.Release",
+          "dependencies": ["example.com/ordersaga/inventory.ReleaseStatuses"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 496
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 497
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 498
+            },
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 413
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.ReleaseStatuses",
+          "source": "inventory/inventory.go",
+          "hash": "b283873c6130d294fc8a6738caa8f958f21cb956cccfe28ca592822a5c64a381",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.ReleaseStatuses",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 176
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/inventory.Reserve",
+          "source": "inventory/inventory.go",
+          "hash": "36ca7167c0b72ee53f8301384fcae53c9bdccdaf75f89d99204ae210ed25f87a",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f696e76656e746f7279.Reserve",
+          "dependencies": ["example.com/ordersaga/inventory.HeldQuantity", "example.com/ordersaga/inventory.PushString", "example.com/ordersaga/inventory.PushInt"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 493
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 494
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 495
+            },
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 312
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.Confirm",
+          "source": "order/order.go",
+          "hash": "3542495e90125c35bd1c59c18aa64a1cdb8fc5b08ee88a8ca83d20d535719c14",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Confirm",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 615
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 627
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 639
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 651
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 663
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 675
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 687
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 699
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 711
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 150
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.confirmSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#Confirm(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.NewCustomerId",
+          "source": "order/order.go",
+          "hash": "a7c1993e6556d5a5720f693225d82ff62b5abcf1d534ddd9d10dc323f4f7eaab",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.NewCustomerId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 41
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 48
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.newCustomerIdSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#NewCustomerId(string)example.com/ordersaga/order.CustomerId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.CustomerId,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.NewMoney",
+          "source": "order/order.go",
+          "hash": "4f916fc622cd1200e82e709b770e6991e5e97f194c8e6d8d89446150bb76ef70",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.NewMoney",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 97
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 106
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.newMoneySpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#NewMoney(int64)example.com/ordersaga/order.Money@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Money,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.NewOrderId",
+          "source": "order/order.go",
+          "hash": "66002e17e3583eed1379a141400e8374529730df9c4a8965f8f9bb2a5ffb3e78",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.NewOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 25
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 32
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.newOrderIdSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#NewOrderId(string)example.com/ordersaga/order.OrderId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderId,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.NewQuantity",
+          "source": "order/order.go",
+          "hash": "3e3e78960728d3e06e822e076ed00e59e16157cd051770687855720bb042cd72",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.NewQuantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 73
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 82
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.newQuantitySpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#NewQuantity(int64)example.com/ordersaga/order.Quantity@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Quantity,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.NewSku",
+          "source": "order/order.go",
+          "hash": "ef495dd78e4884f7a156b05d84996dffc0f1642ed6b973e0cfea4e39e378b6e5",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.NewSku",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 57
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 64
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.newSkuSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#NewSku(string)example.com/ordersaga/order.Sku@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Sku,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.Place",
+          "source": "order/order.go",
+          "hash": "5323443d6e0d6339e761b4727ec2495364ed557a9e9466acc4c6ee86d90039df",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Place",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 174
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 199
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 224
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 249
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 274
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 299
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 324
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 349
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 374
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 121
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.placeSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#Place(example.com/ordersaga/order.OrderId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderId,example.com/ordersaga/order.CustomerId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.CustomerId,example.com/ordersaga/order.Sku@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Sku,example.com/ordersaga/order.Quantity@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Quantity,example.com/ordersaga/order.Money@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.Money)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RecordAuthorizationResult",
+          "source": "order/order.go",
+          "hash": "b0d03604125ed6fb7fd3303f7d7ddccbef4a987c63984d79e3416f24744f7b6e",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RecordAuthorizationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 507
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 519
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 531
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 543
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 555
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 567
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 579
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 591
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 603
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 144
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.recordAuthorizationResultSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RecordAuthorizationResult(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.OrderSagaOrderAuthorizationOutcome@OrderSaga.Order.AuthorizationOutcome)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RecordCaptured",
+          "source": "order/order.go",
+          "hash": "eb4a1c1ba9750a9754b8307e83d2f36b6491ef69afe61c8a3bd8d0006a0ef9c6",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RecordCaptured",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 723
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 735
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 747
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 759
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 771
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 783
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 795
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 807
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 819
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 156
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.recordCapturedSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RecordCaptured(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RecordReleased",
+          "source": "order/order.go",
+          "hash": "4b9a092ef41d3f605285a0a966cdeda6baa45a056f7b2486acf42cb86ace9bff",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RecordReleased",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 939
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 951
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 963
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 975
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 987
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 999
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1011
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1023
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1035
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 168
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.recordReleasedSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RecordReleased(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RecordReservationResult",
+          "source": "order/order.go",
+          "hash": "c2e78e559534edab2f696c347e50123e3df2d21d115b2124223c3ff0a33ef819",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RecordReservationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 399
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 411
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 423
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 435
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 447
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 459
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 471
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 483
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 495
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 138
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.recordReservationResultSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RecordReservationResult(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.OrderSagaOrderReservationResult@OrderSaga.Order.ReservationResult)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RecordVoided",
+          "source": "order/order.go",
+          "hash": "36f18e25d4831c2546d44277be5e9229fb8265a6b048fc27ec0e634db5b657f4",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RecordVoided",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 831
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 843
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 855
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 867
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 879
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 891
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 903
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 915
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 927
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 162
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.recordVoidedSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RecordVoided(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/order.RequestCancel",
+          "source": "order/order.go",
+          "hash": "10a7a48b3eaf1ffaa664835b74a6d2f5a7781fc8eee35a2e7cda005ffaeddc11",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.RequestCancel",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 187
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 212
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 237
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 262
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 287
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 312
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 337
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 362
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 387
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 132
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.requestCancelSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572",
+              "extern": "go:example.com/ordersaga/order#RequestCancel(example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo)example.com/ordersaga/order.OrderGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.OrderGo,example.com/ordersaga/order.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f6f72646572.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.Capture",
+          "source": "payment/payment.go",
+          "hash": "3063f3bd3e927a9fc3b2b247c659f1dc315f7612900606fa7926720019524554",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.Capture",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 268
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 280
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 292
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 116
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.captureSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#Capture(example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.NewMoney",
+          "source": "payment/payment.go",
+          "hash": "9d8b0ffcd58d2696e657c56adc548fcd85436eecb580cae3431e40a0550017bc",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.NewMoney",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 77
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 86
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.newMoneySpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#NewMoney(int64)example.com/ordersaga/payment.Money@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.Money,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.NewOrderId",
+          "source": "payment/payment.go",
+          "hash": "3debc2a963cf9f022bc909626402330c7c273067d491974802cec6d278f5d37b",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.NewOrderId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 45
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 52
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.newOrderIdSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#NewOrderId(string)example.com/ordersaga/payment.OrderId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.OrderId,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.NewPaymentId",
+          "source": "payment/payment.go",
+          "hash": "c3b80e72eff34ee91afdcb4fe0feba8bb39bfd01cc521257fa6086897ab4ba8f",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.NewPaymentId",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 61
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 68
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.newPaymentIdSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#NewPaymentId(string)example.com/ordersaga/payment.PaymentId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentId,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.RecordAuthorizationResult",
+          "source": "payment/payment.go",
+          "hash": "2e45f87dab5bf96b4120cecf8e66f96ef4cad4d06f7fbbf75dce9f5c7db17c7f",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.RecordAuthorizationResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 160
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 172
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 184
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 110
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.recordAuthorizationResultSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#RecordAuthorizationResult(example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.OrderSagaPaymentAuthorizationResult@OrderSaga.Payment.AuthorizationResult)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.RecordQueryResult",
+          "source": "payment/payment.go",
+          "hash": "3eb6b62030dad0ec20eb0c9da670c2b54679aa5d1f234e9821c33c0c3652993a",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.RecordQueryResult",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 232
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 244
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 256
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 114
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.recordQueryResultSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#RecordQueryResult(example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.OrderSagaPaymentQueryResult@OrderSaga.Payment.QueryResult)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.RecordTimeout",
+          "source": "payment/payment.go",
+          "hash": "2a91b961cb3581cce284f1f698168c5cadaf95ffd7573677a919868276834896",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.RecordTimeout",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 196
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 208
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 220
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 112
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.recordTimeoutSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#RecordTimeout(example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.RequestAuthorization",
+          "source": "payment/payment.go",
+          "hash": "b60b9e4340c0b1b56b898eebc5c198d3b14fe38b79565411a372fa63d876d0ca",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.RequestAuthorization",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 121
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 134
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 147
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 101
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.requestAuthorizationSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#RequestAuthorization(example.com/ordersaga/payment.PaymentId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentId,example.com/ordersaga/payment.OrderId@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.OrderId,example.com/ordersaga/payment.Money@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.Money)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo,bool"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/ordersaga/payment.Void",
+          "source": "payment/payment.go",
+          "hash": "861b43ded4273be8d3e00529a97f05d8b38fc8316834b82de43adfa32042657a",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.Void",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 304
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 316
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 328
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 118
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.voidSpec",
+              "module": "LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74",
+              "extern": "go:example.com/ordersaga/payment#Void(example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo)example.com/ordersaga/payment.PaymentGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.PaymentGo,example.com/ordersaga/payment.EventGo@LeanGoEmbed.B6578616d706c652e636f6d2f6f72646572736167612f7061796d656e74.EventGo"
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "typescript": {
+      "compiler": "11/4.35.0",
+      "require": [
+        {
+          "name": "stock-chain",
+          "path": "../lean"
+        }
+      ],
+      "inputs": "1da476b110960a29655c9a796f991b3227b07f96ae91d099bf2514bf1247b231",
+      "blocks": [
+        {
+          "name": "src/stock.ts:spec",
+          "source": "src/stock.ts",
+          "hash": "8df90c4d43b65a3b90824de8f622399ecccc2fd45383b9123589c374df672218",
+          "support": "5b0dc1238d4b2cb9dc90d9f8d69bff4df8ac2fc22f8569bb0e551292267d9f15",
+          "files": ["src/_lean/stock.ts", "src/_lean/stock__spec.block.ts", "src/_lean/stock__spec.ts"]
+        }
+      ],
+      "files": []
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "rust": {
+      "inputs": {
+        "compiler": "8/4.35.0",
+        "library": "945acb6a73f8b09b303abe1c06ed73bffd4a013928a60f751c8b6b18cf6c8b71",
+        "host": "6b95d0e06ac79d7b79e8fadd7634d2afd841afb824237c7ebf879f85d91a4a43",
+        "proofs": "68dd626eca4c71b8ddc296695ab97287a6368c2ed2f68aaff275fb7e04a96169"
+      },
+      "blocks": [
+        {
+          "name": "stock_chain::spec",
+          "source": "src/lib.rs",
+          "hash": "3764c3e94df86ce319af649d95a3d8dc8fe97d66f8c12dc8de0e773799d07bd2"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "stock_chain::release",
+          "source": "src/lib.rs",
+          "hash": "sha256:879a8ac58233663578bc55a78af1901689c510f1baf7ab066a2ed713798953a4",
+          "model": "stock_chain.release",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 56
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:f63bb2b091f4b35c43764071b446c2c71fb459538962e2faf409ad2cf8d47604",
+                "rust": "stock_chain::release"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:cb6171fdb03ae55925fbf2746b994e43a4ff51eb37aac6a08fe2f3d7cfa57af3",
+                "label": "refines",
+                "spec": "spec.release",
+                "spec_block": "stock_chain::spec",
+                "spec_hash": "sha256:f967750cdab28e66fe19f5d85c67213b5977b4e39d564e5aedaeae5755b552fd"
+              }
+            ]
+          }
+        },
+        {
+          "id": "stock_chain::reserve",
+          "source": "src/lib.rs",
+          "hash": "sha256:2d3b84ee2569a1bd257dae609cb0bbd4328b90a2d316e4e74da5f0f8676b7b4d",
+          "model": "stock_chain.reserve",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 25
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:51be1bd76fabc6ea1845ba35ae31444d85932c85de27d1c4ead8d084ab346d8c",
+                "rust": "stock_chain::reserve"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:ef2e8dd2f753af61ce6d26d5c6ea0c9ae44e404fa07efe673f0e3684042b2821",
+                "label": "refines",
+                "spec": "spec.reserve",
+                "spec_block": "stock_chain::spec",
+                "spec_hash": "sha256:f967750cdab28e66fe19f5d85c67213b5977b4e39d564e5aedaeae5755b552fd"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,16 +1,26 @@
 #!/usr/bin/env node
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
+import { createRequire } from 'node:module';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import {
+  CallToolRequestSchema,
+  ListResourcesRequestSchema,
+  ListToolsRequestSchema,
+  ReadResourceRequestSchema,
+} from '@modelcontextprotocol/sdk/types.js';
 import { tools } from './protocol/tools.js';
 import { dispatchTool } from './protocol/dispatch.js';
+import { listGuideResources, readGuideResource } from './protocol/resources.js';
+
+const require = createRequire(import.meta.url);
+const { version: serverVersion } = require('../package.json') as { version: string };
 
 async function main() {
   const server = new Server(
-    { name: 'extended-srs-server', version: '1.0.3' },
-    { capabilities: { tools: {} } },
+    { name: 'extended-srs-server', version: serverVersion },
+    { capabilities: { tools: {}, resources: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
   server.setRequestHandler(CallToolRequestSchema, async (request) =>
@@ -19,6 +29,12 @@ async function main() {
       request.params.name,
       request.params.arguments ?? {},
     ),
+  );
+  server.setRequestHandler(ListResourcesRequestSchema, async () => ({
+    resources: listGuideResources(),
+  }));
+  server.setRequestHandler(ReadResourceRequestSchema, async (request) =>
+    readGuideResource(request.params.uri),
   );
   await server.connect(new StdioServerTransport());
   console.error('Extended SRS MCP Server running on stdio');

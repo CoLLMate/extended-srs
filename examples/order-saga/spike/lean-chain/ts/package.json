@@ -1,0 +1,8 @@
+{
+  "name": "stock-chain-ts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "leanfran": "0.16.0"
+  }
+}

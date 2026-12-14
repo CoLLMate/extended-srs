@@ -1,0 +1,58 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "go": {
+      "inputs": {
+        "compiler": "15/4.35.0",
+        "library": "2e50203e272af87130394c258690df13f3fb60bb5ec51f571828981df32ff88c",
+        "host": "d3bb9397bd009612764b7759940342a326fb75cfa06bf9bc6275762b62b36759",
+        "proofs": "71f6194563e18f5859a5f40522421723cc9de1307e89b75b5e3758f5d2dd6e27"
+      },
+      "blocks": [
+        {
+          "name": "example.com/stockchain/stock",
+          "source": "stock/stock.go",
+          "hash": "393955ec533dfb294f5ee1a309ac2eec74e247d5daa3fa61ca94581291f13d10"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "example.com/stockchain/stock.Release",
+          "source": "stock/stock.go",
+          "hash": "1d3b963b0c19de87ee7a474c786abab47528cd9e1ca3f53b4d86b4b9015ff973",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f73746f636b636861696e2f73746f636b.Release",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 34
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "example.com/stockchain/stock.Reserve",
+          "source": "stock/stock.go",
+          "hash": "67ea7b1cdc395a966b2bb2ed7386cb93cb2c766892075f30b79a4b59566a0bfd",
+          "model": "LeanGoModel.B6578616d706c652e636f6d2f73746f636b636861696e2f73746f636b.Reserve",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 12
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

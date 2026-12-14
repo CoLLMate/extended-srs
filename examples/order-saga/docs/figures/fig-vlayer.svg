@@ -1,0 +1,67 @@
+<!-- Copyright (c) 2026 CoLLMate, Inc. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Noto Sans JP, Noto Sans CJK JP, sans-serif"><title>検証記録層の全体アーキテクチャ</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15364a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0077ad"/></marker></defs><rect width="1500" height="1000" fill="#fff"/><rect x="30" y="20" width="1440" height="475" rx="4" fill="#fff" stroke="#15364a" stroke-width="1.5"/>
+<text x="50" y="54" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">9 つのツール別アダプター (keep / parse / version)</text>
+<rect x="50" y="70" width="1400" height="150" rx="6" fill="#f6fafc" stroke="#0077ad" stroke-width="1.5"/>
+<text x="70" y="98" font-size="18" text-anchor="start" fill="#0077ad" font-weight="700">仕様を検証するアダプター</text>
+<rect x="50" y="236" width="1400" height="248" rx="6" fill="#f5f5f3" stroke="#5b7585" stroke-width="1.5"/>
+<text x="70" y="264" font-size="18" text-anchor="start" fill="#5b7585" font-weight="700">実装を検証するアダプター</text>
+<rect x="70" y="114" width="420" height="86" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="86" y="150.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">quint (TLC / Apalache / Test)</text>
+<text x="86" y="175.5" font-size="18" text-anchor="start" fill="#0077ad">モデル検査と 12 シナリオ到達性を検証する</text>
+<rect x="540" y="114" width="420" height="86" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="556" y="150.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">tlc (TLC 単独・差し替え実証)</text>
+<text x="556" y="175.5" font-size="18" text-anchor="start" fill="#0077ad">モデル検査が TLA+ 仕様を直接検証する</text>
+<rect x="1010" y="114" width="420" height="86" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1026" y="150.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">lean (Veil / lake build)</text>
+<text x="1026" y="175.5" font-size="18" text-anchor="start" fill="#0077ad">Lean が仕様の証明・詳細化を検証する</text>
+<rect x="70" y="280" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="86" y="316.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">leanfran (TS / Go / Rust)</text>
+<text x="86" y="341.5" font-size="18" text-anchor="start" fill="#0077ad">3 言語の中核実装の証明を検証する</text>
+<rect x="540" y="280" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="556" y="316.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">aeneas (Charon)</text>
+<text x="556" y="341.5" font-size="18" text-anchor="start" fill="#0077ad">Rust 翻訳の透明性を検証する</text>
+<rect x="1010" y="280" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="1026" y="316.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">mbt (TS / Go / Rust)</text>
+<text x="1026" y="341.5" font-size="18" text-anchor="start" fill="#0077ad">外殻を 350 トレースで照合する</text>
+<rect x="70" y="382" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="86" y="418.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">bdd (GWT 12 本 / TS・Go・Rust)</text>
+<text x="86" y="443.5" font-size="18" text-anchor="start" fill="#0077ad">受入条件を 3 言語で検証する</text>
+<rect x="540" y="382" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="556" y="418.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">pbt (fast-check / rapid / proptest)</text>
+<text x="556" y="443.5" font-size="18" text-anchor="start" fill="#0077ad">境界・金額・安全性をランダム検証する</text>
+<rect x="1010" y="382" width="420" height="86" rx="4" fill="#eceff1" stroke="#15364a" stroke-width="1.5"/>
+<text x="1026" y="418.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">mutation (TS / Go / Rust)</text>
+<text x="1026" y="443.5" font-size="18" text-anchor="start" fill="#0077ad">外殻テストの検出力を実測する</text>
+<rect x="610" y="580" width="280" height="90" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="626" y="618.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">update.ts</text>
+<text x="626" y="643.5" font-size="18" text-anchor="start" fill="#15364a">実行・ログ記録・集約</text>
+<rect x="1050" y="580" width="280" height="90" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1066" y="618.5" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">coverage.md</text>
+<text x="1066" y="643.5" font-size="18" text-anchor="start" fill="#15364a">網羅表（自動生成）</text>
+<path d="M750,495 L750,580" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="766" y="530" font-size="18" text-anchor="start" fill="#15364a">共通の Outcome 形式で</text>
+<text x="766" y="554" font-size="18" text-anchor="start" fill="#15364a">結果を渡す</text>
+<path d="M890,625 L1050,625" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="970" y="610" font-size="18" text-anchor="middle" fill="#15364a">網羅表を生成</text>
+<rect x="600" y="800" width="300" height="110" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="616" y="836.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">verification.yaml</text>
+<text x="616" y="861.0" font-size="18" text-anchor="start" fill="#15364a">properties / lanes</text>
+<text x="616" y="886.0" font-size="18" text-anchor="start" fill="#15364a">plan / evidence</text>
+<rect x="160" y="810" width="240" height="90" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="176" y="836.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">srs.md</text>
+<text x="176" y="861.0" font-size="18" text-anchor="start" fill="#15364a">要求・性質 ID</text>
+<text x="176" y="886.0" font-size="18" text-anchor="start" fill="#15364a">(INV / SAF / EVC)</text>
+<rect x="1100" y="800" width="320" height="110" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1116" y="836.0" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">validate.ts</text>
+<text x="1116" y="861.0" font-size="18" text-anchor="start" fill="#15364a">JSON Schema + 参照検査</text>
+<text x="1116" y="886.0" font-size="18" text-anchor="start" fill="#0077ad">verification.yaml を検証する</text>
+<path d="M750,670 L750,800" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="766" y="742" font-size="18" text-anchor="start" fill="#15364a">結果を書き込み</text>
+<path d="M400,855 L600,855" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="500" y="840" font-size="18" text-anchor="middle" fill="#15364a">性質 ID で参照</text>
+<path d="M900,855 L1100,855" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1000" y="840" font-size="18" text-anchor="middle" fill="#15364a">検証の対象にする</text>
+<text x="30" y="952" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">凡例</text>
+<text x="90" y="952" font-size="18" text-anchor="start" fill="#15364a">青い文＝何が何を検証するか。青い帯＝仕様を検証するアダプター、灰色の帯＝実装を検証するアダプター。</text>
+<text x="90" y="980" font-size="18" text-anchor="start" fill="#15364a">矢印は参照・書き込み・生成の向き。</text></svg>

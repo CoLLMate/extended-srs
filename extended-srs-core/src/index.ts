@@ -55,3 +55,6 @@ export * from './rules/workflow';
 export * from './rules/reviews';
 export * from './rules/lifecycle';
 export * from './rules/documents';
+
+// Verification, formal models, property derivation, freshness & coverage (no Node.js I/O).
+export * from './verification';

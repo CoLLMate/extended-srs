@@ -15,6 +15,12 @@ import {
   handleApproveElement,
   handleRejectElement,
 } from '../tools/lifecycle.js';
+import {
+  handleGetVerificationGaps,
+  handleGetVerificationCoverage,
+  handleRecordVerification,
+  handleInspectFormalTraceability,
+} from '../tools/verification.js';
 import { tools } from './tools.js';
 import { toToolResult } from './result.js';
 
@@ -36,6 +42,10 @@ const handlers = new Map([
   ['set_element_status', adapt(handleSetElementStatus)],
   ['approve_element', adapt(handleApproveElement)],
   ['reject_element', adapt(handleRejectElement)],
+  ['get_verification_gaps', adapt(handleGetVerificationGaps)],
+  ['get_verification_coverage', adapt(handleGetVerificationCoverage)],
+  ['record_verification', adapt(handleRecordVerification)],
+  ['inspect_formal_traceability', adapt(handleInspectFormalTraceability)],
 ]);
 
 export async function dispatchTool(

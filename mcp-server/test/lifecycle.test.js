@@ -18,6 +18,7 @@ import {
 } from '../dist/tools/lifecycle.js';
 import { extractYAMLBlocks, parseYAMLBlock } from 'extended-srs-core';
 import { createSRSFixture, sampleSRSFiles } from './fixture.js';
+import { document, manifest, requirement, withMCP } from './mcpClient.js';
 
 /**
  * Parse every YAML block in ``content`` and return the parsed data
@@ -31,6 +32,75 @@ function parseAllBlocks(content) {
     return parsed.error ? null : parsed.data;
   });
 }
+
+test('set_element_status uses the requested status and reason in the persisted change', async (t) => {
+  const fx = await createSRSFixture({ files: sampleSRSFiles });
+  t.after(() => fx.cleanup());
+  const result = await withMCP(
+    fx,
+    (call) =>
+      call('set_element_status', {
+        element_id: 'FR-001',
+        new_status: 'tentative',
+        reason: 'Awaiting review',
+        action: 'approve',
+      }),
+    true,
+  );
+  assert.equal(result.success, true);
+  assert.equal(result.new_status, 'tentative');
+  const project = await withMCP(fx, (call) => call('get_project_state'));
+  assert.equal(
+    project.elements.find((element) => element.element_id === 'FR-001').status,
+    'tentative',
+  );
+  assert.match(
+    fx.git(['show', '-s', '--format=%s', result.commit_sha]),
+    /draft → tentative \(Awaiting review\)/,
+  );
+});
+
+test('set_element_status binds the reason and saved state to the same element', async (t) => {
+  const fx = await createSRSFixture({
+    files: {
+      'srs.md': document({
+        manifest: manifest(),
+        'functional-requirements': {
+          requirements: [
+            requirement('FR-REQUEST', 'tentative'),
+            requirement('FR-OTHER', 'approved'),
+          ],
+        },
+      }),
+    },
+  });
+  t.after(() => fx.cleanup());
+  const original = await fx.readFile('srs.md');
+  const reject = (reason) =>
+    withMCP(fx, (call) =>
+      call('set_element_status', { element_id: 'FR-REQUEST', new_status: 'rejected', reason }),
+    );
+  for (const reason of [undefined, '  \t']) {
+    const rejected = await reject(reason);
+    assert.equal(rejected.success, false);
+    assert.match(rejected.error, /reason is required/);
+    assert.equal(await fx.readFile('srs.md'), original);
+  }
+  const accepted = await reject('Missing acceptance criterion');
+  assert.equal(accepted.success, true);
+  const reloaded = await withMCP(fx, (call) => call('get_project_state'));
+  assert.deepEqual(
+    reloaded.elements.map(({ element_id, status }) => [element_id, status]),
+    [
+      [accepted.element_id, accepted.new_status],
+      ['FR-OTHER', 'approved'],
+    ],
+  );
+  assert.equal(accepted.new_status, 'rejected');
+  const saved = await fx.readFile('srs.md');
+  assert.ok((await reject(undefined)).no_op);
+  assert.equal(await fx.readFile('srs.md'), saved);
+});
 
 test('set_element_status: rewrites YAML and commits (structural)', async () => {
   // D-2: the previous version of this test asserted with two regexes
@@ -547,4 +617,22 @@ test('set_element_status: rejects unknown status strings before touching disk', 
   } finally {
     await fx.cleanup();
   }
+});
+
+test('set_element_status cannot report a changed project element after rewriting an extension with the same ID', async (t) => {
+  const original = document({
+    manifest: { ...manifest(), 'x-example': { element_id: 'FR-1', status: 'tentative' } },
+    'functional-requirements': { requirements: [requirement('FR-1', 'tentative')] },
+  });
+  const fx = await createSRSFixture({ files: { 'srs.md': original } });
+  t.after(() => fx.cleanup());
+  const outcome = await withMCP(fx, (call) =>
+    call('set_element_status', { element_id: 'FR-1', new_status: 'approved' }),
+  );
+  const view = await withMCP(fx, (call) => call('get_project_state'));
+  const observed = view.elements.find((e) => e.element_id === 'FR-1').status;
+  assert.equal(outcome.success, true, outcome.error);
+  assert.equal(observed, 'approved');
+  const [saved] = parseAllBlocks(await fx.readFile('srs.md'));
+  assert.equal(saved.manifest['x-example'].status, 'tentative');
 });

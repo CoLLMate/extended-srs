@@ -1,0 +1,74 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "typescript": {
+      "inputs": {
+        "compiler": "11/4.35.0",
+        "library": "e2f1aa1537d866e13cba46e80c81b049a35e9293c96ee0e0310c097a1ae6e94f",
+        "host": "e7b3b23ba733fb6a586066ef6113f632ff1d0c6d973b5080f047936fbc52e52b",
+        "proofs": "391bb5154816a2ca949849d4d79495b80b7faf8da406b44066d382156649c125"
+      },
+      "blocks": [
+        {
+          "name": "src/stock.ts:spec",
+          "source": "src/stock.ts",
+          "hash": "e4ded6e5c43666fcd2a7e49b90544b898817f78c0aa800a505c5018b8aeec357"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "src/stock.ts:release",
+          "source": "src/stock.ts",
+          "hash": "2553f6d39e86d4d5fd50b2c294b27d4f78e199a6e545bec6859121f9ae0bfac5",
+          "model": "LeanTsModel.stock.release",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 13
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.stock.spec.releaseSpec",
+              "module": "LeanTsEmbed.stock.spec",
+              "extern": "ts:src/stock.ts#release(_,_)"
+            }
+          ],
+          "data": {}
+        },
+        {
+          "id": "src/stock.ts:reserve",
+          "source": "src/stock.ts",
+          "hash": "0c1b6470bb71a40c32d931417afccafa1ed09d72db1b828080c28f8dbfa25697",
+          "model": "LeanTsModel.stock.reserve",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Quot.sound", "propext"],
+              "file": "lean/Proofs/Stock.lean",
+              "line": 7
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "LeanTsEmbed.stock.spec.reserveSpec",
+              "module": "LeanTsEmbed.stock.spec",
+              "extern": "ts:src/stock.ts#reserve(_,_,_)"
+            }
+          ],
+          "data": {}
+        }
+      ]
+    }
+  }
+}

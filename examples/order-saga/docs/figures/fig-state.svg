@@ -1,0 +1,120 @@
+<!-- Copyright (c) 2026 CoLLMate, Inc. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1130" width="2000" height="1130" font-family="Hiragino Sans, Hiragino Kaku Gothic ProN, Noto Sans JP, Noto Sans CJK JP, sans-serif"><title>注文の状態遷移</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#15364a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0077ad"/></marker></defs><rect width="2000" height="1130" fill="#fff"/><rect x="135" y="54" width="270" height="72" rx="4" fill="#ece8f4" stroke="#15364a" stroke-width="1.5"/>
+<text x="270" y="97" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">注文前</text>
+<rect x="135" y="204" width="270" height="72" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="270" y="234" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">在庫引当中</text>
+<text x="270" y="260" font-size="18" text-anchor="middle" fill="#5b7585">RESERVING</text>
+<rect x="1035" y="204" width="270" height="72" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1170" y="234" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">在庫引当中 / 取消受付済み</text>
+<text x="1170" y="260" font-size="18" text-anchor="middle" fill="#5b7585">RESERVING</text>
+<rect x="135" y="414" width="270" height="72" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="270" y="444" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">与信処理中</text>
+<text x="270" y="470" font-size="18" text-anchor="middle" fill="#5b7585">AUTHORIZING</text>
+<rect x="1035" y="414" width="270" height="72" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1170" y="444" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">与信処理中 / 取消受付済み</text>
+<text x="1170" y="470" font-size="18" text-anchor="middle" fill="#5b7585">AUTHORIZING</text>
+<rect x="595" y="624" width="270" height="72" rx="4" fill="#fff4cc" stroke="#15364a" stroke-width="1.5"/>
+<text x="730" y="654" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">与信結果不明 / 照会待ち</text>
+<text x="730" y="680" font-size="18" text-anchor="middle" fill="#5b7585">AUTHORIZING</text>
+<rect x="1505" y="624" width="270" height="72" rx="4" fill="#fde8d4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1640" y="654" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">補償中 / 在庫戻し待ち</text>
+<text x="1640" y="680" font-size="18" text-anchor="middle" fill="#5b7585">COMPENSATING</text>
+<rect x="135" y="834" width="270" height="72" rx="4" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="270" y="864" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">与信承認済み / 確定待ち</text>
+<text x="270" y="890" font-size="18" text-anchor="middle" fill="#5b7585">AUTHORIZED</text>
+<rect x="1035" y="834" width="270" height="72" rx="4" fill="#fde8d4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1170" y="864" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">補償中 / 与信取消待ち</text>
+<text x="1170" y="890" font-size="18" text-anchor="middle" fill="#5b7585">COMPENSATING</text>
+<rect x="135" y="1034" width="270" height="72" rx="4" fill="#ddf2ec" stroke="#15364a" stroke-width="1.5"/>
+<text x="270" y="1064" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">注文確定 / 売上確定待ち</text>
+<text x="270" y="1090" font-size="18" text-anchor="middle" fill="#5b7585">CONFIRMED</text>
+<rect x="1365" y="1034" width="270" height="72" rx="4" fill="#ece8f4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1500" y="1064" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">キャンセル完了</text>
+<text x="1500" y="1090" font-size="18" text-anchor="middle" fill="#5b7585">CANCELLED</text>
+<rect x="1705" y="1034" width="270" height="72" rx="4" fill="#ece8f4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1840" y="1064" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">注文失敗</text>
+<text x="1840" y="1090" font-size="18" text-anchor="middle" fill="#5b7585">FAILED</text>
+<rect x="645" y="1034" width="270" height="72" rx="4" fill="#ddf2ec" stroke="#15364a" stroke-width="1.5"/>
+<text x="780" y="1064" font-size="18" text-anchor="middle" fill="#15364a" font-weight="700">注文確定 / 売上確定済み</text>
+<text x="780" y="1090" font-size="18" text-anchor="middle" fill="#5b7585">CONFIRMED</text>
+<circle cx="270" cy="24" r="9" fill="#15364a"/>
+<path d="M270,33 L270,54" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M270,126 L270,204" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="286" y="172" font-size="18" text-anchor="start" fill="#15364a">顧客が注文を送信する</text>
+<path d="M405,240 L1035,240" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="720.0" y="226" font-size="18" text-anchor="middle" fill="#15364a">顧客がキャンセルを要求する</text>
+<path d="M270,276 L270,414" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="254" y="316" font-size="18" text-anchor="end" fill="#15364a">注文が在庫確保を記録する</text>
+<path d="M1305,240 L1710,240 L1710,624" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1507.5" y="226" font-size="18" text-anchor="middle" fill="#15364a">注文が在庫確保を記録する</text>
+<path d="M340,414 L340,352 L1580,352 L1580,624" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1000" y="340" font-size="18" text-anchor="middle" fill="#15364a">注文が与信拒否を記録する</text>
+<path d="M405,436 L1035,436" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="720.0" y="422" font-size="18" text-anchor="middle" fill="#15364a">顧客がキャンセルを要求する</text>
+<path d="M405,466 L660,466 L660,624" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="646" y="500" font-size="18" text-anchor="end" fill="#15364a">決済の与信が</text>
+<text x="646" y="524" font-size="18" text-anchor="end" fill="#15364a">タイムアウトする、</text>
+<text x="646" y="548" font-size="18" text-anchor="end" fill="#15364a">または注文が</text>
+<text x="646" y="572" font-size="18" text-anchor="end" fill="#15364a">結果不明を記録する</text>
+<path d="M1035,466 L800,466 L800,624" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="814" y="500" font-size="18" text-anchor="start" fill="#15364a">決済の与信が</text>
+<text x="814" y="524" font-size="18" text-anchor="start" fill="#15364a">タイムアウトする、</text>
+<text x="814" y="548" font-size="18" text-anchor="start" fill="#15364a">または注文が</text>
+<text x="814" y="572" font-size="18" text-anchor="start" fill="#15364a">結果不明を記録する</text>
+<path d="M595,660 L320,660 L320,486" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="334" y="690" font-size="18" text-anchor="start" fill="#15364a">決済が決済基盤へ照会する</text>
+<text x="334" y="714" font-size="18" text-anchor="start" fill="#15364a">（キャンセル要求なし）</text>
+<path d="M865,676 L1120,676 L1120,486" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1106" y="706" font-size="18" text-anchor="end" fill="#15364a">決済が決済基盤へ照会する</text>
+<text x="1106" y="730" font-size="18" text-anchor="end" fill="#15364a">（キャンセル要求あり）</text>
+<path d="M865,644 L1505,644" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="879" y="630" font-size="18" text-anchor="start" fill="#15364a">注文が与信拒否を記録する</text>
+<path d="M270,486 L270,834" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="254" y="560" font-size="18" text-anchor="end" fill="#15364a">注文が与信承認を</text>
+<text x="254" y="584" font-size="18" text-anchor="end" fill="#15364a">記録する</text>
+<path d="M1305,466 L1540,466 L1540,624" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1422.5" y="428" font-size="18" text-anchor="middle" fill="#15364a">注文が与信拒否を</text>
+<text x="1422.5" y="452" font-size="18" text-anchor="middle" fill="#15364a">記録する</text>
+<path d="M1170,486 L1170,834" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1186" y="560" font-size="18" text-anchor="start" fill="#15364a">注文が与信承認を</text>
+<text x="1186" y="584" font-size="18" text-anchor="start" fill="#15364a">記録する</text>
+<path d="M670,696 L670,790 L330,790 L330,834" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="346" y="816" font-size="18" text-anchor="start" fill="#15364a">注文が与信承認を記録する（キャンセル要求なし）</text>
+<path d="M790,696 L790,760 L1110,760 L1110,834" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="806" y="790" font-size="18" text-anchor="start" fill="#15364a">注文が与信承認を記録する</text>
+<text x="806" y="814" font-size="18" text-anchor="start" fill="#15364a">（キャンセル要求あり）</text>
+<path d="M270,906 L270,1034" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="286" y="976" font-size="18" text-anchor="start" fill="#0077ad" font-weight="700">注文が確定する（ピボット）</text>
+<path d="M405,886 L1035,886" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="720.0" y="926" font-size="18" text-anchor="middle" fill="#15364a">顧客がキャンセルを要求する</text>
+<path d="M1305,870 L1460,870 L1460,680 L1505,680" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1382.5" y="834" font-size="18" text-anchor="middle" fill="#15364a">注文が与信取消を</text>
+<text x="1382.5" y="858" font-size="18" text-anchor="middle" fill="#15364a">記録する</text>
+<path d="M1600,696 L1600,990 L1500,990 L1500,1034" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1584" y="912" font-size="18" text-anchor="end" fill="#15364a">注文が在庫戻しを</text>
+<text x="1584" y="936" font-size="18" text-anchor="end" fill="#15364a">記録する</text>
+<text x="1584" y="960" font-size="18" text-anchor="end" fill="#15364a">（キャンセル要求あり）</text>
+<path d="M1740,696 L1740,1034" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1756" y="760" font-size="18" text-anchor="start" fill="#15364a">注文が在庫戻しを</text>
+<text x="1756" y="784" font-size="18" text-anchor="start" fill="#15364a">記録する</text>
+<text x="1756" y="808" font-size="18" text-anchor="start" fill="#15364a">（キャンセル要求なし）</text>
+<path d="M405,1070 L645,1070" fill="none" stroke="#15364a" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="525.0" y="1056" font-size="18" text-anchor="middle" fill="#15364a">注文が売上確定を記録する</text>
+<text x="1130" y="44" font-size="18" text-anchor="start" fill="#15364a" font-weight="700">凡例</text>
+<rect x="1190" y="28" width="34" height="20" rx="3" fill="#eaf4f9" stroke="#15364a" stroke-width="1.5"/>
+<text x="1232" y="44" font-size="18" text-anchor="start" fill="#15364a">進行中</text>
+<rect x="1314.0" y="28" width="34" height="20" rx="3" fill="#fff4cc" stroke="#15364a" stroke-width="1.5"/>
+<text x="1356.0" y="44" font-size="18" text-anchor="start" fill="#15364a">結果不明</text>
+<rect x="1456.0" y="28" width="34" height="20" rx="3" fill="#fde8d4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1498.0" y="44" font-size="18" text-anchor="start" fill="#15364a">補償中</text>
+<rect x="1580.0" y="28" width="34" height="20" rx="3" fill="#ddf2ec" stroke="#15364a" stroke-width="1.5"/>
+<text x="1622.0" y="44" font-size="18" text-anchor="start" fill="#15364a">確定</text>
+<rect x="1686.0" y="28" width="34" height="20" rx="3" fill="#ece8f4" stroke="#15364a" stroke-width="1.5"/>
+<text x="1728.0" y="44" font-size="18" text-anchor="start" fill="#15364a">終了</text>
+<path d="M1190,72 L1240,72" fill="none" stroke="#0077ad" stroke-width="3" stroke-linejoin="round" marker-end="url(#ab)"/>
+<text x="1250" y="78" font-size="18" text-anchor="start" fill="#15364a">＝元に戻せない確定（ピボット）　状態の下の英字＝注文の状態</text>
+<text x="1130" y="112" font-size="18" text-anchor="start" fill="#15364a">（キャンセル要求あり／なし）＝同じ操作で行き先が分かれる条件</text>
+<text x="1130" y="146" font-size="18" text-anchor="start" fill="#15364a">単一注文モデル（注文 1 件・在庫 1・数量 1）を TLC で検査し、</text>
+<text x="1130" y="172" font-size="18" text-anchor="start" fill="#15364a">13 状態・22 本の矢印にまとめた図（docs/statechart/clean）。</text>
+<text x="1130" y="198" font-size="18" text-anchor="start" fill="#15364a">同じ状態にとどまる 65 遷移と、複数注文の在庫不足は描かない。</text></svg>

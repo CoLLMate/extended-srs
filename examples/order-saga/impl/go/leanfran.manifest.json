@@ -1,0 +1,40 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "go": {
+      "compiler": "15/4.35.0",
+      "require": [
+        {
+          "name": "order-saga-aggregates",
+          "path": "../lean"
+        }
+      ],
+      "inputs": "6a094998ff1fe14afba37770f7012c02d3e12ded20baacf205cfcd3dfc7d751f",
+      "blocks": [
+        {
+          "name": "example.com/ordersaga/inventory",
+          "source": "inventory/inventory.go",
+          "hash": "54c82fbe73138c5f41376c72803b26afafe7579876469b7c5272de4404316da5",
+          "support": "36079453bd0e05f65c57a0d6752180607b240e00177f7696bdfd7a19f5004b7d",
+          "files": ["inventory/leanfran_funcs_gen.go", "inventory/leanfran_lean_gen.go", "inventory/leanfran_types_gen.go"]
+        },
+        {
+          "name": "example.com/ordersaga/order",
+          "source": "order/order.go",
+          "hash": "57e7f4fe80db080b75de78f24d9d8fd338ed7e552d205e5d7844394eacd51109",
+          "support": "106257ef8408a05abdb903c4e96b057d3a25849c9826ee1374b61ca43da419f2",
+          "files": ["order/leanfran_funcs_gen.go", "order/leanfran_lean_gen.go", "order/leanfran_types_gen.go"]
+        },
+        {
+          "name": "example.com/ordersaga/payment",
+          "source": "payment/payment.go",
+          "hash": "edd9985d550337841647c2b6ad09e33da90b12cb9cb0c52f85df863e95c4010e",
+          "support": "bc09aafa1fde0543104820af02cec913589266f1776f3159dc4448f7e13a2c2a",
+          "files": ["payment/leanfran_funcs_gen.go", "payment/leanfran_lean_gen.go", "payment/leanfran_types_gen.go"]
+        }
+      ],
+      "files": ["inventory/leanfran_model_test.go", "order/leanfran_model_test.go", "payment/leanfran_model_test.go"]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": "leanfran-manifest",
+  "version": 1,
+  "languages": {
+    "rust": {
+      "compiler": "8/4.35.0",
+      "require": [
+        {
+          "name": "order-saga-aggregates",
+          "path": "../lean"
+        },
+        {
+          "git": "https://github.com/AeneasVerif/aeneas",
+          "name": "aeneas",
+          "rev": "c5eb4a28cef65e0aa27743105308243e535a2a2b",
+          "subDir": "backends/lean"
+        }
+      ],
+      "inputs": "6a094998ff1fe14afba37770f7012c02d3e12ded20baacf205cfcd3dfc7d751f",
+      "blocks": [
+        {
+          "name": "order_saga_aggregates::inventory::inventory_spec",
+          "source": "src/inventory.rs",
+          "hash": "542f72d31eef4748f9144529e48ed94346a4e2eff0ef1486c2f194ded2a67fbc",
+          "support": "fec6df1286479d2cbfd4c95edfee4091361ba4937cbe54f53094a0ac966eaf91",
+          "files": [".leanfran/rust/cache/690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f.rs"]
+        },
+        {
+          "name": "order_saga_aggregates::order::order_spec",
+          "source": "src/order.rs",
+          "hash": "27391c0f684b900a5a1d7808f17570c5ff94ec62eb44769bfe943d15b18de62b",
+          "support": "fec6df1286479d2cbfd4c95edfee4091361ba4937cbe54f53094a0ac966eaf91",
+          "files": [".leanfran/rust/cache/69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525.rs"]
+        },
+        {
+          "name": "order_saga_aggregates::payment::payment_spec",
+          "source": "src/payment.rs",
+          "hash": "f43641873ac4a2b1dd6cdf4a15ec7d67ead11aa9930c8ad3facc6687cdcc9a1c",
+          "support": "fec6df1286479d2cbfd4c95edfee4091361ba4937cbe54f53094a0ac966eaf91",
+          "files": [".leanfran/rust/cache/0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f.rs"]
+        }
+      ],
+      "files": []
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "$comment": "Copyright (c) 2026 CoLLMate, Inc. SPDX-License-Identifier: Apache-2.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exsrs.org/extended-srs/v1/schemas/verification-policy.json",
+  "type": "object",
+  "title": "検証ポリシー",
+  "description": "必須とする検証の段、モデル検査の検査範囲、対象実装ターゲットを宣言する最小設定",
+  "properties": {
+    "required_lanes": {
+      "type": "object",
+      "title": "必須検証レーン",
+      "description": "性質の区分ごとに必須とする検証の段（例: model-check, lean-spec, lean-impl, mbt, e2e, pbt, mutation）の対応表",
+      "properties": {
+        "invariant": {
+          "type": "array",
+          "title": "集約不変条件の必須レーン",
+          "description": "集約の不変条件（INV）に対して必須とする検証レーン一覧",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "safety": {
+          "type": "array",
+          "title": "安全性の必須レーン",
+          "description": "集約横断の安全性（SAF）に対して必須とする検証レーン一覧",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "eventual_consistency": {
+          "type": "array",
+          "title": "結果整合性の必須レーン",
+          "description": "集約横断の結果整合性（EVC）に対して必須とする検証レーン一覧",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assumption": {
+          "type": "array",
+          "title": "前提条件の必須レーン",
+          "description": "前提条件（ASM）に対して必須とする検証レーン一覧",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "title": "受け入れ条件の必須レーン",
+          "description": "ユースケースの受け入れ条件（AC）に対して必須とする検証レーン一覧",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "model_check": {
+      "type": "object",
+      "title": "モデル検査設定",
+      "description": "モデル検査で使用する検査範囲（プロファイルと構造化bounds）の定義",
+      "properties": {
+        "profiles": {
+          "type": "array",
+          "title": "検査プロファイル",
+          "description": "モデル検査の規模・境界設定プロファイル一覧",
+          "items": {
+            "$ref": "#/definitions/modelCheckProfile"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "targets": {
+      "type": "array",
+      "title": "対象実装ターゲット",
+      "description": "MBT・実装証明・E2E等の対象となる実装ターゲットの定義一覧",
+      "items": {
+        "$ref": "#/definitions/verificationTarget"
+      }
+    }
+  },
+  "definitions": {
+    "modelCheckProfile": {
+      "type": "object",
+      "required": [
+        "name",
+        "bounds"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "プロファイル名",
+          "description": "検査プロファイルの識別名（例: \"small\", \"concurrent\"）"
+        },
+        "description": {
+          "type": "string",
+          "title": "説明",
+          "description": "プロファイルの用途や狙い（任意）"
+        },
+        "bounds": {
+          "type": "object",
+          "minProperties": 1,
+          "title": "検査範囲（bounds）",
+          "description": "対象件数や値域などの構造化境界パラメータ（自由文字列ではなくキーと値で指定）",
+          "additionalProperties": {
+            "type": [
+              "integer",
+              "number",
+              "string",
+              "boolean"
+            ]
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "verificationTarget": {
+      "type": "object",
+      "required": [
+        "id",
+        "language"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "title": "ターゲットID",
+          "description": "実装ターゲットの一意識別子（例: \"app-ts\", \"app-go\"）"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "title": "実装言語",
+          "description": "対象実装のプログラミング言語（例: \"typescript\", \"go\", \"rust\"）"
+        },
+        "description": {
+          "type": "string",
+          "title": "説明",
+          "description": "対象実装の役割や補足（任意）"
+        },
+        "e2e_channels": {
+          "type": "array",
+          "title": "E2E実行経路",
+          "description": "E2E検証で区別して実行する経路一覧（例: [\"ui\", \"api\"]）",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-docs": {
+    "definition": [
+      "## 1. 検証ポリシーとは",
+      "### 1.1 定義と目的",
+      "検証ポリシー（`verification-policy`）は、SRS本体から自動導出される性質（集約不変条件・集約横断性質・前提・受け入れ条件）に対して、どの検証の段を必須とするか、モデル検査の境界をどう切るか、どの実装ターゲットを対象とするかを数十行程度で宣言するセクションである。",
+      "性質一覧や実行結果（証拠）をここへ二重記述せず、実行結果は外部アダプターが機械生成する証拠JSON（`VerificationOutcome`）へ分離する。"
+    ],
+    "best_practices": [
+      "## 2. ベストプラクティス",
+      "- **性質一覧を二重管理しない**: 検証対象の性質は `domain-model` や `constraints` などSRS本体から導出し、ポリシーには必須レーン・検査範囲・対象実装のみを書く。",
+      "- **検査範囲は構造化する**: `model_check.profiles[].bounds` には自由文章ではなく具体的な件数・値域をキーと値で記述する。",
+      "- **E2Eの実行経路を明示する**: `targets[].e2e_channels` で `ui` と `api` などの経路を分けて指定し、API検証の結果をUI確認済みと混同しない。"
+    ],
+    "examples": [
+      "## 3. 実例",
+      "```markdown",
+      "<!--@srs: verification-policy",
+      "required_lanes:",
+      "  invariant: [\"model-check\", \"lean-impl\"]",
+      "  safety: [\"model-check\", \"lean-spec\"]",
+      "  eventual_consistency: [\"model-check\"]",
+      "  acceptance_criteria: [\"e2e\"]",
+      "model_check:",
+      "  profiles:",
+      "    - name: \"small\"",
+      "      bounds: { orders: 1, skus: 1, stock: 1, max_qty: 1 }",
+      "    - name: \"concurrent\"",
+      "      bounds: { orders: 2, skus: 1, stock: 1, max_qty: 1 }",
+      "targets:",
+      "  - id: \"app-ts\"",
+      "    language: \"typescript\"",
+      "    e2e_channels: [\"ui\", \"api\"]",
+      "@srs-->",
+      "```"
+    ]
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

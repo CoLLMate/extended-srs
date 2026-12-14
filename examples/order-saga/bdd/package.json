@@ -1,0 +1,23 @@
+{
+  "name": "order-saga-bdd",
+  "private": true,
+  "type": "module",
+  "description": "Gherkin BDD acceptance tests generated from examples/order-saga/srs.md acceptance_criteria across TypeScript, Go, and Rust",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-features.mjs",
+    "check": "node scripts/generate-features.mjs --check",
+    "test:ts": "npx cucumber-js --config ts/cucumber.mjs",
+    "test:ts:negative": "BDD_NEGATIVE_CONTROL=1 npx cucumber-js --config ts/cucumber.mjs",
+    "test:go": "cd go && go test -v ./...",
+    "test:rust": "cd rust && cargo test --test bdd"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0"
+  }
+}

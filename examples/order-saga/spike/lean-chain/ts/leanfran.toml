@@ -1,0 +1,15 @@
+# The Lake package of the spike: StockExec (the executable function), StockProof (the Quint
+# embedding) and StockRefine (the refinement). Blocks import StockExec; proofs may import the rest.
+[[require]]
+name = "stock-chain"
+path = "../lean"
+
+# Reuse the packages that ../lean already fetched and built (Veil and its dependencies).
+[lake]
+packages-dir = "../lean/.lake/packages"
+
+[check]
+require = "proved"
+
+[embed.typescript]
+paths = ["src"]

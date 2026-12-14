@@ -1,0 +1,20 @@
+{
+  "name": "extended-srs-mbt-adapter",
+  "private": true,
+  "description": "External Model-Based Testing (MBT) adapter for Extended SRS (trace config derivation, ITF trace generation, multi-language driver scaffolding, trace replay, negative controls, and VerificationOutcome output)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "@informalsystems/quint": "0.35.0",
+    "extended-srs-core": "file:../../extended-srs-core"
+  },
+  "overrides": {
+    "tar": "8.1.7"
+  }
+}

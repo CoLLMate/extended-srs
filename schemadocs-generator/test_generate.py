@@ -46,6 +46,13 @@ class GeneratedDocumentationTests(unittest.TestCase):
         self.assertNotIn('Core schema meta-schema', guide)
         self.assertNotIn('http:/json-schema.org', guide)
 
+    def test_verification_schema_extensions_are_documented(self):
+        self.assertIn('verification-policy', self.guides)
+        self.assertIn('required_lanes', self.guides['verification-policy'])
+        self.assertIn('formal_models', self.guides['domain-model'])
+        self.assertIn('system_properties', self.guides['domain-model'])
+        self.assertIn('verification_evidence_dir', self.guides['manifest'])
+
 
 if __name__ == '__main__':
     unittest.main()

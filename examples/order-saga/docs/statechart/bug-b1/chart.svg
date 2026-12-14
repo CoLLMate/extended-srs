@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-state" viewBox="0 0 2016 1518" width="2016" height="1518" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="state">
+<style>
+.pele {
+  --pele-bg: #ffffff;
+  --pele-fg: #1c1c1c;
+  --pele-muted: #656565;
+  --pele-line: #808080;
+  --pele-surface: #fcfcfc;
+  --pele-surface-alt: #f1f1f1;
+  --pele-border: #c9c9c9;
+}
+.pele .blue rect { fill: #c3e0ff; }
+.pele .orange rect { fill: #f0d3bf; }
+.pele .purple rect { fill: #e3d5ff; }
+.pele .yellow rect { fill: #f0dcbf; }
+.pele .teal rect { fill: #bfe3df; }
+.pele .tan rect { fill: #e5d9ce; }
+.pele .pink rect { fill: #ffcbe6; }
+.pele .breaks rect {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .breaks text {
+  fill: #cd2834 !important;
+}
+.pele .mayBreak rect {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .mayBreak text {
+  fill: #b85a06 !important;
+}
+.pele .bugPath rect {
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .repeats rect {
+  stroke: #9b35d6 !important;
+  stroke-width: 2.5px !important;
+  stroke-dasharray: 6 3;
+}
+.pele .target rect, .pele .target polygon, .pele .target circle {
+  fill: #e8f2ff !important;
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .target text { fill: #0d4ea6 !important; }
+.pele .goalRoot rect, .pele .goalRoot polygon, .pele .goalRoot circle {
+  fill: #e8f2ff !important;
+  stroke: #1680f3 !important;
+  stroke-width: 2px !important;
+}
+.pele .goalRoot text { fill: #0d4ea6 !important; }
+.pele .subRoot rect, .pele .subRoot polygon, .pele .subRoot circle {
+  fill: #eef2ff !important;
+  stroke: #6366f1 !important;
+  stroke-width: 2px !important;
+}
+.pele .subRoot text { fill: #3730a3 !important; }
+.pele .termRoot rect, .pele .termRoot polygon, .pele .termRoot circle {
+  fill: #f0fdfa !important;
+  stroke: #0d9488 !important;
+  stroke-width: 2px !important;
+}
+.pele .termRoot text { fill: #115e59 !important; }
+.pele .closed rect, .pele .closed polygon, .pele .closed circle {
+  fill: #e9f7ef !important;
+  stroke: #229954 !important;
+  stroke-width: 1.5px !important;
+}
+.pele .closed text { fill: #145a32 !important; }
+.pele .folded rect, .pele .folded polygon, .pele .folded circle {
+  fill: #f3ecff !important;
+  stroke: #8b5cf6 !important;
+  stroke-width: 1.5px !important;
+}
+.pele .folded text { fill: #5b21b6 !important; }
+.pele .stub rect, .pele .stub polygon, .pele .stub circle {
+  fill: #f4f4f5 !important;
+  stroke: #71717a !important;
+  stroke-width: 1.5px !important;
+  stroke-dasharray: 5 3;
+}
+.pele .stub text { fill: #52525b !important; }
+.pele .note rect, .pele .note polygon, .pele .note circle {
+  fill: #fafafa !important;
+  stroke: #d4d4d8 !important;
+  stroke-width: 1px !important;
+}
+.pele .note text { fill: #52525b !important; }
+.pele .doubtPath rect, .pele .doubtPath polygon, .pele .doubtPath circle {
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .open rect, .pele .open polygon, .pele .open circle,
+.pele .axiom rect, .pele .axiom polygon, .pele .axiom circle,
+.pele .restsOn rect, .pele .restsOn polygon, .pele .restsOn circle {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .open text, .pele .axiom text, .pele .restsOn text {
+  fill: #b85a06 !important;
+}
+.pele .sorry rect, .pele .sorry polygon, .pele .sorry circle,
+.pele .error rect, .pele .error polygon, .pele .error circle,
+.pele .native rect, .pele .native polygon, .pele .native circle {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .sorry text, .pele .error text, .pele .native text {
+  fill: #cd2834 !important;
+}
+@media (prefers-color-scheme: dark) {
+  .pele {
+    --pele-bg: #1f1f1f;
+    --pele-fg: #f5f5f5;
+    --pele-muted: #acacac;
+    --pele-line: #939393;
+    --pele-surface: #121212;
+    --pele-surface-alt: #2c2c2c;
+    --pele-border: #4e4e4e;
+  }
+  .pele .blue rect { fill: #1b3857; }
+  .pele .orange rect { fill: #573117; }
+  .pele .purple rect { fill: #3c2e57; }
+  .pele .yellow rect { fill: #573d17; }
+  .pele .teal rect { fill: #174641; }
+  .pele .tan rect { fill: #3d3127; }
+  .pele .pink rect { fill: #57233e; }
+  .pele .breaks rect {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .breaks text {
+    fill: #ff6463 !important;
+  }
+  .pele .mayBreak rect {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .mayBreak text {
+    fill: #ffa257 !important;
+  }
+  .pele .bugPath rect {
+    stroke: #116dd2 !important;
+  }
+  .pele .repeats rect {
+    stroke: #9a3fcf !important;
+  }
+  .pele .target rect, .pele .target polygon, .pele .target circle {
+    fill: #172d47 !important;
+    stroke: #4c9aff !important;
+  }
+  .pele .target text { fill: #9cc9ff !important; }
+  .pele .goalRoot rect, .pele .goalRoot polygon, .pele .goalRoot circle {
+    fill: #172d47 !important;
+    stroke: #4c9aff !important;
+  }
+  .pele .goalRoot text { fill: #9cc9ff !important; }
+  .pele .subRoot rect, .pele .subRoot polygon, .pele .subRoot circle {
+    fill: #1e1b4b !important;
+    stroke: #818cf8 !important;
+  }
+  .pele .subRoot text { fill: #c7d2fe !important; }
+  .pele .termRoot rect, .pele .termRoot polygon, .pele .termRoot circle {
+    fill: #134e4a !important;
+    stroke: #2dd4bf !important;
+  }
+  .pele .termRoot text { fill: #99f6e4 !important; }
+  .pele .closed rect, .pele .closed polygon, .pele .closed circle {
+    fill: #153323 !important;
+    stroke: #34d399 !important;
+  }
+  .pele .closed text { fill: #86efac !important; }
+  .pele .folded rect, .pele .folded polygon, .pele .folded circle {
+    fill: #2c1f4a !important;
+    stroke: #a78bfa !important;
+  }
+  .pele .folded text { fill: #ddd6fe !important; }
+  .pele .stub rect, .pele .stub polygon, .pele .stub circle {
+    fill: #27272a !important;
+    stroke: #a1a1aa !important;
+  }
+  .pele .stub text { fill: #d4d4d8 !important; }
+  .pele .note rect, .pele .note polygon, .pele .note circle {
+    fill: #262626 !important;
+    stroke: #52525b !important;
+  }
+  .pele .note text { fill: #d4d4d8 !important; }
+  .pele .doubtPath rect, .pele .doubtPath polygon, .pele .doubtPath circle {
+    stroke: #cf2b35 !important;
+  }
+  .pele .open rect, .pele .open polygon, .pele .open circle,
+  .pele .axiom rect, .pele .axiom polygon, .pele .axiom circle,
+  .pele .restsOn rect, .pele .restsOn polygon, .pele .restsOn circle {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .open text, .pele .axiom text, .pele .restsOn text {
+    fill: #ffa257 !important;
+  }
+  .pele .sorry rect, .pele .sorry polygon, .pele .sorry circle,
+  .pele .error rect, .pele .error polygon, .pele .error circle,
+  .pele .native rect, .pele .native polygon, .pele .native circle {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .sorry text, .pele .error text, .pele .native text {
+    fill: #ff6463 !important;
+  }
+}
+</style>
+<text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="1008" y="25.6">注文サーガ 状態遷移図 - 単一注文モデル</tspan></text><g transform="translate(0,36)"><g class="pele-clusters"><g class="pele-cluster pele-state-composite" data-id="legend"><rect x="776.09" y="8" width="1072.19" height="151" rx="10" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)"/><path d="M776.09,44H1848.28" fill="none" stroke="var(--_b)"/><text class="pele-cluster-label" x="1312.18" y="31.6" text-anchor="middle">Legend</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-transition" data-id="edge0"><path d="M729.09,159L729.09,196"/><path class="pele-marker" d="M729.09,203L725.73,195L732.45,195Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge1"><path d="M729.09,247L729.09,309"/><path class="pele-marker" d="M729.09,316L725.73,308L732.45,308Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge2"><path d="M785.09,330C811.09,322 811.09,354 791.78,348.06"/><path class="pele-marker" d="M785.09,346L793.72,345.14L791.74,351.56Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge3"><path d="M721.09,360C721.09,364.63 118.67,373.88 118.67,378.5L118.67,422"/><path class="pele-marker" d="M118.67,429L115.31,421L122.03,421Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge4"><path d="M737.09,360C737.09,365.91 968.57,372.59 968.57,378.5L968.57,422"/><path class="pele-marker" d="M968.57,429L965.21,421L971.93,421Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge5"><path d="M118.67,473L118.67,940C118.67,960.26 737.94,975.74 737.94,996L737.94,1002"/><path class="pele-marker" d="M737.94,1009L734.58,1001L741.3,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge6"><path d="M1024.57,443C1050.57,435 1050.57,467 1031.26,461.06"/><path class="pele-marker" d="M1024.57,459L1033.21,458.14L1031.23,464.56Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge7"><path d="M938.97,473L938.97,481.09C938.97,483.7 558.41,488.9 558.41,491.5L558.41,535"/><path class="pele-marker" d="M558.41,542L555.05,534L561.77,534Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge8"><path d="M954.97,473L954.97,486C954.97,514 1023.43,514 1023.43,542L1023.43,638C1023.43,647.5 970.27,647.5 970.27,657L970.27,663"/><path class="pele-marker" d="M970.27,670L966.91,662L973.63,662Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge9"><path d="M669.09,556C695.09,548 695.09,580 675.78,574.06"/><path class="pele-marker" d="M669.09,572L677.72,571.14L675.74,577.56Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge10"><path d="M522.91,586L522.91,648C522.91,650.81 876.93,656.44 876.93,659.25L876.93,663"/><path class="pele-marker" d="M876.93,670L873.57,662L880.29,662Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge11"><path d="M876.93,714C876.93,747.31 305.12,749.69 305.12,783L305.12,940C305.12,967.95 753.94,968.05 753.94,996L753.94,1002"/><path class="pele-marker" d="M753.94,1009L750.58,1001L757.3,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge12"><path d="M745.94,1053L745.94,1066C745.94,1117 679.55,1117 679.55,1168L679.55,1423"/><path class="pele-marker" d="M679.55,1430L676.19,1422L682.91,1422Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge13"><path d="M826.74,1053L826.74,1081C826.74,1101 865.66,1101 865.66,1121L865.66,1161"/><path class="pele-marker" d="M865.66,1168L862.3,1160L869.02,1160Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge14"><path d="M986.27,670L986.27,657C986.27,650.07 1194.55,644.93 1194.55,638L1194.55,542C1194.55,514 970.97,514 970.97,486L970.97,480"/><path class="pele-marker" d="M970.97,473L974.33,481L967.61,481Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge15"><path d="M986.97,473L986.97,486C986.97,509.46 1521.67,518.54 1521.67,542L1521.67,776"/><path class="pele-marker" d="M1521.67,783L1518.31,775L1525.03,775Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge16"><path d="M1002.97,473L1002.97,486C1002.97,505.56 1644.34,522.44 1644.34,542L1644.34,977.25C1644.34,981.94 847.28,991.31 847.28,996L847.28,1002"/><path class="pele-marker" d="M847.28,1009L843.92,1001L850.64,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge17"><path d="M873.66,1230L873.66,1292"/><path class="pele-marker" d="M873.66,1299L870.3,1291L877.02,1291Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge18"><path d="M919.6,670L919.6,608C919.6,605.19 609.09,599.56 609.09,596.75L609.09,593"/><path class="pele-marker" d="M609.09,586L612.45,594L605.73,594Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge19"><path d="M1564.34,827C1564.34,831.63 1904.57,840.88 1904.57,845.5L1904.57,889"/><path class="pele-marker" d="M1904.57,896L1901.21,888L1907.93,888Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge20"><path d="M1463,827C1463,832.02 1190.55,840.48 1190.55,845.5L1190.55,870.5C1190.55,873.97 930.02,880.91 930.02,884.38L930.02,889"/><path class="pele-marker" d="M930.02,896L926.66,888L933.38,888Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge21"><path d="M499.74,586L499.74,599C499.74,608.5 414.8,608.5 414.8,618L414.8,827C414.8,855 831.09,855 831.09,883L831.09,889"/><path class="pele-marker" d="M831.09,896L827.73,888L834.45,888Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge22"><path d="M625.09,586L625.09,599C625.09,603.75 1260.55,613.25 1260.55,618L1260.55,977.25C1260.55,981.94 831.28,991.31 831.28,996L831.28,1002"/><path class="pele-marker" d="M831.28,1009L827.92,1001L834.64,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge23"><path d="M932.78,1168L932.78,1158.38C932.78,1152.19 977.66,1152.19 977.66,1146L977.66,1121C977.66,1096.2 952.03,1081 910.2,1081C868.38,1081 842.74,1075.01 842.74,1065.25L842.74,1060"/><path class="pele-marker" d="M842.74,1053L846.1,1061L839.38,1061Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge24"><path d="M883.28,1023C909.28,1015 909.28,1047 889.97,1041.06"/><path class="pele-marker" d="M883.28,1039L891.91,1038.14L889.94,1044.56Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge25"><path d="M978.27,714C978.27,718.63 1458.67,727.88 1458.67,732.5L1458.67,776"/><path class="pele-marker" d="M1458.67,783L1455.31,775L1462.03,775Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge26"><path d="M858.74,1053L858.74,1066C858.74,1096.63 1067.78,1096.63 1067.78,1127.25L1067.78,1398.25C1067.78,1407.63 1008.78,1407.63 1008.78,1417L1008.78,1423"/><path class="pele-marker" d="M1008.78,1430L1005.42,1422L1012.14,1422Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge27"><path d="M932.78,1361C932.78,1370.25 992.78,1370.25 992.78,1379.5L992.78,1423"/><path class="pele-marker" d="M992.78,1430L989.42,1422L996.14,1422Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge28"><path d="M927.6,714L927.6,827C927.6,855 914.02,855 914.02,883L914.02,889"/><path class="pele-marker" d="M914.02,896L910.66,888L917.38,888Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge29"><path d="M1904.57,940L1904.57,1002"/><path class="pele-marker" d="M1904.57,1009L1901.21,1001L1907.93,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge30"><path d="M873.76,940L873.76,983.5C873.76,990.44 815.28,990.44 815.28,997.38L815.28,1002"/><path class="pele-marker" d="M815.28,1009L811.92,1001L818.64,1001Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge31"><path d="M865.66,1361L865.66,1404.5C865.66,1409.37 707.55,1413.5 707.55,1418.38L707.55,1423"/><path class="pele-marker" d="M707.55,1430L704.19,1422L710.91,1422Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="edge1"><rect x="690.09" y="267.5" width="78" height="21" rx="3" fill="var(--_bg)"/><text x="729.09" y="282.9" text-anchor="middle">注文を送信</text></g><g class="pele-edge-label" data-id="edge2"><rect x="817.09" y="327.5" width="78" height="21" rx="3" fill="var(--_bg)"/><text x="856.09" y="342.9" text-anchor="middle">在庫を引当</text></g><g class="pele-edge-label" data-id="edge3"><rect x="58.67" y="380.5" width="120" height="21" rx="3" fill="var(--_bg)"/><text x="118.67" y="395.9" text-anchor="middle">キャンセルを要求</text></g><g class="pele-edge-label" data-id="edge4"><rect x="915.57" y="380.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="968.57" y="395.9" text-anchor="middle">在庫確保を記録</text></g><g class="pele-edge-label" data-id="edge5"><rect x="65.67" y="681.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="118.67" y="696.9" text-anchor="middle">在庫確保を記録</text></g><g class="pele-edge-label" data-id="edge6"><rect x="1056.57" y="440.5" width="78" height="21" rx="3" fill="var(--_bg)"/><text x="1095.57" y="455.9" text-anchor="middle">与信を開始</text></g><g class="pele-edge-label" data-id="edge7"><rect x="498.41" y="493.5" width="120" height="21" rx="3" fill="var(--_bg)"/><text x="558.41" y="508.9" text-anchor="middle">キャンセルを要求</text></g><g class="pele-edge-label" data-id="edge8"><rect x="925.32" y="546" width="196.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="1023.43" y="559.9">与信がタイムアウト or 結果不</tspan><tspan x="1023.43" y="577.9">明を記録</tspan></text></g><g class="pele-edge-label" data-id="edge9"><rect x="701.09" y="553.5" width="196.23" height="21" rx="3" fill="var(--_bg)"/><text x="799.2" y="568.9" text-anchor="middle">与信を開始 or 決済基盤が承認</text></g><g class="pele-edge-label" data-id="edge10"><rect x="424.8" y="610" width="196.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="522.91" y="623.9">与信がタイムアウト or 結果不</tspan><tspan x="522.91" y="641.9">明を記録</tspan></text></g><g class="pele-edge-label" data-id="edge11"><rect x="205.45" y="787" width="199.35" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="305.12" y="800.9">結果不明を拒否と誤判定 B1 or</tspan><tspan x="305.12" y="818.9">与信拒否を記録</tspan></text></g><g class="pele-edge-label" data-id="edge12"><rect x="626.55" y="1188.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="679.55" y="1203.9" text-anchor="middle">在庫戻しを記録</text></g><g class="pele-edge-label" data-id="edge13"><rect x="826.66" y="1123" width="78" height="21" rx="3" fill="var(--_bg)"/><text x="865.66" y="1138.4" text-anchor="middle">在庫を戻す</text></g><g class="pele-edge-label" data-id="edge14"><rect x="1141.55" y="553.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="1194.55" y="568.9" text-anchor="middle">決済基盤へ照会</text></g><g class="pele-edge-label" data-id="edge15"><rect x="1468.67" y="553.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="1521.67" y="568.9" text-anchor="middle">与信承認を記録</text></g><g class="pele-edge-label" data-id="edge16"><rect x="1546.23" y="674" width="196.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="1644.34" y="687.9">与信拒否を記録 or 結果不明を</tspan><tspan x="1644.34" y="705.9">拒否と誤判定 B1</tspan></text></g><g class="pele-edge-label" data-id="edge17"><rect x="820.66" y="1250.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="873.66" y="1265.9" text-anchor="middle">在庫戻しを記録</text></g><g class="pele-edge-label" data-id="edge18"><rect x="866.6" y="617.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="919.6" y="632.9" text-anchor="middle">決済基盤へ照会</text></g><g class="pele-edge-label" data-id="edge19"><rect x="1865.57" y="847.5" width="78" height="21" rx="3" fill="var(--_bg)"/><text x="1904.57" y="862.9" text-anchor="middle">注文を確定</text></g><g class="pele-edge-label" data-id="edge20"><rect x="1130.55" y="847.5" width="120" height="21" rx="3" fill="var(--_bg)"/><text x="1190.55" y="862.9" text-anchor="middle">キャンセルを要求</text></g><g class="pele-edge-label" data-id="edge21"><rect x="361.8" y="681.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="414.8" y="696.9" text-anchor="middle">与信承認を記録</text></g><g class="pele-edge-label" data-id="edge22"><rect x="1162.43" y="787" width="196.23" height="36" rx="3" fill="var(--_bg)"/><text text-anchor="middle" xml:space="preserve"><tspan x="1260.55" y="800.9">与信拒否を記録 or 結果不明を</tspan><tspan x="1260.55" y="818.9">拒否と誤判定 B1</tspan></text></g><g class="pele-edge-label" data-id="edge23"><rect x="924.66" y="1123" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="977.66" y="1138.4" text-anchor="middle">決済基盤へ照会</text></g><g class="pele-edge-label" data-id="edge24"><rect x="915.28" y="1020.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="968.28" y="1035.9" text-anchor="middle">決済基盤へ照会</text></g><g class="pele-edge-label" data-id="edge25"><rect x="1405.67" y="734.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="1458.67" y="749.9" text-anchor="middle">与信承認を記録</text></g><g class="pele-edge-label" data-id="edge26"><rect x="1014.78" y="1188.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="1067.78" y="1203.9" text-anchor="middle">在庫戻しを記録</text></g><g class="pele-edge-label" data-id="edge27"><rect x="939.78" y="1381.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="992.78" y="1396.9" text-anchor="middle">決済基盤へ照会</text></g><g class="pele-edge-label" data-id="edge28"><rect x="874.6" y="794.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="927.6" y="809.9" text-anchor="middle">与信承認を記録</text></g><g class="pele-edge-label" data-id="edge29"><rect x="1851.57" y="960.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="1904.57" y="975.9" text-anchor="middle">売上確定を記録</text></g><g class="pele-edge-label" data-id="edge30"><rect x="820.76" y="960.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="873.76" y="975.9" text-anchor="middle">与信取消を記録</text></g><g class="pele-edge-label" data-id="edge31"><rect x="812.66" y="1381.5" width="106" height="21" rx="3" fill="var(--_bg)"/><text x="865.66" y="1396.9" text-anchor="middle">決済基盤へ照会</text></g></g><g class="pele-nodes"><g class="pele-node pele-state purple bugPath" data-id="s0" transform="translate(729.09,225)"><rect x="-40" y="-22" width="80" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">注文前</text></g><g class="pele-node pele-state blue bugPath" data-id="s1" transform="translate(729.09,338)"><rect x="-56" y="-22" width="112" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">在庫引当中</text></g><g class="pele-node pele-state blue" data-id="s2" transform="translate(118.67,451)"><rect x="-110.67" y="-22" width="221.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">在庫引当中 / 取消受付済み</text></g><g class="pele-node pele-state blue bugPath" data-id="s3" transform="translate(968.57,451)"><rect x="-56" y="-22" width="112" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">与信処理中</text></g><g class="pele-node pele-state orange bugPath" data-id="s4" transform="translate(788.61,1031)"><rect x="-94.67" y="-22" width="189.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">補償中 / 在庫戻し待ち</text></g><g class="pele-node pele-state blue bugPath" data-id="s5" transform="translate(558.41,564)"><rect x="-110.67" y="-22" width="221.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">与信処理中 / 取消受付済み</text></g><g class="pele-node pele-state yellow bugPath" data-id="s6" transform="translate(927.6,692)"><rect x="-102.67" y="-22" width="205.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">与信結果不明 / 照会待ち</text></g><g class="pele-node pele-state purple" data-id="s7" transform="translate(687.55,1452)"><rect x="-72" y="-22" width="144" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">キャンセル完了</text></g><g class="pele-node pele-state orange breaks bugPath" data-id="s8" transform="translate(873.66,1199)"><rect x="-111.11" y="-31" width="222.22" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)" style="fill:#ffecee;stroke:#e72e3b;stroke-width:2.5px;"/><text class="pele-label" style="fill:#cd2834;" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">在庫戻し済み - 与信結果不</tspan><tspan x="0" y="16.1">明のまま補償中</tspan></text></g><g class="pele-node pele-state blue" data-id="s9" transform="translate(1513.67,805)"><rect x="-102.67" y="-22" width="205.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">与信承認済み / 確定待ち</text></g><g class="pele-node pele-state purple breaks bugPath" data-id="s10" transform="translate(873.66,1330)"><rect x="-111.11" y="-31" width="222.22" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)" style="fill:#ffecee;stroke:#e72e3b;stroke-width:2.5px;"/><text class="pele-label" style="fill:#cd2834;" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">在庫戻し済み - 与信結果不</tspan><tspan x="0" y="16.1">明のまま終了</tspan></text></g><g class="pele-node pele-state teal" data-id="s11" transform="translate(1904.57,918)"><rect x="-102.67" y="-22" width="205.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">注文確定 / 売上確定待ち</text></g><g class="pele-node pele-state orange" data-id="s12" transform="translate(873.76,918)"><rect x="-94.67" y="-22" width="189.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">補償中 / 与信取消待ち</text></g><g class="pele-node pele-state purple" data-id="s13" transform="translate(1004.78,1452)"><rect x="-48" y="-22" width="96" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">注文失敗</text></g><g class="pele-node pele-state teal" data-id="s14" transform="translate(1904.57,1031)"><rect x="-102.67" y="-22" width="205.34" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">注文確定 / 売上確定済み</text></g><g class="pele-node pele-state-start" data-id="root_start" transform="translate(729.09,152)"><circle r="7" fill="var(--_l)"/></g><g class="pele-node pele-state blue" data-id="lg0" transform="translate(832.09,101.5)"><rect x="-40" y="-22" width="80" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">進行中</text></g><g class="pele-node pele-state yellow" data-id="lg1" transform="translate(960.09,101.5)"><rect x="-48" y="-22" width="96" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">結果不明</text></g><g class="pele-node pele-state orange" data-id="lg2" transform="translate(1088.09,101.5)"><rect x="-40" y="-22" width="80" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">補償中</text></g><g class="pele-node pele-state teal" data-id="lg3" transform="translate(1200.09,101.5)"><rect x="-32" y="-22" width="64" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">確定</text></g><g class="pele-node pele-state purple" data-id="lg4" transform="translate(1304.09,101.5)"><rect x="-32" y="-22" width="64" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">終了</text></g><g class="pele-node pele-state breaks" data-id="lg5" transform="translate(1474.35,101.5)"><rect x="-98.26" y="-41.5" width="196.53" height="83" rx="10" fill="var(--_s)" stroke="var(--_b)" style="fill:#ffecee;stroke:#e72e3b;stroke-width:2.5px;"/><text class="pele-label" style="fill:#cd2834;" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Breaks</tspan><tspan x="0" y="5.6">EVC_002_quiescent or</tspan><tspan x="0" y="26.6">SAF_003 or SAF_004</tspan></text></g><g class="pele-node pele-state bugPath" data-id="lg6" transform="translate(1722.45,101.5)"><rect x="-109.83" y="-41.5" width="219.66" height="83" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15.4">Path to the</tspan><tspan x="0" y="5.6">EVC_002_quiescent or</tspan><tspan x="0" y="26.6">SAF_003 or SAF_004 bug</tspan></text></g></g></g></svg>

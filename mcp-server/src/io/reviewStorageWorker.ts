@@ -123,22 +123,30 @@ function updateRecord(filename: string, content: string, expected: unknown): voi
   }
 }
 
-function writeRecord(filename: string, content: string, create = false): boolean {
-  requireSegment(filename, 'record filename');
-  checkEntry(filename, 'file', true);
-  const temporary = `.${filename}.${randomUUID()}.tmp`;
-  const fd = fs.openSync(
+function openRecord(temporary: string): number {
+  return fs.openSync(
     temporary,
     fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW,
     0o666,
   );
+}
+
+function stageRecord(fd: number, content: string): void {
+  try {
+    fs.writeFileSync(fd, content, 'utf-8');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function writeRecord(filename: string, content: string, create = false): boolean {
+  requireSegment(filename, 'record filename');
+  checkEntry(filename, 'file', true);
+  const temporary = `.${filename}.${randomUUID()}.tmp`;
+  const fd = openRecord(temporary);
   let installed = false;
   try {
-    try {
-      fs.writeFileSync(fd, content, 'utf-8');
-    } finally {
-      fs.closeSync(fd);
-    }
+    stageRecord(fd, content);
     checkEntry(filename, 'file', true);
     if (create) {
       try {
@@ -178,7 +186,7 @@ function createRecord(content: string): unknown {
   throw new Error('Invalid review id for a new review');
 }
 
-try {
+function run(): void {
   verifyCwd(3);
   const request = JSON.parse(fs.readFileSync(0, 'utf-8'));
   requireSegment(request.elementId, 'element_id');
@@ -194,6 +202,10 @@ try {
     }
   }
   process.stdout.write(JSON.stringify({ reviews }));
+}
+
+try {
+  run();
 } catch (error) {
   const failure = error as NodeJS.ErrnoException;
   process.stdout.write(JSON.stringify({ error: { message: failure.message, code: failure.code } }));

@@ -1,0 +1,11 @@
+[package]
+name = "stock-chain"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+leanfran = "0.16.0"
+
+[build-dependencies]
+leanfran-build = "0.16.0"

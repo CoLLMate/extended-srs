@@ -1,0 +1,10 @@
+# The shared Lake package with the executable specs of the aggregates and their invariant proofs.
+[[require]]
+name = "order-saga-aggregates"
+path = "../lean"
+
+[check]
+require = "proved"
+
+[embed.typescript]
+paths = ["src"]

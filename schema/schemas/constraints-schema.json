@@ -9,28 +9,25 @@
     "technical": {
       "type": "array",
       "title": "技術的制約",
-      "description": "技術面の制限",
+      "description": "技術面の制限（文字列、またはID付きの制約・前提オブジェクト）",
       "items": {
-        "type": "string",
-        "description": "制約内容"
+        "$ref": "#/definitions/constraintItem"
       }
     },
     "business": {
       "type": "array",
       "title": "ビジネス制約",
-      "description": "業務面の制限",
+      "description": "業務面の制限（文字列、またはID付きの制約・前提オブジェクト）",
       "items": {
-        "type": "string",
-        "description": "制約内容"
+        "$ref": "#/definitions/constraintItem"
       }
     },
     "regulatory": {
       "type": "array",
       "title": "規制制約",
-      "description": "法規制による制限",
+      "description": "法規制による制限（文字列、またはID付きの制約・前提オブジェクト）",
       "items": {
-        "type": "string",
-        "description": "制約内容"
+        "$ref": "#/definitions/constraintItem"
       }
     },
     "external_dependencies": {
@@ -97,6 +94,40 @@
         },
         "additionalProperties": false
       }
+    }
+  },
+  "definitions": {
+    "constraintItem": {
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "制約内容"
+        },
+        {
+          "type": "object",
+          "required": [
+            "description"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "title": "制約・前提ID",
+              "description": "形式モデルや検証記録から参照するための一意識別子（例: \"C-001\", \"ASM-001\"）"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "title": "制約内容",
+              "description": "制約または前提条件の具体的な内容"
+            }
+          },
+          "patternProperties": {
+            "^x-": {}
+          },
+          "additionalProperties": false
+        }
+      ]
     }
   },
   "x-docs": {
@@ -454,6 +485,16 @@
       "    env_vars: [\"STRIPE_SECRET_KEY\", \"STRIPE_WEBHOOK_SECRET\"]",
       "    test_mode: \"Stripeテストモード（test API key使用）\"",
       "    referenced_by: [\"FR-payment\", \"FR-subscription\"]",
+      "@srs-->",
+      "```",
+      "### 6.3 ID付き制約・前提条件（形式モデル・検証記録からの参照用）",
+      "```markdown",
+      "<!--@srs: constraints",
+      "technical:",
+      "  - id: \"C-001\"",
+      "    description: \"注文・在庫・決済は別々の集約であり、1回のトランザクションで同時更新しない\"",
+      "  - id: \"ASM-001\"",
+      "    description: \"メッセージは遅延・重複しうるが、再送により最終的には少なくとも1回届く\"",
       "@srs-->",
       "```"
     ]

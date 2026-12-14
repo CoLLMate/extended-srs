@@ -1,0 +1,202 @@
+{
+  "$comment": "Copyright (c) 2026 CoLLMate, Inc. SPDX-License-Identifier: Apache-2.0",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://exsrs.org/extended-srs/v1/schemas/verification-outcome.json",
+  "type": "object",
+  "title": "検証証拠（VerificationOutcome）",
+  "description": "外部アダプターやテストランナーが機械生成する検証結果JSONの共通契約スキーマ",
+  "required": [
+    "schema_version",
+    "lane",
+    "tool",
+    "execution_mode",
+    "ran_at",
+    "artifact_hashes",
+    "outcomes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1,
+      "title": "証拠スキーマバージョン",
+      "description": "検証証拠フォーマットのバージョン番号（例: \"1.0\"）"
+    },
+    "lane": {
+      "type": "string",
+      "minLength": 1,
+      "title": "検証レーン",
+      "description": "この証拠を出力した検証の段（例: \"model-check\", \"mbt\", \"lean-spec\", \"lean-impl\", \"e2e\", \"pbt\", \"mutation\"）"
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "title": "対象実装ターゲット",
+      "description": "検証対象となった実装ターゲットID（例: \"app-ts\"）。モデル単体検証では省略可"
+    },
+    "channel": {
+      "type": "string",
+      "minLength": 1,
+      "title": "実行経路",
+      "description": "E2E等の実行経路識別子（例: \"ui\", \"api\", \"in-process\"）"
+    },
+    "tool": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "実行ツール",
+      "description": "検証を実行したツールの名称とバージョン",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "ツール名",
+          "description": "検証ツール名（例: \"quint\", \"tlc\", \"lean\", \"playwright\"）"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "title": "ツールバージョン",
+          "description": "実行したツールのバージョン（任意）"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "rerun",
+        "historical",
+        "transcribed"
+      ],
+      "title": "実行モード",
+      "description": "rerun（今回再実行）/ historical（過去実行記録の再利用）/ transcribed（別ログからの転記）"
+    },
+    "ran_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "実行日時",
+      "description": "検証を実行したISO 8601形式のタイムスタンプ（例: \"2026-12-10T05:00:00Z\"）"
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "title": "成果物ハッシュ",
+      "description": "鮮度（stale）判定のため、検証対象となったSRS・形式モデル・テストコード等の相対パスとダイジェスト（例: \"sha256:...\"）の対応表",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "title": "項目別検証結果",
+      "description": "SRS項目IDごとの検証結果・強度・否定対照フラグ・検査範囲の一覧",
+      "items": {
+        "$ref": "#/definitions/outcomeEntry"
+      }
+    }
+  },
+  "definitions": {
+    "outcomeEntry": {
+      "type": "object",
+      "required": [
+        "ref",
+        "result",
+        "strength"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "title": "SRS項目ID",
+          "description": "検証対象となったSRS項目の識別子（例: \"SAF-001\", \"INV-ORD-001\", \"AC-UC001-01\"）"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "proved",
+            "passed",
+            "failed",
+            "inconclusive",
+            "error",
+            "not_run",
+            "not_applicable"
+          ],
+          "title": "検証結果",
+          "description": "proved / passed / failed / inconclusive / error / not_run / not_applicable"
+        },
+        "strength": {
+          "type": "string",
+          "enum": [
+            "proof",
+            "exhaustive",
+            "bounded",
+            "sampling",
+            "check"
+          ],
+          "title": "検証強度",
+          "description": "proof（無界証明）/ exhaustive（有限全探索）/ bounded（有界探索）/ sampling（ランダム探索・PBT）/ check（個別ケース確認・E2E）"
+        },
+        "control": {
+          "type": "boolean",
+          "title": "否定対照フラグ",
+          "description": "故意に欠陥を注入した否定対照（壊した版が失敗することの確認）の結果である場合にtrueを指定"
+        },
+        "scope": {
+          "type": "object",
+          "title": "検査範囲",
+          "description": "この結果が得られた検査範囲・プロファイル・境界条件等の構造化データ（任意）"
+        },
+        "note": {
+          "type": "string",
+          "title": "補足",
+          "description": "結果に関する補足説明や反例参照など（任意）"
+        }
+      },
+      "patternProperties": {
+        "^x-": {}
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-docs": {
+    "definition": [
+      "## 1. 検証証拠（VerificationOutcome）とは",
+      "外部アダプター（Quint / TLC / Lean / MBT / E2E / PBT 等）が自動出力する小さな機械生成JSONファイルの契約スキーマである。",
+      "人間が手編集する巨大な管理ファイルを作らず、段ごと・実行ごとの証拠を `manifest.verification_evidence_dir` 配下へ出力し、鮮度判定（`artifact_hashes`）と結果・強度の分離（`result` / `strength`）を標準化する。"
+    ],
+    "examples": [
+      "## 2. 実例",
+      "```json",
+      "{",
+      "  \"schema_version\": \"1.0\",",
+      "  \"lane\": \"e2e\",",
+      "  \"target\": \"app-ts\",",
+      "  \"channel\": \"ui\",",
+      "  \"tool\": { \"name\": \"playwright\", \"version\": \"1.52.0\" },",
+      "  \"execution_mode\": \"rerun\",",
+      "  \"ran_at\": \"2026-12-10T05:00:00Z\",",
+      "  \"artifact_hashes\": {",
+      "    \"srs/srs.md\": \"sha256:9f2a...\",",
+      "    \"src/test/e2e/order.spec.ts\": \"sha256:4c18...\"",
+      "  },",
+      "  \"outcomes\": [",
+      "    {",
+      "      \"ref\": \"AC-UC001-01\",",
+      "      \"result\": \"passed\",",
+      "      \"strength\": \"check\",",
+      "      \"control\": false",
+      "    }",
+      "  ]",
+      "}",
+      "```"
+    ]
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

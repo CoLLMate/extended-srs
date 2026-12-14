@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import * as fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
+import { text } from 'node:stream/consumers';
 import type { StoredDocument } from './documentStorage.js';
+import { validComponent } from './evidencePolicy.js';
 import { lockFile } from './fileLock.js';
 
 // Isolated process: cwd remains a stable directory reference across renames.
@@ -88,6 +90,26 @@ function scan(prefix: string): StoredDocument[] {
   return documents;
 }
 
+function verifyStagedDocument(fd: number, content: string): void {
+  const expected = Buffer.from(content, 'utf8');
+  const size = fs.fstatSync(fd).size;
+  if (size !== expected.length) {
+    throw new Error('Staged document differs from the planned update');
+  }
+  const chunk = Buffer.allocUnsafe(Math.min(64 * 1024, size));
+  let offset = 0;
+  while (offset < size) {
+    const count = fs.readSync(fd, chunk, 0, Math.min(chunk.length, size - offset), offset);
+    if (
+      count === 0 ||
+      !chunk.subarray(0, count).equals(expected.subarray(offset, offset + count))
+    ) {
+      throw new Error('Staged document differs from the planned update');
+    }
+    offset += count;
+  }
+}
+
 function replaceLocked(name: string, expected: string, content: string): void {
   const original = read(name);
   if (original.content !== expected) {
@@ -96,13 +118,14 @@ function replaceLocked(name: string, expected: string, content: string): void {
   const temporary = `.${name}.${randomUUID()}.tmp`;
   const fd = fs.openSync(
     temporary,
-    fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW,
+    fs.constants.O_RDWR | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW,
     original.stat.mode & 0o777,
   );
   let installed = false;
   try {
     try {
       fs.writeFileSync(fd, content, 'utf8');
+      verifyStagedDocument(fd, content);
     } finally {
       fs.closeSync(fd);
     }
@@ -132,6 +155,31 @@ function replaceLocked(name: string, expected: string, content: string): void {
   }
 }
 
+function writeEvidence(name: string, content: string): void {
+  const current = fs.lstatSync(name, { throwIfNoEntry: false });
+  if (current && !current.isFile()) {
+    throw new Error(`Cannot overwrite unsafe evidence target: "${name}"`);
+  }
+  const temp = `.${randomUUID()}.tmp`;
+  const fd = fs.openSync(
+    temp,
+    fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW | fs.constants.O_RDWR,
+    current ? current.mode & 0o777 : 0o666,
+  );
+  try {
+    try {
+      fs.writeFileSync(fd, content, 'utf8');
+      verifyStagedDocument(fd, content);
+    } finally {
+      fs.closeSync(fd);
+    }
+    fs.renameSync(temp, name);
+  } catch (error) {
+    fs.unlinkSync(temp);
+    throw error;
+  }
+}
+
 function replace(name: string, expected: string, content: string): void {
   const release = lockFile(name, 'SRS');
   try {
@@ -141,32 +189,49 @@ function replace(name: string, expected: string, content: string): void {
   }
 }
 
-try {
+function enterParentDirectory(parts: string[], create: boolean): string {
+  const name = parts.pop()!;
+  for (const part of parts) {
+    if (create) {
+      try {
+        fs.mkdirSync(part);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
+          throw error;
+        }
+      }
+    }
+    enter(part);
+  }
+  return name;
+}
+
+async function run(): Promise<void> {
   verifyCwd(3);
-  const request = JSON.parse(fs.readFileSync(0, 'utf8'));
+  const request = JSON.parse(await text(process.stdin));
   let documents: StoredDocument[] = [];
   if (request.operation === 'scan') {
     documents = scan('');
   } else {
     const parts: string[] = typeof request.file === 'string' ? request.file.split('/') : [];
-    if (
-      !parts.length ||
-      parts.some((part) => !part || part === '.' || part === '..' || /[\\\0]/.test(part))
-    ) {
+    if (!parts.length || !parts.every(validComponent)) {
       throw new Error('Unsafe SRS path: invalid file components');
     }
-    const name = parts.pop()!;
-    for (const part of parts) {
-      enter(part);
-    }
+    const name = enterParentDirectory(parts, request.operation === 'write-evidence');
     if (request.operation === 'read') {
       documents = [document(name, request.file)];
+    } else if (request.operation === 'write-evidence') {
+      writeEvidence(name, request.content);
+    } else if (request.operation === 'replace') {
+      replace(name, request.original, request.content);
     } else {
-      replace(name, request.expected, request.content);
+      throw new Error('Unknown document storage operation');
     }
   }
   process.stdout.write(JSON.stringify({ documents }));
-} catch (error) {
+}
+
+run().catch((error) => {
   const failure = error as NodeJS.ErrnoException;
   process.stdout.write(JSON.stringify({ error: { message: failure.message, code: failure.code } }));
-}
+});

@@ -1,0 +1,23 @@
+{
+  "name": "order-saga-mbt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "traces": "node scripts/gen-traces.ts",
+    "coverage": "node scripts/gen-traces.ts && node scripts/coverage.ts",
+    "test:ts": "node scripts/gen-traces.ts && node --test ts/test/*.test.ts",
+    "test:go": "node scripts/gen-traces.ts && cd go && go test ./...",
+    "test:rust": "cd rust && cargo test -- --nocapture",
+    "pbt:ts": "node --test ts/test/pbt.test.ts",
+    "pbt:ts:negative": "PBT_NEGATIVE_CONTROL=1 node --test ts/test/pbt.test.ts",
+    "pbt:go": "cd go && go test -v -run TestPBT ./shell/...",
+    "pbt:rust": "cd rust && cargo test --test pbt"
+  },
+  "devDependencies": {
+    "@informalsystems/quint": "0.35.0",
+    "fast-check": "^4.11.0"
+  },
+  "overrides": {
+    "tar": "8.0.2"
+  }
+}

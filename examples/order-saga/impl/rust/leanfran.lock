@@ -1,0 +1,3160 @@
+{
+  "format": "leanfran-lock",
+  "version": 2,
+  "languages": {
+    "rust": {
+      "inputs": {
+        "compiler": "8/4.35.0",
+        "library": "945acb6a73f8b09b303abe1c06ed73bffd4a013928a60f751c8b6b18cf6c8b71",
+        "host": "320d1ef818eb3d00fbd3add16450b0540d5ea979e983b65499e73a8beff65754",
+        "proofs": "47c039e4de6d191e43aef0073ecd6875a96d73fdc1f6a86f0a030f3b3176128b"
+      },
+      "blocks": [
+        {
+          "name": "order_saga_aggregates::inventory::inventory_spec",
+          "source": "src/inventory.rs",
+          "hash": "a0c532583dc243e76ca386d3da768cba8e6b65544f1c383ff047238b87fe4068"
+        },
+        {
+          "name": "order_saga_aggregates::order::order_spec",
+          "source": "src/order.rs",
+          "hash": "db7a130089f1b4f3cb4f4ad7a6c9ef3875baf0ace1ec40e49a184ac395c18a0c"
+        },
+        {
+          "name": "order_saga_aggregates::payment::payment_spec",
+          "source": "src/payment.rs",
+          "hash": "7bb08524c0b49653224afcbbcdabbb23cd714c4d0c22584e46e0e691d25edf68"
+        }
+      ],
+      "theorems": [],
+      "functions": [
+        {
+          "id": "order_saga_aggregates::inventory::find",
+          "source": "src/inventory.rs",
+          "hash": "sha256:1a0c104953748a7a262f57a2f979b862c3f545a6a15c31e2ffd626ddf517419a",
+          "model": "order_saga_aggregates.inventory.find",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 194
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "inventory_spec.find",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.h4047f7962a576105.inventory_spec",
+              "extern": "rs:crate::inventory::find(&,&) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:90624ad11cd2982c5c0ecb05e5ffdfb6521d43a6389c6430926f24ee05ac57b5",
+                "rust": "order_saga_aggregates::inventory::Reservation"
+              },
+              {
+                "hash": "sha256:0d61dc434c364ad74d2fe4aabf89cc7bae499de171a330c70f696406346f4d88",
+                "rust": "order_saga_aggregates::inventory::ReservationStatus"
+              },
+              {
+                "hash": "sha256:097df21be411871a8024f7ba07d652aab5cade086bfb84c87a33c54fa56e493c",
+                "rust": "order_saga_aggregates::inventory::find"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:350f7c6585e79b4ea5c593bb31eabb668464fbec8eea662d0dcd799d8dffc8ca",
+                "label": "refines",
+                "spec": "inventory_spec.find",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::inventory::held_quantity",
+          "source": "src/inventory.rs",
+          "hash": "sha256:f54309f74ba412e29c3bd02133eb99816a5f47545413200542e7e8c632db2948",
+          "model": "order_saga_aggregates.inventory.held_quantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 181
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:90624ad11cd2982c5c0ecb05e5ffdfb6521d43a6389c6430926f24ee05ac57b5",
+                "rust": "order_saga_aggregates::inventory::Reservation"
+              },
+              {
+                "hash": "sha256:0d61dc434c364ad74d2fe4aabf89cc7bae499de171a330c70f696406346f4d88",
+                "rust": "order_saga_aggregates::inventory::ReservationStatus"
+              },
+              {
+                "hash": "sha256:401a146505479caeed36bbed70b592a1c0510154f58213e69f7030f73771e46a",
+                "rust": "order_saga_aggregates::inventory::held_quantity"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:b78f68a41dad264000ced5248188baf5e850b2b757490f873a0aaca01032117e",
+                "label": "refines",
+                "spec": "inventory_spec.held_quantity",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::inventory::release",
+          "source": "src/inventory.rs",
+          "hash": "sha256:61bfad2770cf49049eebae3c121c71bc7e90f413b3047d69db732faa4f606b26",
+          "model": "order_saga_aggregates.inventory.release",
+          "dependencies": ["order_saga_aggregates::inventory::find", "order_saga_aggregates::inventory::release_records"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 390
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 401
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 412
+            },
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 327
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:90624ad11cd2982c5c0ecb05e5ffdfb6521d43a6389c6430926f24ee05ac57b5",
+                "rust": "order_saga_aggregates::inventory::Reservation"
+              },
+              {
+                "hash": "sha256:0d61dc434c364ad74d2fe4aabf89cc7bae499de171a330c70f696406346f4d88",
+                "rust": "order_saga_aggregates::inventory::ReservationStatus"
+              },
+              {
+                "hash": "sha256:6abcf1f1d61c874e240146cdff53206a2d9382e75b8182c7b37cc25bc94e7603",
+                "rust": "order_saga_aggregates::inventory::Inventory"
+              },
+              {
+                "hash": "sha256:119e19676858089d90525aaa4de45f9dbf03ac5a9390ebe414264d89b35a576a",
+                "rust": "order_saga_aggregates::inventory::InventoryEvent"
+              },
+              {
+                "hash": "sha256:097df21be411871a8024f7ba07d652aab5cade086bfb84c87a33c54fa56e493c",
+                "rust": "order_saga_aggregates::inventory::find"
+              },
+              {
+                "hash": "sha256:331ea1f14acd4b31d067934c0c37c8aad4bd4298da15fa004bb8549f1b6c8e40",
+                "rust": "order_saga_aggregates::inventory::release"
+              },
+              {
+                "hash": "sha256:08001a9089815f19a3a1003defa519c17bf4e5d0856b0f575ed9fc1dbad59255",
+                "rust": "order_saga_aggregates::inventory::release_records"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:f116b1f46e8201b3f0c3e86737e399f691e2641a6618e0a44878abe573c875a7",
+                "label": "inv_inv_001",
+                "spec": "inventory_spec.release_001",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:86d8c3431648e8d438b95c5619dc87a469de93c3c4abfdd022fa56be5bebf53c",
+                "label": "inv_inv_002",
+                "spec": "inventory_spec.release_002",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:3fac041fcf4504a9348d92ee80c906c6dd8c4cecd455c61e48ee6a8426690ee4",
+                "label": "inv_inv_003",
+                "spec": "inventory_spec.release_003",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:a7542ad405e0d6a8cf64881cfb8346e12c4d1f10bca478b1f98a33a752a65be3",
+                "label": "spec",
+                "spec": "inventory_spec.release_as_spec",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::inventory::release_records",
+          "source": "src/inventory.rs",
+          "hash": "sha256:55c79119fddc4f65af0f7fe0f4d95289a1ee837c0f65ab249f07181b7246a56f",
+          "model": "order_saga_aggregates.inventory.release_records",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "same",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 201
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:90624ad11cd2982c5c0ecb05e5ffdfb6521d43a6389c6430926f24ee05ac57b5",
+                "rust": "order_saga_aggregates::inventory::Reservation"
+              },
+              {
+                "hash": "sha256:0d61dc434c364ad74d2fe4aabf89cc7bae499de171a330c70f696406346f4d88",
+                "rust": "order_saga_aggregates::inventory::ReservationStatus"
+              },
+              {
+                "hash": "sha256:08001a9089815f19a3a1003defa519c17bf4e5d0856b0f575ed9fc1dbad59255",
+                "rust": "order_saga_aggregates::inventory::release_records"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:9bab0665e0e3e8f9b0f6ca552f0bef11127e9735f2868a4a9d1d8ab5bf9e76b1",
+                "label": "same",
+                "spec": "inventory_spec.released_as_spec",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::inventory::reserve",
+          "source": "src/inventory.rs",
+          "hash": "sha256:962b3fb55c651dd0a75fb7aafb46093963009637e8867c90187f9a17b83d50ff",
+          "model": "order_saga_aggregates.inventory.reserve",
+          "dependencies": ["order_saga_aggregates::inventory::find", "order_saga_aggregates::inventory::held_quantity"],
+          "obligations": [
+            {
+              "label": "inv_inv_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 357
+            },
+            {
+              "label": "inv_inv_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 368
+            },
+            {
+              "label": "inv_inv_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 379
+            },
+            {
+              "label": "spec",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Inventory.lean",
+              "line": 266
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:6abcf1f1d61c874e240146cdff53206a2d9382e75b8182c7b37cc25bc94e7603",
+                "rust": "order_saga_aggregates::inventory::Inventory"
+              },
+              {
+                "hash": "sha256:119e19676858089d90525aaa4de45f9dbf03ac5a9390ebe414264d89b35a576a",
+                "rust": "order_saga_aggregates::inventory::InventoryEvent"
+              },
+              {
+                "hash": "sha256:90624ad11cd2982c5c0ecb05e5ffdfb6521d43a6389c6430926f24ee05ac57b5",
+                "rust": "order_saga_aggregates::inventory::Reservation"
+              },
+              {
+                "hash": "sha256:0d61dc434c364ad74d2fe4aabf89cc7bae499de171a330c70f696406346f4d88",
+                "rust": "order_saga_aggregates::inventory::ReservationStatus"
+              },
+              {
+                "hash": "sha256:097df21be411871a8024f7ba07d652aab5cade086bfb84c87a33c54fa56e493c",
+                "rust": "order_saga_aggregates::inventory::find"
+              },
+              {
+                "hash": "sha256:401a146505479caeed36bbed70b592a1c0510154f58213e69f7030f73771e46a",
+                "rust": "order_saga_aggregates::inventory::held_quantity"
+              },
+              {
+                "hash": "sha256:00498d7a9c5cffc94188d6c4f1694a6c3424b3a337131db5e2fddd6eb93dd3ab",
+                "rust": "order_saga_aggregates::inventory::reserve"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:98f9cad3ecd2a26c876ecda5acb8290c4b69e6da644fba36ca7df0c3b2f6bec2",
+                "label": "inv_inv_001",
+                "spec": "inventory_spec.reserve_001",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:5bc5c77e2df4895476ff2c80d281b4653e76c1ef99bb95aa3d28d3b54a35b631",
+                "label": "inv_inv_002",
+                "spec": "inventory_spec.reserve_002",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:8c70f8af233cde8904dae20ce5575d9261a5e4ddcc9b4490ec61f792798ac548",
+                "label": "inv_inv_003",
+                "spec": "inventory_spec.reserve_003",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              },
+              {
+                "hash": "sha256:7e290f169292084a3bee66a919b8881d1cc5b09f0725f6825504bdeceb56c717",
+                "label": "spec",
+                "spec": "inventory_spec.reserve_as_spec",
+                "spec_block": "order_saga_aggregates::inventory::inventory_spec",
+                "spec_hash": "sha256:690c0aaa40c280521688d5b1407a464fc46c97c983a2beea0fc973c58b9a2c8f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::confirm",
+          "source": "src/order.rs",
+          "hash": "sha256:66811c298df248a1c89674ec0f347e791ea6d12e4674b30ac0302d1c81e6a0dc",
+          "model": "order_saga_aggregates.order.confirm",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 724
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 737
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 750
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 763
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 776
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 789
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 802
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 815
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 828
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 215
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.confirm",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::confirm(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:efa8a5385fa183df1af7b41663f74f4b2b9a0ba55c17971cb6e202f66680bb8d",
+                "rust": "order_saga_aggregates::order::confirm"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:732b8e5864cf999e5acaeb9b8b75080e4b90b11e871fc64f9e4c3e6da61a717a",
+                "label": "inv_ord_001",
+                "spec": "order_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:3ba50420dfee4b8a431c46889ade3e54f4941cb319e7a2df1029fcbdae36d6f2",
+                "label": "inv_ord_002",
+                "spec": "order_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:de9a18204599cfc582bc0f338f742e6752293472adb701da03be00d99df36fee",
+                "label": "inv_ord_003",
+                "spec": "order_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:0dfe342ac30d310ca932f3e4c40a39b4b2d7667f2b38cf05366f635d7e917674",
+                "label": "inv_ord_004",
+                "spec": "order_spec.keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:31e302b001c175c60ea74b68301c18aca134ac18d1af31a6264d622896bb0eca",
+                "label": "inv_ord_005",
+                "spec": "order_spec.keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:307ab451a5dd022178debaf241e8ff9c28d130103f1c3628084c38f681a89c35",
+                "label": "inv_ord_006",
+                "spec": "order_spec.keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:4ac59ceea03d1b50b09ace1d834a27f8bacfb5fc97b47a668ce29de6e27c02a1",
+                "label": "inv_ord_007",
+                "spec": "order_spec.keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:a3858531ae60ddf20d99bda3bc7d99ae400af07bbc395af775d7c94f4c19e8db",
+                "label": "inv_ord_008",
+                "spec": "order_spec.keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:6fe71fa5df6d1fcf70236d2490874d403301c54721a4fae2d24fb234dfecc0da",
+                "label": "inv_ord_009",
+                "spec": "order_spec.keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:f04b97e2a5a10658cf4c766e5dd5f87b44888a7ae17c7eb4d87fb50a6a452bfd",
+                "label": "refines",
+                "spec": "order_spec.confirm",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::new_customer_id",
+          "source": "src/order.rs",
+          "hash": "sha256:1a34da017839f3cbd333770d1fbb1eeef7dea5e919afafac3f3fb0a706ce4f1b",
+          "model": "order_saga_aggregates.order.new_customer_id",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 85
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 94
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.new_customer_id",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::new_customer_id(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:40ad9c7b41c5e8edcef28104f466355c0bcca7ac9172ad0f3a0e247d05a44dcc",
+                "rust": "order_saga_aggregates::order::new_customer_id"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:d09f0c8fd7af6bec04b980ccf51893ef7c90c32723533c64f2a45cb8a451220a",
+                "label": "refines",
+                "spec": "order_spec.new_customer_id",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:48d7565e207aa05dda696a214d1d4c3e1b04a7ecae826a6bac2654196c1b088c",
+                "label": "valid",
+                "spec": "order_spec.new_customer_id_valid",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::new_money",
+          "source": "src/order.rs",
+          "hash": "sha256:f86c1d71b37e338dbe25773d7e030ba6fa83f94cbf62e8802d76c7e8cfd6ccee",
+          "model": "order_saga_aggregates.order.new_money",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 149
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 160
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.new_money",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::new_money(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:5398f9a81c690a1642bc3b3010e28bf5c3b40a8e8d5f6cf7427485d50ecc6562",
+                "rust": "order_saga_aggregates::order::new_money"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:574a6e8d33db353c21452201e9c4a31387a2192b515fa0040a0930cb2f2c5801",
+                "label": "refines",
+                "spec": "order_spec.new_money",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:64a59bec23a98ede0115c80dfd84c180b09c400344ec5516797b88484d3a0b95",
+                "label": "valid",
+                "spec": "order_spec.new_money_valid",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::new_order_id",
+          "source": "src/order.rs",
+          "hash": "sha256:7785180e1fa09df06ef9a5a06fda8937c4e90f44814aa338f632b3580109c32c",
+          "model": "order_saga_aggregates.order.new_order_id",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 66
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 75
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.new_order_id",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::new_order_id(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:aa688acdb13c1033c26c5a9d7e1c712c2c44691caf2efdacb1e6c0a95e973a3e",
+                "rust": "order_saga_aggregates::order::new_order_id"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:4f15c68d5b7ac4d95905113aaaa2d280fdf120fbbcaed9c014caef91602d6e4c",
+                "label": "refines",
+                "spec": "order_spec.new_order_id",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:92b2d19c586393069bb2115f88ae5d06f20cc429d12c00ff1a2116c0c4c3760f",
+                "label": "valid",
+                "spec": "order_spec.new_order_id_valid",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::new_quantity",
+          "source": "src/order.rs",
+          "hash": "sha256:f22bf0ef77adac3fe20c65a054caf9ab746f028273a336e1a040ebf0a069471f",
+          "model": "order_saga_aggregates.order.new_quantity",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 123
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 134
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.new_quantity",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::new_quantity(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:553ec279b578e06046d037c8897acfc3b4ffc486e82dda5f4fa9ee00d17a4eba",
+                "rust": "order_saga_aggregates::order::new_quantity"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:b9db39f7b6cab20b4a5aabf85ad95274f5463e26a072f16aafb7717436abd6ae",
+                "label": "refines",
+                "spec": "order_spec.new_quantity",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:ae36ac0bbc853074ab1f3b5abfd6c99727ee2d2ed9811885dca6bf6b0eeb9573",
+                "label": "valid",
+                "spec": "order_spec.new_quantity_valid",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::new_sku",
+          "source": "src/order.rs",
+          "hash": "sha256:41d4370883ae1dc08799ede0357aa96dce32cd6af56352279bbddc02ce912faa",
+          "model": "order_saga_aggregates.order.new_sku",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 104
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 113
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.new_sku",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::new_sku(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:d95cf4b7fd32764408b66611fb1cbcd6f48caa0eb2251b71beede99a2ffba4fd",
+                "rust": "order_saga_aggregates::order::new_sku"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:e21a91365b35a20f70960f9db019fbe4b04d11154d1463ee2a6fabb13871ca3b",
+                "label": "refines",
+                "spec": "order_spec.new_sku",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:81fe79c6c22a3a2e32fc75214d9473599f22dd1795c7125dc8fd67550da64041",
+                "label": "valid",
+                "spec": "order_spec.new_sku_valid",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::place",
+          "source": "src/order.rs",
+          "hash": "sha256:bf67f7e0a7b4e08d8b28a9811aaabc35dce467d489cbb6f83aca213cfc26072c",
+          "model": "order_saga_aggregates.order.place",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 247
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 274
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 301
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 328
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 355
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 382
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 409
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 436
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 463
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 175
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.place",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::place(_,_,_,_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:f5e2716ea27d939ef3a1018cb3cd5759f8a58accec1b30d0f6e9500ac61d9abd",
+                "rust": "order_saga_aggregates::order::place"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:bdc09041ecbc067ff8e40c97bba1c1f97695da2a0727e3ef0407a55a596afd6c",
+                "label": "inv_ord_001",
+                "spec": "order_spec.placed_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:6f341fa4b9498a9ed8e8e391a01a7fbb0b947112094451d265770bde391a1aa6",
+                "label": "inv_ord_002",
+                "spec": "order_spec.placed_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:bc4c9a33549eaa4894d39a2285c45ecbb8d4e5e45a99f59a5e5f69d09a2c60ab",
+                "label": "inv_ord_003",
+                "spec": "order_spec.placed_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:5b4e6751c51f4bb17e4530525ec1857697636dcc52fd4a5f31e88c85d2f14c66",
+                "label": "inv_ord_004",
+                "spec": "order_spec.placed_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:f0b00bf7dddc29d61a8ea833b0abae176ba01ae92d9f3c861c0bd61f87fd5545",
+                "label": "inv_ord_005",
+                "spec": "order_spec.placed_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:96fb00b62cc2d3c68f93dd26eac34433c0fe6a5a0bc5d9fce8c0702cbf04395d",
+                "label": "inv_ord_006",
+                "spec": "order_spec.placed_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:d9bfeb8226c2a32361a7f7874719bcbed1c9dca07f992067c6530a9abd0e8754",
+                "label": "inv_ord_007",
+                "spec": "order_spec.placed_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:3394285fa00690b61ccbc98dc39bd9f89001200ed827a4c4a1048e0014cebdf2",
+                "label": "inv_ord_008",
+                "spec": "order_spec.placed_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:995b667256ca50779bc7a7bc4d7aa6c01a6ac59d3334b0968ee9ae3d5b3333bc",
+                "label": "inv_ord_009",
+                "spec": "order_spec.placed_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:60e409861f26cbd14329ef59d89dc3df42eb58546f5f61ebc2ddec4fb763902b",
+                "label": "refines",
+                "spec": "order_spec.place",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::record_authorization_result",
+          "source": "src/order.rs",
+          "hash": "sha256:e9f20fe9bd592d4d21b78987554a51890b8ef847428d37a87706c63e4f76193e",
+          "model": "order_saga_aggregates.order.record_authorization_result",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 607
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 620
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 633
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 646
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 659
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 672
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 685
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 698
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 711
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 207
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.record_authorization_result",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::record_authorization_result(_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:eba6998a78e01b2873368d37c061c735ab5ebe28cb7219148ea5bebb4abdf398",
+                "rust": "order_saga_aggregates::order::AuthorizationOutcome"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:118896fb486e14c7dd0f6c8e66223b279c5dc5739904bfb7110f22ddd0acbf66",
+                "rust": "order_saga_aggregates::order::record_authorization_result"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:d0cb4ef9715605fbb392aaac08cbf8693261e6df6220d3b124dac843f645c43a",
+                "label": "inv_ord_001",
+                "spec": "order_spec.authorization_keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:a921fece9e5443982437abb98a734fc89593c5b8e0e3e2e86171c7fdcdc000a6",
+                "label": "inv_ord_002",
+                "spec": "order_spec.authorization_keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:fecdbed0498360cb5310a0be4684885adbe6dff92df84d3d2eaf3cbc69c44344",
+                "label": "inv_ord_003",
+                "spec": "order_spec.authorization_keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:37779408f0d0f1387938570415bf2cb1c1716ffe9f130aa1e26c7db2b627b8c6",
+                "label": "inv_ord_004",
+                "spec": "order_spec.authorization_keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:8ab792f0c0dce89e0569b8cb5db156d2b6bac53ffd825fca9c1cdc63df90933c",
+                "label": "inv_ord_005",
+                "spec": "order_spec.authorization_keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:bd8ef843d5bd4030fc150d47d8fcd7f15a2af03cb5ee92e5e7e5bb814aa4436f",
+                "label": "inv_ord_006",
+                "spec": "order_spec.authorization_keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:8ad729dd90533271c978e3dc44809e01c84390ee30c62b74ef71c691c77bcc0f",
+                "label": "inv_ord_007",
+                "spec": "order_spec.authorization_keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:543edadadc2407d6bcc44cda22f14d21237c625c6503d20f0baf6d7f19a48eaa",
+                "label": "inv_ord_008",
+                "spec": "order_spec.authorization_keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:9afa590a91bda95deccfde094ee26249591a86e0ac545ffd7808b3523135fd86",
+                "label": "inv_ord_009",
+                "spec": "order_spec.authorization_keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:1b2e11ce3959d8b952b82894af24730ba7ea626eea7287664e00f0ad055dbe44",
+                "label": "refines",
+                "spec": "order_spec.record_authorization_result",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::record_captured",
+          "source": "src/order.rs",
+          "hash": "sha256:6294c530498eb540b3725a84d39741098acf7d511dd4a3a7cbb1f74fba846270",
+          "model": "order_saga_aggregates.order.record_captured",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 841
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 854
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 867
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 880
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 893
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 906
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 919
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 932
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 945
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 223
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.record_captured",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::record_captured(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:3e449199092c7b48db938df2a6e64e72911ea2e341fdd0ae412036ef0a70f2ef",
+                "rust": "order_saga_aggregates::order::record_captured"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:aa7a987cb2e189d60c5989e0574ed41bc4b29e99b8558b31acdf130ee7d078c9",
+                "label": "inv_ord_001",
+                "spec": "order_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:eb835837a01171892a6891b7c287bf2b286db181b611fbc84015fe927b6f8396",
+                "label": "inv_ord_002",
+                "spec": "order_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:0ad646cf26dd92499a2236a5976aafe1d88f2cbfd273feeb8ef8098762e23a9b",
+                "label": "inv_ord_003",
+                "spec": "order_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:856f301109c3e773c15c173262d7583d8e037a193d521cf705ae918d037a5ed7",
+                "label": "inv_ord_004",
+                "spec": "order_spec.keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:21fb0859dab9139f6b0e86c626f45e991abbee0066d82e3506f023941375ffd6",
+                "label": "inv_ord_005",
+                "spec": "order_spec.keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:3aff6e98c61b08a3d651e48a09d5b767b64cbdd770a0f7b3e3638dd91499a40a",
+                "label": "inv_ord_006",
+                "spec": "order_spec.keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:e4bd258127e1c3c6d2bc041f3f3ff2764e21eaa2742b932e1deb0859f94f779c",
+                "label": "inv_ord_007",
+                "spec": "order_spec.keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:203547e926087e309b848e6636843e745b1b059896b2f17bfe5ea114c05af05a",
+                "label": "inv_ord_008",
+                "spec": "order_spec.keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:8fa476ab75114524d522530ce684b34620171e36aa703e935efdc5f1604bf3e9",
+                "label": "inv_ord_009",
+                "spec": "order_spec.keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:49250fdd6fcd171dc48219baeb7975023ad94501eef92818615ad43af4995cfe",
+                "label": "refines",
+                "spec": "order_spec.record_captured",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::record_released",
+          "source": "src/order.rs",
+          "hash": "sha256:d4dbda0dbcb214384f5c7efbf9f8114b8bca7d5f3c7f748dcdffa50fc822ef5e",
+          "model": "order_saga_aggregates.order.record_released",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1075
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1088
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1101
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1114
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1127
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1140
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1153
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1166
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1179
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 239
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.record_released",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::record_released(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:0689a70ed55163fb56da9a02d6158d556ec8bda9e3a13a5c3eabdb08ff14ff33",
+                "rust": "order_saga_aggregates::order::record_released"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:24fea4fb72588f622384f3deff1b4a75baae352f3e0c217c2c8933aff5357e45",
+                "label": "inv_ord_001",
+                "spec": "order_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:e82b074da2ea8fe292abeb38efa8673b503745b38cc3cf73c677fa136e9a7866",
+                "label": "inv_ord_002",
+                "spec": "order_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:642bb691bfc0d1210fb572e82e90d6340d626c526c5f049b4e3a75d9459dcf72",
+                "label": "inv_ord_003",
+                "spec": "order_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:609f996d2d0730109eed9a680549becb874ffb150beb79b0cfaa5f48fc259c78",
+                "label": "inv_ord_004",
+                "spec": "order_spec.keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:062da43efecd2b90dc1ac41298bb9af8495c33596d20609a6f0c19f3f9a8b329",
+                "label": "inv_ord_005",
+                "spec": "order_spec.keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:293285ed41466cf8c2dd0bc77b07f0ffcc556bfcf7a25803233f330df7284a56",
+                "label": "inv_ord_006",
+                "spec": "order_spec.keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:b299a960f9fd60cd1819302341b924df72cc4e7297d78778ae1c8b001fa4a0a0",
+                "label": "inv_ord_007",
+                "spec": "order_spec.keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:79f3c027f942dab4048b03eba0714289d484523df71a10b9288c6e42e136d3b0",
+                "label": "inv_ord_008",
+                "spec": "order_spec.keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:9108e96ddba3c1c17d74265877be44c0a3330cec3239ee56f01d799745075096",
+                "label": "inv_ord_009",
+                "spec": "order_spec.keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:7ace78280691d48e9321b573f5cf3e4f3beab59c3904264beb36a9354a201519",
+                "label": "refines",
+                "spec": "order_spec.record_released",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::record_reservation_result",
+          "source": "src/order.rs",
+          "hash": "sha256:877e22fe2d890a0ac073068c4fec39d94f19b28f22d1405f4d464b9f37355067",
+          "model": "order_saga_aggregates.order.record_reservation_result",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 490
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 503
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 516
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 529
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 542
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 555
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 568
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 581
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 594
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 199
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.record_reservation_result",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::record_reservation_result(_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:caa11bc26ee46bd0af92d7cb2296e65edd0c611fa020f32043335122f959a020",
+                "rust": "order_saga_aggregates::order::ReservationResult"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:932249e3a3ed8117a9941d179a0be72aa15c983ba508bce3ba6973d5399d8d75",
+                "rust": "order_saga_aggregates::order::record_reservation_result"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:bc1107daf6bed80219845cf891826c7721f023e1cbb0e0c279e342140351b2e8",
+                "label": "inv_ord_001",
+                "spec": "order_spec.reservation_keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:8d790ddf4f1d5013ac2bfbac0f0dc454a969695cc1ea0260ec7b9f59e0fe45df",
+                "label": "inv_ord_002",
+                "spec": "order_spec.reservation_keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:40867f9eba221183bc7fb0ea9e773af90899efbd3d0b9b7a21ec2d37f4c5fc2c",
+                "label": "inv_ord_003",
+                "spec": "order_spec.reservation_keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:1f154f7c30ab812e95ef5b34186a7ed6af3047d819cd8a9b9cf08cb5580d0927",
+                "label": "inv_ord_004",
+                "spec": "order_spec.reservation_keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:d030a83eb84acdad121452a90d836b5322138872b92feb41128d6747439b7736",
+                "label": "inv_ord_005",
+                "spec": "order_spec.reservation_keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:3b9e476f37160424a488ad37a1cd92cede28d1eafe5f387545aaa7f6ee8846d0",
+                "label": "inv_ord_006",
+                "spec": "order_spec.reservation_keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:4c39f7a8428c3cb95efbf10601491783455fdaf58c70af00ea26ddbc416f99d1",
+                "label": "inv_ord_007",
+                "spec": "order_spec.reservation_keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:83393389db1aaf4575c38ba75de2ad1ec299295b0a128a53a8d92a779a57ed51",
+                "label": "inv_ord_008",
+                "spec": "order_spec.reservation_keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:def7777f961575b22535d714ac9329f0cdf0169bbda9430cd4b10f7241bf099f",
+                "label": "inv_ord_009",
+                "spec": "order_spec.reservation_keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:ff055e6203fded7dd9b450c030a8b661b430eb925101c2e08032eb7447f99092",
+                "label": "refines",
+                "spec": "order_spec.record_reservation_result",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::record_voided",
+          "source": "src/order.rs",
+          "hash": "sha256:0ac99b1a259b517433394892769b7ed6a2b659dc90a68edc4265d75e9ef255d1",
+          "model": "order_saga_aggregates.order.record_voided",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 958
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 971
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 984
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 997
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1010
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1023
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1036
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1049
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 1062
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 231
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.record_voided",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::record_voided(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:7fe05daaba386e80b5e8af7f40e4fab1baa697b666d2bbee9280464654ac0870",
+                "rust": "order_saga_aggregates::order::record_voided"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:55a10a88be8729029fe11db8e8035cddea859c8d679bc744073fe120a7785c85",
+                "label": "inv_ord_001",
+                "spec": "order_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:5b8f00dc45a42263aec1951a20bdf884d8af0989f0bad304e2eb65ffe3df3f25",
+                "label": "inv_ord_002",
+                "spec": "order_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:6cb706a116c1666f62fa5f383caa2ad491b6601c273f43c119538ecba85bb95b",
+                "label": "inv_ord_003",
+                "spec": "order_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:a499b0818f9c4246bbedfaaf8540914272674c84f373aa836a53fa18fb92aea5",
+                "label": "inv_ord_004",
+                "spec": "order_spec.keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:91bb79433b569a9ee3600104aebd5a9b4782a6ba6f1b799f0a6e649230f146a1",
+                "label": "inv_ord_005",
+                "spec": "order_spec.keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:9e4d1fecdae9f43aa9f00a133e6ddc5af9c164ef2b95663bb3f31e7fc4363f15",
+                "label": "inv_ord_006",
+                "spec": "order_spec.keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:a8db30373924cfd7441343d0c497bfa363f6ad9333f76977dbf1615b3c6b834f",
+                "label": "inv_ord_007",
+                "spec": "order_spec.keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:49dbf7c88a8bd95c27017bd7da42952fdecb15098880786ba2da85b786305271",
+                "label": "inv_ord_008",
+                "spec": "order_spec.keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:1726c6b2a50262e32cb829e1c86365eeb50e71788045a86147c0455e36569542",
+                "label": "inv_ord_009",
+                "spec": "order_spec.keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:f6867ba43ab0d7c991a93bb7a647c3b9bdcd5f2d5333c910762c4ac79cdf24d0",
+                "label": "refines",
+                "spec": "order_spec.record_voided",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::order::request_cancel",
+          "source": "src/order.rs",
+          "hash": "sha256:5d827cdc77e02c69f75fe9d7391b70fc1c796098247963d79bc7655d2b4efd7e",
+          "model": "order_saga_aggregates.order.request_cancel",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_ord_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 261
+            },
+            {
+              "label": "inv_ord_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 288
+            },
+            {
+              "label": "inv_ord_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 315
+            },
+            {
+              "label": "inv_ord_004",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 342
+            },
+            {
+              "label": "inv_ord_005",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 369
+            },
+            {
+              "label": "inv_ord_006",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 396
+            },
+            {
+              "label": "inv_ord_007",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 423
+            },
+            {
+              "label": "inv_ord_008",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 450
+            },
+            {
+              "label": "inv_ord_009",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 477
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Order.lean",
+              "line": 191
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "order_spec.request_cancel",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.hfdfd4350ac9b9593.order_spec",
+              "extern": "rs:crate::order::request_cancel(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:71e9bd4c66f515dc215f79eeebd200472168048710bac3d54fb6e8c1c7a540b7",
+                "rust": "order_saga_aggregates::order::AuthorizationStep"
+              },
+              {
+                "hash": "sha256:9e835154b167f4f269aab95dc608e7688821aafcda4192eeebcf88af0d16c5a2",
+                "rust": "order_saga_aggregates::order::CustomerId"
+              },
+              {
+                "hash": "sha256:599640a7d690c008f060096270ae3216b2394cd32f0c099736aac40c31d2177c",
+                "rust": "order_saga_aggregates::order::FailureReason"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:cbdd99ea1b7feb37c797d253f5dfd33f0a8aadc91d97d411c5257d8d33092839",
+                "rust": "order_saga_aggregates::order::Order"
+              },
+              {
+                "hash": "sha256:67fd32d370f2481a9c4b7c230aaf184e64de3cc953c46e6213c1a9b97cec19f1",
+                "rust": "order_saga_aggregates::order::OrderEvent"
+              },
+              {
+                "hash": "sha256:8acbeb1feb165499fd1507f1c1b1cb51857b765b131f0767f13aa5bd999f21ba",
+                "rust": "order_saga_aggregates::order::OrderStatus"
+              },
+              {
+                "hash": "sha256:d47dd35b74aee8064c125054ddb7beb85b20f0126b68e57c67924cb7567a2f98",
+                "rust": "order_saga_aggregates::order::Quantity"
+              },
+              {
+                "hash": "sha256:41506efe341132f3cee564f00e3805d877db3c3335fbc8f7a470368b2de7bf9d",
+                "rust": "order_saga_aggregates::order::RejectionReason"
+              },
+              {
+                "hash": "sha256:9c2d6ab0f3acf4bc4cceae60519a620cba4827020aa6e2c23937c656f5abcb51",
+                "rust": "order_saga_aggregates::order::ReservationStep"
+              },
+              {
+                "hash": "sha256:840e049ae95f30e6e104679ba8c5114e324db508d3aa4d964e095e1b987362d1",
+                "rust": "order_saga_aggregates::order::Sku"
+              },
+              {
+                "hash": "sha256:d751841c1067aedaa3ec5e0e758aab0978322ed78c86359be9c0b03802979bbb",
+                "rust": "order_saga_aggregates::order::request_cancel"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:b25519a81fcb5abc023d6a2778f5140548b7b731c129662b45a0e3317139d6e3",
+                "label": "inv_ord_001",
+                "spec": "order_spec.cancel_keeps_001",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:85c8401fd51919436d1224f2e86acadccab557d96cc0c6d8928fdea5671022ac",
+                "label": "inv_ord_002",
+                "spec": "order_spec.cancel_keeps_002",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:9a0a705750dd141bf0b3c16d93391216265e172e4f907624053dbc3f28131cbf",
+                "label": "inv_ord_003",
+                "spec": "order_spec.cancel_keeps_003",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:9df1a233fbb4dd0e97a69b2e8be02c30dcaa5bee3a0bc4f35206e1636c4e863d",
+                "label": "inv_ord_004",
+                "spec": "order_spec.cancel_keeps_004",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:cb1bb2ba76bf2d3a918cf5ab1cd54bbb70195c45a580cb5c42c7dda3d7628203",
+                "label": "inv_ord_005",
+                "spec": "order_spec.cancel_keeps_005",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:35e62efa651cd460576fe1631c79650004cca6cd54080f42b230fd0a94ba7cf7",
+                "label": "inv_ord_006",
+                "spec": "order_spec.cancel_keeps_006",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:b3e78ce55ca8d2e3b554b8906b3f34c85d022f87bf64f9168e03ac7fa5ac2b1a",
+                "label": "inv_ord_007",
+                "spec": "order_spec.cancel_keeps_007",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:d2aafb1e58ed53c042d0d1d6d73ec33a71b3b64c3e6781cf2823d5622ee13040",
+                "label": "inv_ord_008",
+                "spec": "order_spec.cancel_keeps_008",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:e131096a43aa4485b32a1d80df2d1dda8c791a7046c22db4e0cd267abf234bd5",
+                "label": "inv_ord_009",
+                "spec": "order_spec.cancel_keeps_009",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              },
+              {
+                "hash": "sha256:0d717d51a5964c279d34d9abf35c372fd5b59330d45f97c13e741b7da74042da",
+                "label": "refines",
+                "spec": "order_spec.request_cancel",
+                "spec_block": "order_saga_aggregates::order::order_spec",
+                "spec_hash": "sha256:69caf074583d30e11f15521bb18dc6c218686885ae32af33f9b46c6741ee8525"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::capture",
+          "source": "src/payment.rs",
+          "hash": "sha256:de90c62e374d58bf08e09e17243ff519d096c0543ac4f4a702b012f651762ea8",
+          "model": "order_saga_aggregates.payment.capture",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 321
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 334
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 347
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 96
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:4f59caa7f7e29869f1fe3fb439a6517e9512b7beb4575857fb0cb0511c39a858",
+                "rust": "order_saga_aggregates::payment::capture"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:7b61485568a33fef90293f13f822b8a474c4dd12dee27b06312338df66254bf9",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:d9613b6c06b7d42fa89f05faa716dae3d8cb7f1cfd4104b792e5339418cc7103",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:3799c5da9d2583964ca40c91fa047c4a0f7aca5c3f11174c4a2d011eedc70f44",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:c5dc9afb9cd3dc1cbdec44b2f04e2de1d8aa8f51d28d650286a8403662551a3b",
+                "label": "refines",
+                "spec": "payment_spec.capture",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::new_payment_id",
+          "source": "src/payment.rs",
+          "hash": "sha256:7cec226ee183780726ebb8e895aa2907e287aae528e2f9baf5c7746183b079d5",
+          "model": "order_saga_aggregates.payment.new_payment_id",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 126
+            },
+            {
+              "label": "valid",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 135
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.new_payment_id",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::new_payment_id(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:b7b4a611c031380407e38a1801dd5bb577695a4a074713860b5e9e16da3c69fd",
+                "rust": "order_saga_aggregates::payment::new_payment_id"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:ae3562f2c6256f5f73141aed5bb3d5e438f8051346c27523b21bccf20c1783b0",
+                "label": "refines",
+                "spec": "payment_spec.new_payment_id",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:8cf44d6339c3e35b304adec7a073553eb6ee7082feb76ba143e515bbe6cbaebb",
+                "label": "valid",
+                "spec": "payment_spec.new_payment_id_valid",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::record_authorization_result",
+          "source": "src/payment.rs",
+          "hash": "sha256:5bcfcae271558a245ce6e2ae5525a3e6a96a36ec3371257eab8e97d24d9a5e60",
+          "model": "order_saga_aggregates.payment.record_authorization_result",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 204
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 217
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 230
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 108
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.record_authorization_result",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::record_authorization_result(_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:1dccd85d9f1fcc74606cf1020b25b40eeecc12aae6eb0b4ab6a65347cc7475de",
+                "rust": "order_saga_aggregates::payment::AuthorizationResult"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:88c8ee3c13f2f5fd528896b75b85259eef21723b2ee426c29942d0806415d9c8",
+                "rust": "order_saga_aggregates::payment::record_authorization_result"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:2b547a4c1833463d67b3d4c7b5c863483079dbc3861154b7ed9fe5238f9d6629",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.result_keeps_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:cd01eb8c76ef313fac46c9501b37e525477aa6ef7d2239146c97bc4a9145b8bd",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.result_keeps_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:69a124993a8f4d5f5f54d0fb754faf363a4be27fd9dc36ca596142eac4196121",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.result_keeps_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:fa33ec2de2bcb8e3f1435a0c737430852df7d977a7a6b7d65121bbeb99e6151c",
+                "label": "refines",
+                "spec": "payment_spec.record_authorization_result",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::record_query_result",
+          "source": "src/payment.rs",
+          "hash": "sha256:a8297cea0994dd498d64291928e0b28640be7b4706bbcd8dcd327970edc56845",
+          "model": "order_saga_aggregates.payment.record_query_result",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 282
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 295
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 308
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 114
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.record_query_result",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::record_query_result(_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:4f817e6cf8bd08da647b5ba1d3303c2fe7919f52aa38628d744ff70680a73530",
+                "rust": "order_saga_aggregates::payment::QueryResult"
+              },
+              {
+                "hash": "sha256:a0826aa44df1df085be87e06bfa9f3ce8dd18cf809c2e6178a4e9a304879e966",
+                "rust": "order_saga_aggregates::payment::record_query_result"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:1f37fd67abe5bc46ed41725bdff3673b9cb5427a3ee19fbd2d3445514b9f5bec",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.query_keeps_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:96dee23d52c7d2704cbbe721a92570b0f50d78057f2f6f05b63bdeca9b85cf91",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.query_keeps_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:8f64948a8f8a4c010872bef91aef3af13c55cdceb531a663d053f0444c875a8a",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.query_keeps_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:45ad699d64e921c131e5534f0d71edbf66645022722136f0277ba38ca7b6f15c",
+                "label": "refines",
+                "spec": "payment_spec.record_query_result",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::record_timeout",
+          "source": "src/payment.rs",
+          "hash": "sha256:c1e3c5fa277c33b3f026041582ccb5c2a945011f903a84aac213e3cfbb85fa6b",
+          "model": "order_saga_aggregates.payment.record_timeout",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 243
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 256
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 269
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 88
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.record_timeout",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::record_timeout(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:b320e7f94539d54deaa2e78a9aa1981d324d87ab9ff34b198b22d7dbfa7f1013",
+                "rust": "order_saga_aggregates::payment::record_timeout"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:7f7ed4ce6f1a836fdef88db3f77c8d7ff61ae311c5ef158610f5f34ca06be3fb",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:79c0dd3cdb3ba94c3ba1b9ca1c2d163c4119c2331536bc882b6d2393f6de989d",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:efaea27f33111ccc21d5df8fa5a52b7db9ae28c3d13ac6739f622bced5071699",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:649c355d65abd928cfea681defddece4ca899edd900ba637ba8b2d5cecfa0b4f",
+                "label": "refines",
+                "spec": "payment_spec.record_timeout",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::request_authorization",
+          "source": "src/payment.rs",
+          "hash": "sha256:043b5c554c83da4b0c227a7d279fee88a4973e9669b9b742b458c95d54ad8fdb",
+          "model": "order_saga_aggregates.payment.request_authorization",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 159
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 174
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 189
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 145
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.request_authorization",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::request_authorization(_,_,_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:dd4cc254403493117d971b3a4d6c6114584223ce06e9d5ec9772882c88738a9d",
+                "rust": "order_saga_aggregates::payment::request_authorization"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:987113c845d677d916dcbe014e4b22c1ac4b9589420db3c36412b28ec2dbeead",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.placed_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:df2c0852f07f32492bf754982f223875082156705107163f3105c3967628e9ca",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.placed_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:1f108dcddce799c629f66109fdd070aa0647ba82672fe142f3848d1edb38ded2",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.placed_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:8720b2ff38e55a871e6be48bc14ee7fa0c9dc188bc204679d63f6e62d18037a5",
+                "label": "refines",
+                "spec": "payment_spec.request_authorization",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        },
+        {
+          "id": "order_saga_aggregates::payment::void",
+          "source": "src/payment.rs",
+          "hash": "sha256:634a097d471dd34fc74b67e403c5e2421a22338e3d1f10c7795b48ac8c96d95b",
+          "model": "order_saga_aggregates.payment.void",
+          "dependencies": [],
+          "obligations": [
+            {
+              "label": "inv_pay_001",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 360
+            },
+            {
+              "label": "inv_pay_002",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 373
+            },
+            {
+              "label": "inv_pay_003",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 386
+            },
+            {
+              "label": "refines",
+              "status": "proved",
+              "axioms": ["Classical.choice", "Quot.sound", "propext"],
+              "file": "lean/Proofs/Payment.lean",
+              "line": 120
+            }
+          ],
+          "csimp": [
+            {
+              "label": "refines",
+              "spec": "payment_spec.void",
+              "module": "LeanRustGen.Embed.order_saga_aggregates.he1d1739a1def1e75.payment_spec",
+              "extern": "rs:crate::payment::void(_) in order_saga_aggregates"
+            }
+          ],
+          "data": {
+            "instances": [],
+            "items": [
+              {
+                "hash": "sha256:4f7d449e8a840fc39ba548549669ee46333003f2d1710ca6a262700395a67c61",
+                "rust": "order_saga_aggregates::order::OrderId"
+              },
+              {
+                "hash": "sha256:c97c155f0c7312314c0e4c269b278d6c24c4d3a099dcc3740832fd2f1f5cce7d",
+                "rust": "order_saga_aggregates::order::Money"
+              },
+              {
+                "hash": "sha256:e6841d4ec13b4f2ed014a615a19b998f7ca8d7f45432bdbfb998eb1487a34528",
+                "rust": "order_saga_aggregates::payment::Payment"
+              },
+              {
+                "hash": "sha256:c171c3166c78d6e992ece540bea24ee1f404c17263d4beeb71b4e530f9fa0340",
+                "rust": "order_saga_aggregates::payment::PaymentEvent"
+              },
+              {
+                "hash": "sha256:51709caa093d21040ceaf77e1598ba1725e05290f542c7f0508726fc1a921a40",
+                "rust": "order_saga_aggregates::payment::PaymentId"
+              },
+              {
+                "hash": "sha256:3e50e7399848506c5cc732c1c00e8d9640aba532137b45c8a41a589cb35588cd",
+                "rust": "order_saga_aggregates::payment::PaymentStatus"
+              },
+              {
+                "hash": "sha256:a3296d8c2edb24535c35792d9c818e45d33136959272a5677eb5450c9f7b8acf",
+                "rust": "order_saga_aggregates::payment::void"
+              }
+            ],
+            "specs": [
+              {
+                "hash": "sha256:fb7f3ff6f2305ee4e668be1e130897d4143d1b9ee96a25e9bcf0d51c2f80510c",
+                "label": "inv_pay_001",
+                "spec": "payment_spec.keeps_001",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:0ab4bb289b8e3eb80da06f0b0853385fe29d6dc290e8bc399fda0293afc54421",
+                "label": "inv_pay_002",
+                "spec": "payment_spec.keeps_002",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:594874e276147cd93bf1e43fcd60870e2719c5f9a156b7b3f11025a09ea4e923",
+                "label": "inv_pay_003",
+                "spec": "payment_spec.keeps_003",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              },
+              {
+                "hash": "sha256:e4d741cd45edef187861a7fd56ad65742d61541994eb25cf13c864a203a47459",
+                "label": "refines",
+                "spec": "payment_spec.void",
+                "spec_block": "order_saga_aggregates::payment::payment_spec",
+                "spec_hash": "sha256:0d29b8ec6c0c6a21b30bc5ac800ed4edbe81252aebc28342c835a161a436f51f"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

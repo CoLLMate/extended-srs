@@ -1,0 +1,4 @@
+github.com/conao3/leanfran-go v0.16.0 h1:EnHjRUX86L7rt3IDnxxS8xz0zTXAUkAZihkzdKiO3Vs=
+github.com/conao3/leanfran-go v0.16.0/go.mod h1:sHy7wrXg2tZUr3c9n7ESGV2Sfm1/mybsIp5UC1+wbIw=
+pgregory.net/rapid v1.3.0 h1:vBvO0VSqti75J1jjYqpgPNBLKMd1+gxa9fYo7vk/Exc=
+pgregory.net/rapid v1.3.0/go.mod h1:dPlE4OBBxgXPqkP79flB6sJL1dx5azpI7HQ9MY9Z7uk=

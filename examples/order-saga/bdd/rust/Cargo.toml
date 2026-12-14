@@ -1,0 +1,17 @@
+[package]
+name = "order-saga-bdd"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+order-saga-aggregates = { path = "../../impl/rust" }
+order-saga-shell = { path = "../../mbt/rust" }
+
+[dev-dependencies]
+cucumber = "0.21"
+futures = "0.3"
+
+[[test]]
+name = "bdd"
+harness = false

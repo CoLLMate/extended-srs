@@ -1,6 +1,6 @@
 {
   "name": "extended-srs-core",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Core library for Extended SRS validation and aggregation",
   "repository": {
@@ -23,6 +23,10 @@
     "./api": {
       "types": "./dist/api/index.d.ts",
       "default": "./dist/api/index.js"
+    },
+    "./verification": {
+      "types": "./dist/verification/index.d.ts",
+      "default": "./dist/verification/index.js"
     }
   },
   "typesVersions": {
@@ -32,6 +36,9 @@
       ],
       "i18n": [
         "dist/i18n/index.d.ts"
+      ],
+      "verification": [
+        "dist/verification/index.d.ts"
       ]
     }
   },

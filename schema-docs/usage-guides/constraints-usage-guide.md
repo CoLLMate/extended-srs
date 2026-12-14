@@ -41,12 +41,12 @@
 ```text
 @srs:
   constraints:  # 制約条件：プロジェクトの制限事項
-    technical:  # 技術的制約：技術面の制限
-      - "string"  # 制約内容
-    business:  # ビジネス制約：業務面の制限
-      - "string"  # 制約内容
-    regulatory:  # 規制制約：法規制による制限
-      - "string"  # 制約内容
+    technical:  # 技術的制約：技術面の制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
+    business:  # ビジネス制約：業務面の制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
+    regulatory:  # 規制制約：法規制による制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
     external_dependencies:  # 外部依存関係：外部サービス・ライブラリへの依存を構造化して記述
       - #
         service_id: "string"  # ✅ サービスID：外部依存関係の一意識別子
@@ -381,5 +381,15 @@ external_dependencies:
     env_vars: ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]
     test_mode: "Stripeテストモード（test API key使用）"
     referenced_by: ["FR-payment", "FR-subscription"]
+@srs-->
+```
+### 6.3 ID付き制約・前提条件（形式モデル・検証記録からの参照用）
+```markdown
+<!--@srs: constraints
+technical:
+  - id: "C-001"
+    description: "注文・在庫・決済は別々の集約であり、1回のトランザクションで同時更新しない"
+  - id: "ASM-001"
+    description: "メッセージは遅延・重複しうるが、再送により最終的には少なくとも1回届く"
 @srs-->
 ```

@@ -1,0 +1,17 @@
+{
+  "name": "extended-srs-lean-adapter",
+  "private": true,
+  "description": "External Lean proof adapter for Extended SRS (Veil spec proofs, leanfran/Aeneas impl proofs, scaffolding, strict output verification, negative controls, and VerificationOutcome output)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts"
+  },
+  "dependencies": {
+    "extended-srs-core": "file:../../extended-srs-core",
+    "signal-exit": "4.1.0"
+  }
+}

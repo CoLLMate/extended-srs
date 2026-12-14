@@ -538,6 +538,40 @@ describe('workflow and review policy', () => {
     });
     expect(() => approve(invalid, submit(invalid))).toThrow(/not allowed/);
   });
+  it('records an approval used for a human-only operation outside the gate scope', () => {
+    const config = {
+      approval_gates: [{ ...contentGate, approver_role: undefined, automated_checks: [] }],
+      autonomy_policy: { operations: { status_in_progress_to_in_review: { gate: true } } },
+    };
+    const srs = project([requirement('FR-1', 'in_progress')], config);
+    expect(() => assertLifecycleTransition(srs, 'FR-1', 'in_progress', 'in_review')).toThrow(
+      /Human approval/,
+    );
+    const resolution = resolveReview(
+      srs,
+      [submit(srs)],
+      { element_id: 'FR-1', review_id: 1 },
+      'approved',
+      metadata,
+    );
+    expect(resolution.review.status).toBe('approved');
+    expect(resolution.new_status).toBeUndefined();
+    expect(resolution.transition_pending).toBeUndefined();
+    expect(() =>
+      assertLifecycleTransition(srs, 'FR-1', 'in_progress', 'in_review', undefined, {
+        reviews: [resolution.review],
+      }),
+    ).not.toThrow();
+    // Within the gate's own scope an impossible target is still a configuration error.
+    const misconfigured = project([requirement('FR-1', 'tentative')], {
+      approval_gates: [
+        { ...contentGate, approver_role: undefined, on_approval_status_transition: 'verified' },
+      ],
+    });
+    expect(() =>
+      approve(misconfigured, submit(misconfigured), { checks: { type_check_pass: true } }),
+    ).toThrow(/not allowed/);
+  });
 });
 
 describe('pure document operations', () => {

@@ -1,7 +1,24 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
+import { analyzeFormalModels } from 'extended-srs-core/verification';
 import { readDocuments } from '../io/documentStorage.js';
 import { aggregateDocuments } from '../io/project.js';
+import { hasFormalModels, loadFormalModelFiles } from '../io/verificationStorage.js';
+
+async function analyzeProjectFormalModels(projectPath: string, srs: unknown) {
+  if (!hasFormalModels(srs)) {
+    return undefined;
+  }
+  const loaded = await loadFormalModelFiles(projectPath, srs);
+  const analysis = analyzeFormalModels(srs, loaded.fileContents);
+  return {
+    valid: analysis.valid && !loaded.diagnostics.some((d) => d.severity === 'error'),
+    diagnostics: [...loaded.diagnostics, ...analysis.diagnostics],
+    coverage: analysis.coverage,
+    files_loaded: analysis.files_loaded,
+    files_unloaded: analysis.files_unloaded,
+  };
+}
 
 export async function handleValidate(projectPath: string, args: { include_files?: boolean }) {
   // Scan for .md files
@@ -17,6 +34,7 @@ export async function handleValidate(projectPath: string, args: { include_files?
 
   const project = await aggregateDocuments(snapshot);
   const result = project.aggregate;
+  const formalModelsResult = await analyzeProjectFormalModels(projectPath, result.srs);
 
   const base = {
     isComplete: result.validation.isComplete,
@@ -50,6 +68,7 @@ export async function handleValidate(projectPath: string, args: { include_files?
       hasConstraints: project.metadata.hasConstraints,
       hasDevelopmentImplementation: project.metadata.hasDevelopmentImplementation,
     },
+    ...(formalModelsResult ? { formalModels: formalModelsResult } : {}),
   };
 
   return {

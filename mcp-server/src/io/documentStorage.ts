@@ -3,7 +3,7 @@
 import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import type { FileInfo } from 'extended-srs-core/api';
+import type { FileInfo, StatusChange } from 'extended-srs-core/api';
 import { withStorageRoot, type StoragePath } from './storageRoot.js';
 
 export interface StoredDocument extends FileInfo {
@@ -36,28 +36,19 @@ function relativeFile(projectPath: string, root: string, filename: string): stri
 // time. Path validation alone cannot prevent a directory replacement race.
 async function operate(
   projectPath: StoragePath,
-  request: {
-    operation: 'scan' | 'read' | 'replace';
-    file?: string;
-    expected?: string;
-    content?: string;
-  },
+  request:
+    | { operation: 'scan'; file?: undefined }
+    | { operation: 'read'; file: string }
+    | { operation: 'replace'; file: string; original: string; content: string },
 ): Promise<DocumentSnapshot> {
   return withStorageRoot(projectPath, async (pinned) => {
     const root = pinned.path;
-    const input = {
-      ...request,
-      file:
-        request.file === undefined
-          ? undefined
-          : relativeFile(typeof projectPath === 'string' ? projectPath : root, root, request.file),
-    };
     const output = execFileSync(
       process.execPath,
       [fileURLToPath(new URL('./documentStorageWorker.js', import.meta.url))],
       {
         cwd: root,
-        input: JSON.stringify(input),
+        input: JSON.stringify(request),
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'pipe', pinned.directory.fd],
         timeout: pinned.workerTimeout(),
@@ -84,8 +75,15 @@ export async function readDocument(
   projectPath: StoragePath,
   file: string,
 ): Promise<StoredDocument> {
-  const result = await operate(projectPath, { operation: 'read', file });
-  return result.documents[0];
+  return withStorageRoot(projectPath, async (root) => {
+    const relative = relativeFile(
+      typeof projectPath === 'string' ? projectPath : root.path,
+      root.path,
+      file,
+    );
+    const result = await operate(root, { operation: 'read', file: relative });
+    return result.documents[0];
+  });
 }
 
 export async function replaceDocument(
@@ -94,5 +92,24 @@ export async function replaceDocument(
   expected: string,
   content: string,
 ): Promise<void> {
-  await operate(projectPath, { operation: 'replace', file, expected, content });
+  await withStorageRoot(projectPath, async (root) => {
+    const relative = relativeFile(
+      typeof projectPath === 'string' ? projectPath : root.path,
+      root.path,
+      file,
+    );
+    await installDocumentChange(root, { file: relative, original: expected, content });
+  });
+}
+
+export async function installDocumentChange(
+  projectPath: StoragePath,
+  change: Readonly<Pick<StatusChange, 'file' | 'original' | 'content'>>,
+): Promise<void> {
+  await operate(projectPath, {
+    operation: 'replace',
+    file: change.file,
+    original: change.original,
+    content: change.content,
+  });
 }

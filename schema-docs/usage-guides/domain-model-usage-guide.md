@@ -167,6 +167,39 @@
               - "string"  # ルールの記述
         dependencies:  # 依存関係：依存する集約やサービス
           - "string"  # 依存先の識別子
+    system_properties:  # 集約横断性質：複数の集約や非同期メッセージにまたがる安全性・結果整合性の性質定義（既存のreq_id参照による記述とも併用可能）
+      - #
+        prop_id: "string"  # ✅ 性質ID：集約横断性質の一意識別子（例: "SAF-001", "EVC-001"）
+        kind: "safety"/"eventual_consistency"  # ✅ 性質区分：safety（安全性）/ eventual_consistency（結果整合性）
+        aggregates:  # 対象集約：この性質がまたがる集約の名称またはIDリスト
+          - "string"  # 集約名または集約ID
+        assumptions:  # 前提条件：この性質が成立するために仮定する前提・制約のIDリスト（例: "ASM-001"）
+          - "string"  # 前提・制約ID
+        req_id: "string"  # 関連要求ID：既存の機能要求・非機能要求IDとの対応付け（任意）
+        description: "string"  # ✅ 説明：集約横断で満たすべき性質の内容
+    formal_models:  # 形式モデル：外部の形式仕様ファイル（.qnt / .tla）への相対パス参照とSRS項目とのID対応定義
+      - #
+        id: "string"  # ✅ モデルID：形式モデルの一意識別子（例: "order-saga"）
+        name: "string"  # モデル名：形式モデルの表示名（任意）
+        description: "string"  # 説明：形式モデルが扱う範囲と単純化した点の説明（任意）
+        language: "quint"/"tlaplus"  # ✅ 形式仕様言語：使用する形式仕様言語（quint / tlaplus）
+        language_version: "string"  # 言語・ツール版：対象とする形式仕様言語またはツールのバージョン（例: "0.35.0"）
+        files:  # ✅ モデルファイル一覧：SRSルートからの相対パスで参照する外部形式モデルファイル（.qnt / .tla）の一覧
+          - #
+            path: "string"  # ✅ ファイルパス：SRSルートからの相対パス（先頭/・\および..による上位参照は禁止、拡張子は.qntまたは.tlaのみ）
+            description: "string"  # 説明：このモデルファイルの役割
+        formalizes:  # 形式化対応表：SRS項目のIDと形式モデル内の定義との対応一覧
+          - #
+            ref: "string"  # ✅ SRS項目ID：対応するSRS項目の識別子（例: "SAF-001", "INV-ORD-001", "ASM-001", "C-001"）
+            as: "invariant"/"temporal"/"assumption"/"structure"  # ✅ 対応種別：invariant（不変条件・安全性）/ temporal（時相性質）/ assumption（前提）/ structure（モデル構造による表現）
+            definition: "string"  # モデル定義名：形式モデル内の定義名（asがstructure以外のときは必須）
+            file: "string"  # 定義ファイル：定義を含むモデルファイルの相対パス（任意）
+            partial: boolean  # 部分対応フラグ：SRS項目の一部のみをモデル化している場合にtrueを指定
+            note: "string"  # 補足：部分対応や構造対応に関する補足説明
+        omits:  # 対象外一覧：この形式モデルに含めないSRS項目と除外理由
+          - #
+            ref: "string"  # ✅ SRS項目ID：モデルに含めないSRS項目の識別子
+            reason: "string"  # ✅ 除外理由：この形式モデルから除外する理由と代替の担保手段
 ```
 
 ## 2. ドメインモデルの構成要素
@@ -356,5 +389,36 @@ bounded_contexts:
       constraints:
         - "注文確定後は顧客を変更できない"
         - "キャンセル済みの注文には商品を追加できない"
+@srs-->
+```
+### 6.3 集約横断性質と形式モデルの参照
+```markdown
+<!--@srs: domain-model: system_properties
+- prop_id: "SAF-001"
+  kind: "safety"
+  aggregates: ["Order", "Payment"]
+  description: "課金は確定した注文にだけ、高々1回行われる"
+- prop_id: "EVC-001"
+  kind: "eventual_consistency"
+  aggregates: ["Order", "Inventory", "Payment"]
+  assumptions: ["ASM-001"]
+  description: "受け付けた注文は、いずれCONFIRMED・CANCELLED・FAILEDのいずれかで終わる"
+@srs-->
+
+<!--@srs: domain-model: formal_models
+- id: "order-saga"
+  language: "quint"
+  language_version: "0.35.0"
+  files:
+    - path: "quint/order_saga.qnt"
+    - path: "quint/order_saga_test.qnt"
+  formalizes:
+    - { ref: "SAF-001", as: "invariant", definition: "SAF_001" }
+    - { ref: "EVC-001", as: "temporal", definition: "EVC_001" }
+    - { ref: "ASM-001", as: "assumption", definition: "systemFairness" }
+    - { ref: "C-001", as: "structure", note: "各アクションは1集約のみ更新し、集約間はメッセージ集合で接続" }
+  omits:
+    - ref: "INV-PAY-001"
+      reason: "モデルは金額を持たない（実装証明とPBTで担保）"
 @srs-->
 ```

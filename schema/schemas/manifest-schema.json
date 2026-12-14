@@ -54,6 +54,12 @@
         "pattern": "^(?!.*\\.\\.).*$",
         "description": "相対パス"
       }
+    },
+    "verification_evidence_dir": {
+      "type": "string",
+      "pattern": "^(?![/\\\\])(?!.*\\.\\.).+$",
+      "title": "検証証拠ディレクトリ",
+      "description": "機械生成される検証証拠JSONファイル（VerificationOutcome）を配置するディレクトリへのSRSルートからの相対パス（例: \".verification/evidence\"）。セキュリティのため先頭/や\\による絶対パス指定および..による上位ディレクトリ参照は禁止"
     }
   },
   "x-docs": {
@@ -179,9 +185,10 @@
       "  - \"chapters/04-constraints.md\"",
       "  - \"design/domain-model.md\"",
       "  - \"design/system-architecture.md\"",
+      "verification_evidence_dir: \".verification/evidence\"",
       "@srs-->",
       "```",
-      "**特徴**: files配列で統合順序を明示、チャプター分割による役割分担"
+      "**特徴**: files配列で統合順序を明示、チャプター分割による役割分担、verification_evidence_dirで機械生成証拠の配置先を参照"
     ]
   },
   "patternProperties": {

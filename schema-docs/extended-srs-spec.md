@@ -400,6 +400,7 @@ depends_on:
   development-implementation:       # 開発実装詳細： 開発マイルストーンの管理とデプロイメント設定に特化したスキーマ
   domain-model:                     # ドメインモデル（DDD）： ビジネスドメインの概念モデル
   workflow:                         # ワークフロー設定： Human-Agent 協調ワークフローの設定と意思決定記録
+  verification-policy:              # 検証ポリシー： 必須とする検証の段、モデル検査の検査範囲、対象実装ターゲットを宣言する最小設定
 ```
 
 
@@ -450,6 +451,7 @@ depends_on:
       - "string"  # 作成者名（「役割: 氏名」形式を推奨）
     files:  # 分割されたファイルリスト：分散ファイル構成時の統合対象ファイルパス配列。配列順序で各ファイルを読み込み、後勝ちルールで統合（後続ファイルの同一パスメタデータが前のファイルを上書き）。セキュリティのため相対パス指定のみ許可、../によるディレクトリ遡りは禁止。単一ファイル構成では省略
       - "string"  # 相対パス
+    verification_evidence_dir: "string"  # 検証証拠ディレクトリ：機械生成される検証証拠JSONファイル（VerificationOutcome）を配置するディレクトリへのSRSルートからの相対パス（例: ".verification/evidence"）。セキュリティのため先頭/や\による絶対パス指定および..による上位ディレクトリ参照は禁止
 ```
 
 
@@ -603,6 +605,7 @@ depends_on:
                 description: "string"  # 説明：フローの目的や発生条件
         acceptance_criteria:  # 受け入れ条件：Given-When-Then形式でユースケースの検証条件を構造化記述。各シナリオは独立して実行可能に設計。自動テスト生成の基礎となるため、具体的な値を含めて記述
           - #
+            id: "string"  # 受け入れ条件ID：受け入れ条件シナリオを安定識別する任意のID（例: AC-UC001-01）。Gherkin（.feature）のタグや VerificationOutcome の ref と紐付け、シナリオの並び替えに影響されない検証追跡に使う
             scenario: "string"  # シナリオ名：テストシナリオを識別する簡潔な名称
             flow_path:  # フローパス：このシナリオで通るステップIDの順序
               - "string"  #
@@ -960,12 +963,12 @@ depends_on:
 ```text
 @srs:
   constraints:  # 制約条件：プロジェクトの制限事項
-    technical:  # 技術的制約：技術面の制限
-      - "string"  # 制約内容
-    business:  # ビジネス制約：業務面の制限
-      - "string"  # 制約内容
-    regulatory:  # 規制制約：法規制による制限
-      - "string"  # 制約内容
+    technical:  # 技術的制約：技術面の制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
+    business:  # ビジネス制約：業務面の制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
+    regulatory:  # 規制制約：法規制による制限（文字列、またはID付きの制約・前提オブジェクト）
+      - "string" | object  #
     external_dependencies:  # 外部依存関係：外部サービス・ライブラリへの依存を構造化して記述
       - #
         service_id: "string"  # ✅ サービスID：外部依存関係の一意識別子
@@ -1581,6 +1584,39 @@ development-implementation（マイルストーン・デプロイ詳細）
               - "string"  # ルールの記述
         dependencies:  # 依存関係：依存する集約やサービス
           - "string"  # 依存先の識別子
+    system_properties:  # 集約横断性質：複数の集約や非同期メッセージにまたがる安全性・結果整合性の性質定義（既存のreq_id参照による記述とも併用可能）
+      - #
+        prop_id: "string"  # ✅ 性質ID：集約横断性質の一意識別子（例: "SAF-001", "EVC-001"）
+        kind: "safety"/"eventual_consistency"  # ✅ 性質区分：safety（安全性）/ eventual_consistency（結果整合性）
+        aggregates:  # 対象集約：この性質がまたがる集約の名称またはIDリスト
+          - "string"  # 集約名または集約ID
+        assumptions:  # 前提条件：この性質が成立するために仮定する前提・制約のIDリスト（例: "ASM-001"）
+          - "string"  # 前提・制約ID
+        req_id: "string"  # 関連要求ID：既存の機能要求・非機能要求IDとの対応付け（任意）
+        description: "string"  # ✅ 説明：集約横断で満たすべき性質の内容
+    formal_models:  # 形式モデル：外部の形式仕様ファイル（.qnt / .tla）への相対パス参照とSRS項目とのID対応定義
+      - #
+        id: "string"  # ✅ モデルID：形式モデルの一意識別子（例: "order-saga"）
+        name: "string"  # モデル名：形式モデルの表示名（任意）
+        description: "string"  # 説明：形式モデルが扱う範囲と単純化した点の説明（任意）
+        language: "quint"/"tlaplus"  # ✅ 形式仕様言語：使用する形式仕様言語（quint / tlaplus）
+        language_version: "string"  # 言語・ツール版：対象とする形式仕様言語またはツールのバージョン（例: "0.35.0"）
+        files:  # ✅ モデルファイル一覧：SRSルートからの相対パスで参照する外部形式モデルファイル（.qnt / .tla）の一覧
+          - #
+            path: "string"  # ✅ ファイルパス：SRSルートからの相対パス（先頭/・\および..による上位参照は禁止、拡張子は.qntまたは.tlaのみ）
+            description: "string"  # 説明：このモデルファイルの役割
+        formalizes:  # 形式化対応表：SRS項目のIDと形式モデル内の定義との対応一覧
+          - #
+            ref: "string"  # ✅ SRS項目ID：対応するSRS項目の識別子（例: "SAF-001", "INV-ORD-001", "ASM-001", "C-001"）
+            as: "invariant"/"temporal"/"assumption"/"structure"  # ✅ 対応種別：invariant（不変条件・安全性）/ temporal（時相性質）/ assumption（前提）/ structure（モデル構造による表現）
+            definition: "string"  # モデル定義名：形式モデル内の定義名（asがstructure以外のときは必須）
+            file: "string"  # 定義ファイル：定義を含むモデルファイルの相対パス（任意）
+            partial: boolean  # 部分対応フラグ：SRS項目の一部のみをモデル化している場合にtrueを指定
+            note: "string"  # 補足：部分対応や構造対応に関する補足説明
+        omits:  # 対象外一覧：この形式モデルに含めないSRS項目と除外理由
+          - #
+            ref: "string"  # ✅ SRS項目ID：モデルに含めないSRS項目の識別子
+            reason: "string"  # ✅ 除外理由：この形式モデルから除外する理由と代替の担保手段
 ```
 
 
@@ -1602,7 +1638,19 @@ development-implementation（マイルストーン・デプロイ詳細）
 | `false` | 人間承認を要求しない | 実行可否は状態・依存条件なども含めて判定する |
 | `true` | 人間の承認を要求する | 公式 core / MCP は対応する状態遷移・レビューで判定する |
 設定したすべての操作を公式 MCP が実行・制御するわけではない。実行者の認証と役割の確認は利用側が行う。条件式の評価、自動チェックの実行、コミット時の整合性チェックには利用側の連携が必要。
-##### 1.4 意思決定記録
+##### 1.4 承認ゲートの範囲と承認後の遷移
+| 設定 | 意味 |
+|------|------|
+| `required_for` | このゲートが守る操作（例: `tentative_to_approved`）。省略すると、`on_approval_status_transition` へのすべての遷移を守る |
+| `on_approval_status_transition` | ゲートのレビューを承認したときに遷移する状態 |
+
+承認したときは、`on_approval_status_transition` へ遷移する。ほかのゲートや人間承認、依存関係の条件が揃っていない場合は、承認を記録して遷移を保留する。承認先へライフサイクル上遷移できない場合は、ゲートの範囲で扱いが分かれる。
+
+- 範囲内（現在の状態から始まる対象操作がある。`required_for` を省略したゲートは常に範囲内）: 設定の誤りとして承認を拒否する
+- 範囲外（現在の状態から始まる対象操作がない）: 状態を変えずに承認だけを記録する。この承認は、ゲートのない人間承認の操作（例: `status_in_progress_to_in_review` の `gate: true`）の根拠になる
+
+範囲外でも承認先へ遷移できる場合（例: `draft → approved`）は遷移する。
+##### 1.5 意思決定記録
 プロジェクトレベルの決定事項（`decisions`）と未解決の意思決定（`pending_decisions`）を構造化して管理する。これにより決定の経緯と根拠をトレーサブルに保持し、AI/人間どちらが後から参照しても意図を正確に理解できる。
 
 #### YAML構造
@@ -1720,7 +1768,7 @@ development-implementation（マイルストーン・デプロイ詳細）
         - # 承認ゲート設定
           gate_id: "string"  # ✅
           gate_type: "content"/"implementation"/"verification"/"architecture"  # ✅
-          required_for:
+          required_for:  # このゲートが守る操作（`<from>_to_<to>` または `status_<from>_to_<to>`）。省略すると on_approval_status_transition へのすべての遷移を守る
             - "string"  #
           approver_role: "string"
           auto_approve_conditions:
@@ -1728,7 +1776,7 @@ development-implementation（マイルストーン・デプロイ詳細）
           automated_checks:
             - "string"  #
           blocking: boolean
-          on_approval_status_transition: "approved"/"in_progress"/"implemented"/"verified"  # ゲート承認時に遷移する SRS ステータス値（例: content ゲート承認 → approved、implementation ゲート承認 → implemented）
+          on_approval_status_transition: "approved"/"in_progress"/"implemented"/"verified"  # ゲート承認時に遷移する SRS ステータス値（例: content ゲート承認 → approved、implementation ゲート承認 → implemented）。ゲートの範囲外（現在の状態から始まる対象操作がない）で遷移できないときは、状態を変えずに承認だけを記録する。範囲内で遷移できない設定では承認を拒否する
       consistency_check:  # 整合性チェック設定：YAML ↔ Markdown 双方向整合性チェックの設定
         enabled: boolean
         check_on_commit: boolean  # commit 時に自動チェックを要求する方針。実行には利用側での連携が必要で、公式 MCP は自動実行しない
@@ -1768,4 +1816,43 @@ development-implementation（マイルストーン・デプロイ詳細）
           decided_by: "string"
           answer: "string"
           rationale: "string"
+```
+
+
+### IV.11. 検証ポリシー: @srs: verification-policy
+
+
+#### 1. 検証ポリシーとは
+##### 1.1 定義と目的
+検証ポリシー（`verification-policy`）は、SRS本体から自動導出される性質（集約不変条件・集約横断性質・前提・受け入れ条件）に対して、どの検証の段を必須とするか、モデル検査の境界をどう切るか、どの実装ターゲットを対象とするかを数十行程度で宣言するセクションである。
+性質一覧や実行結果（証拠）をここへ二重記述せず、実行結果は外部アダプターが機械生成する証拠JSON（`VerificationOutcome`）へ分離する。
+
+#### YAML構造
+
+以下は型と構造を示す擬似表記。`✅` は必須項目、`/`・`|` は選択肢を示す。文書に貼り付ける際は具体的な値と `<!--@srs … @srs-->` の記法を使用する。省略した制約や拡張条件は JSON Schema を参照する。
+
+```text
+@srs:
+  verification-policy:  # 検証ポリシー：必須とする検証の段、モデル検査の検査範囲、対象実装ターゲットを宣言する最小設定
+    required_lanes:  # 必須検証レーン：性質の区分ごとに必須とする検証の段（例: model-check, lean-spec, lean-impl, mbt, e2e, pbt, mutation）の対応表
+      invariant:  # 集約不変条件の必須レーン：集約の不変条件（INV）に対して必須とする検証レーン一覧
+        - "string"  #
+      safety:  # 安全性の必須レーン：集約横断の安全性（SAF）に対して必須とする検証レーン一覧
+        - "string"  #
+      eventual_consistency:  # 結果整合性の必須レーン：集約横断の結果整合性（EVC）に対して必須とする検証レーン一覧
+        - "string"  #
+      assumption:  # 前提条件の必須レーン：前提条件（ASM）に対して必須とする検証レーン一覧
+        - "string"  #
+      acceptance_criteria:  # 受け入れ条件の必須レーン：ユースケースの受け入れ条件（AC）に対して必須とする検証レーン一覧
+        - "string"  #
+    model_check:  # モデル検査設定：モデル検査で使用する検査範囲（プロファイルと構造化bounds）の定義
+      profiles:  # 検査プロファイル：モデル検査の規模・境界設定プロファイル一覧
+        - #
+    targets:  # 対象実装ターゲット：MBT・実装証明・E2E等の対象となる実装ターゲットの定義一覧
+      - #
+        id: "string"  # ✅ ターゲットID：実装ターゲットの一意識別子（例: "app-ts", "app-go"）
+        language: "string"  # ✅ 実装言語：対象実装のプログラミング言語（例: "typescript", "go", "rust"）
+        description: "string"  # 説明：対象実装の役割や補足（任意）
+        e2e_channels:  # E2E実行経路：E2E検証で区別して実行する経路一覧（例: ["ui", "api"]）
+          - "string"  #
 ```
