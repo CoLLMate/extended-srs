@@ -85,9 +85,10 @@ export async function runE2ESuite(options: RunE2ESuiteOptions): Promise<RunE2ESu
         });
       }
     } catch (error) {
+      // A fresh 'failed' control counts as a detected defect. An exception proves no such defect.
       entries.push({
         ref: scenario.id,
-        result: 'failed',
+        result: 'error',
         strength: 'check',
         control: options.control ?? false,
         note: error instanceof Error ? error.message : String(error),
@@ -116,9 +117,8 @@ export async function runE2ESuite(options: RunE2ESuiteOptions): Promise<RunE2ESu
 }
 
 /**
- * Compare observed outputs (statusCode, persistedRecord, channelVerified) between two
- * implementation targets (e.g. legacy vs new in brownfield replacement) for the same
- * scenarios and channel.
+ * Compare statusCode and persistedRecord for each scenario. Both targets must
+ * have exercised the requested channel, even if their observations agree.
  */
 export function compareTargetsEquivalence(
   leftTarget: string,
@@ -134,18 +134,19 @@ export function compareTargetsEquivalence(
     const right = rightObs.get(scenario.id);
     const differences: string[] = [];
 
-    if (!left) {
-      differences.push(`Missing observation for ${leftTarget}`);
-    }
-    if (!right) {
-      differences.push(`Missing observation for ${rightTarget}`);
-    }
-    if (left && right) {
-      if (left.channelVerified !== right.channelVerified) {
+    for (const [target, observed] of [
+      [leftTarget, left],
+      [rightTarget, right],
+    ] as const) {
+      if (!observed) {
+        differences.push(`Missing observation for ${target}`);
+      } else if (observed.channelVerified !== channel) {
         differences.push(
-          `channelVerified differs: ${left.channelVerified} vs ${right.channelVerified}`,
+          `channelVerified mismatch for ${target}: requested "${channel}" but observed "${observed.channelVerified}"`,
         );
       }
+    }
+    if (left && right) {
       if (left.statusCode !== right.statusCode) {
         differences.push(
           `statusCode differs: ${String(left.statusCode)} vs ${String(right.statusCode)}`,

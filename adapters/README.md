@@ -13,6 +13,7 @@ npm --prefix extended-srs-core run build
 | [MBT](mbt/README.md) | `npm --prefix adapters/mbt ci --omit=dev` | トレース・ドライバーひな形の生成、API から対象実装に対して再生 |
 | [Lean](lean/README.md) | `npm --prefix adapters/lean ci --omit=dev` | 仕様証明・実装証明の計画、ひな形、実行と結果検査 |
 | [BDD / E2E](bdd-e2e/README.md) | `npm --prefix adapters/bdd-e2e ci --omit=dev` | Gherkin 生成、実装ドライバーと期待値を渡す E2E API |
+| [構造化 E2E](structured-e2e/README.md) | 上の BDD / E2E を導入後、`npm --prefix adapters/structured-e2e ci --omit=dev` | 分割仕様と手順の検査、ドライバーによる途中観測、受入条件ごとの証拠生成 |
 | [PBT / Mutation](pbt-mutation/README.md) | `npm --prefix adapters/pbt-mutation ci --omit=dev` | 性質を実行する API、ミューテーションレポートを評価する CLI |
 
 たとえば Quint を選んだら、上のインストール後に次を実行します。自分のプロジェクトを検査するときは `srs.md` の絶対パスを指定してください。利用先と Extended SRS のチェックアウトは別の場所に置けます。

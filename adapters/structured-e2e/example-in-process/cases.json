@@ -1,0 +1,85 @@
+{
+  "scenarios": [
+    {
+      "id": "UC001-01",
+      "uc": "UC-001",
+      "actor": "clerk",
+      "business_date": "2026-12-01",
+      "setup": [
+        "empty"
+      ],
+      "steps": [
+        {
+          "id": "create",
+          "operation": "inventory.create",
+          "input": {
+            "count": 3
+          }
+        },
+        {
+          "id": "before",
+          "observe": "inventory.get",
+          "scope": {
+            "sku": {
+              "$result": "create.key"
+            }
+          },
+          "expected": {
+            "count": 3
+          },
+          "comparison": "exact"
+        },
+        {
+          "id": "reserve",
+          "operation": "inventory.reserve",
+          "input": {
+            "sku": {
+              "$result": "create.key"
+            },
+            "count": 2
+          }
+        },
+        {
+          "id": "receipt",
+          "observe": "operation.result",
+          "scope": {
+            "step": "reserve"
+          },
+          "expected": {
+            "reserved": 2
+          },
+          "comparison": "exact"
+        },
+        {
+          "id": "after",
+          "observe": "inventory.get",
+          "scope": {
+            "sku": {
+              "$result": "create.key"
+            }
+          },
+          "expected": {
+            "count": 1
+          },
+          "comparison": "exact"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "steps": [
+        {
+          "id": "missing-stock",
+          "observe": "inventory.get",
+          "scope": {
+            "sku": "first"
+          },
+          "expected": {
+            "count": 0
+          },
+          "comparison": "exact"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<!-- Copyright (c) 2026 CoLLMate, Inc. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220" fill="none">
+  <defs>
+    <linearGradient id="enamel" x1="0" y1="0" x2="1" y2="0.4">
+      <stop stop-color="#143a34"/><stop offset=".22" stop-color="#427565"/><stop offset=".55" stop-color="#235448"/><stop offset="1" stop-color="#113832"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#975b26"/><stop offset=".35" stop-color="#f4ce85"/><stop offset="1" stop-color="#98602c"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="#fff9c9"/><stop offset="1" stop-color="#fff9c9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="115" cy="102" r="90" fill="#faf7e9" opacity=".67"/>
+  <ellipse cx="129" cy="195" rx="83" ry="8" fill="#405648" opacity=".13"/>
+  <circle cx="75" cy="131" r="79" fill="url(#light)"/>
+  <path d="M151 187q52-15 68 6" stroke="#33463d" stroke-width="3"/>
+  <rect x="150" y="51" width="9" height="124" rx="4" fill="url(#brass)"/>
+  <path d="M154 58C154 25 122 17 99 45L89 60" stroke="#a97c46" stroke-width="8"/>
+  <path d="M154 55C154 25 122 17 99 43L88 58" stroke="#e1be7e" stroke-width="3"/>
+  <path d="M100 187q3-17 54-20t51 20v4q-1 9-52 8t-53-8Z" fill="url(#enamel)"/>
+  <ellipse cx="152" cy="185" rx="52" ry="9" fill="#366555"/>
+  <path d="M145 182v-18h19v18q-9 5-19 0Z" fill="url(#brass)"/>
+  <circle cx="154" cy="57" r="12" fill="#163932"/>
+  <circle cx="154" cy="57" r="7" fill="url(#brass)"/>
+  <g transform="rotate(25 89 68)">
+    <rect x="78" y="39" width="22" height="21" rx="5" fill="#184737"/>
+    <path d="M33 99c3-28 26-48 56-48s53 20 56 48Z" fill="url(#enamel)"/>
+    <path d="M47 90q6-18 27-29" stroke="#c3d9be" opacity=".45" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="89" cy="99" rx="56" ry="10" fill="#193a30"/>
+    <ellipse cx="89" cy="100" rx="52" ry="7" fill="#f5ce7c"/>
+    <path d="M77 99a12 12 0 0 0 24 0" fill="#fff9dc"/>
+  </g>
+</svg>

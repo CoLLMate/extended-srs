@@ -2,7 +2,7 @@
 name: extended-srs-verification
 description: >-
   Orchestrate Extended SRS formal verification, MCP tools, and external verification adapters
-  (Quint, MBT, Lean 4, BDD/E2E, PBT/Mutation). Use when the user asks to verify an SRS,
+  (Quint, MBT, Lean 4, BDD/E2E, structured E2E, PBT/Mutation). Use when the user asks to verify an SRS,
   fill verification gaps, check verification coverage or stale evidence, run formal verification,
   or extract and verify a brownfield specification ("SRS を検証して", "未検証ギャップを埋めて",
   "形式検証を回して", "ブラウンフィールドの仕様を抽出して検証して", "verify SRS",
@@ -11,7 +11,7 @@ description: >-
 
 # Extended SRS 検証オーケストレーション Skill
 
-この Skill は、Extended SRS の MCP サーバーツール・MCP ガイドリソース・5 種の外付け検証アダプター（Quint / MBT / Lean / BDD-E2E / PBT-Mutation）を正しい順序で組み合わせて運用するための実行手順を定める。
+この Skill は、Extended SRS の MCP サーバーツール・MCP ガイドリソース・6 種の外付け検証アダプター（Quint / MBT / Lean / BDD-E2E / 構造化 E2E / PBT-Mutation）を正しい順序で組み合わせて運用するための実行手順を定める。
 
 各検証レーンの詳細仕様・チェックリスト・型規約・ドライバー契約は MCP ガイドリソースを正本とし、本書では**いつ何をどの順で呼ぶか**のオーケストレーションと安全ガードに徹する。
 
@@ -41,7 +41,7 @@ description: >-
 
 ### 2. 段階導入レベル（Lv.0〜Lv.4）とレーンの選定
 - `extended-srs://guides/verification-levels-and-quint-workflow` を参照し、対象領域のリスクと変更頻度に応じて Lv.0〜Lv.4 を選ぶ。
-- `srs.md` の `verification-policy`（`required_lanes`, `targets`, `model_check.profiles`, `e2e_channels`）と `manifest.verification_evidence_dir` を設定する。
+- `srs.md` の `verification-policy`（`required_lanes`, `targets`, `model_check.profiles`, `targets[].e2e_channels`, 必要に応じて `e2e.suites`）と `manifest.verification_evidence_dir` を設定する。
 
 ### 3. 形式モデルと否定対照の準備（Lv.2 以上）
 - `extended-srs://guides/quint-modeling` と `extended-srs://guides/quint-negative-controls-and-types` を参照して `.qnt` モデルを作成する。
@@ -49,6 +49,12 @@ description: >-
 - `domain-model.formal_models[]` に `formalizes` と理由付き `omits` を登録し、`validate_extended_srs` で静的整合性（`@srs-ref` 双方向照合を含む）を確認する。
 - `.qnt` 作成・更新後、`inspect_formal_traceability` を呼び出し、SRS の自然言語要件の各条件が Quint 式に 1 つずつ落ちているかを 1 対 1 で突合レビューする（条件の抜けがある場合は Quint 式を補強するか、`partial: true` と理由 `note` を明示する）。
 - 仕様違反を起こす最小の変更を加えた否定対照（壊したモデル／壊した実装）を用意する。
+
+### 構造化 E2E の実行前レビュー（導入レベルを問わず、スイートを宣言した場合）
+
+1. `validate_extended_srs` の後で `inspect_e2e_traceability` を `{}` で呼ぶ。個別調査には `suite_id` と `ref` を使える。提出対象の UC は全スイート・全受入条件を確認する。
+2. `items[].srs` の Given と `fixtures`・`setup`、When と操作順・入力・`$result`、Then と各観測の `scope`・`expected`・`comparison` を両方向に読み比べる。対象、途中の状態、境界値、件数や順序、仕様に根拠のない追加制約も確認する。前提の確認を本体の検査に数えない。
+3. `matched` は ID の対応だけを示す。`unmapped`、欠落、矛盾、追加の仮定を受入条件 ID と手順 ID ごとに報告する。必須の対応漏れや矛盾を解消して再照合する。実行の合否と否定対照は別に確認する。
 
 ### 4. 外付けアダプターの実行（必要なレーンのみ）
 取得した Extended SRS のルートにある `adapters/README.md` に従って core をビルドし、選んだ `adapters/<名前>/` の依存をインストールする。各アダプターの README に記載の CLI または API へ利用先の `srs.md` を指定し、`VerificationOutcome` JSON を生成する。
@@ -59,9 +65,11 @@ description: >-
 | `mbt` | MBT アダプター | `derive-config` / `generate-traces` / `scaffold-driver` | `extended-srs://guides/mbt-trace-replay-and-driver-contract` |
 | `lean-spec` / `lean-impl` | Lean アダプター | `plan` / `scaffold` / `verify-output` / `run` | `extended-srs://guides/lean-proof-workflow` |
 | `e2e` | BDD / E2E アダプター | `generate-features --srs <srs.md> --out <dir>` | `extended-srs://guides/e2e-and-brownfield-workflow` |
+| `e2e` | 構造化 E2E | `check --srs <srs.md> --suite <id>` で参照を検査し、`runStructuredSuite` で実行 | `adapters/structured-e2e/README.md` |
 | `pbt` / `mutation` | PBT / Mutation アダプター | `mutation --srs <srs.md> --report <mutation-report.json>` | `verification-policy` の閾値・`VerificationOutcome` 契約に従う |
 
 - 正常系の検証に加え、必ず否定対照（`control: true`）を実行し、`result: "failed"`（欠陥を正しく検出）になることを確認する。
+- 構造化 E2E では索引と受入条件の対応を確認し、期待値を観測の取得条件から分離する。欠陥を入れた実装に対して `control: {ref, step}` で狙った不一致を確認する。準備や後始末の失敗と経路不明は検出成功に数えない。
 - `artifact_hashes` に SRS・モデル・証明ファイル・対象実装の SHA-256 を記録し、鮮度（`stale`）検知を有効にする。
 
 ### 5. 検証証拠の取り込みと網羅・鮮度確認
@@ -73,6 +81,7 @@ description: >-
 
 ### 6. レビュー提出と承認ゲート
 - すべての必須検証が揃ったら `submit_for_review` でレビューを提出する。
+- 構造化 E2E のある UC では、照合時の `result.e2e_review_hashes[UCのID]` を `consistency_check_result.e2e_review_hash` に渡す。照合後に仕様・対応・手順・前提・辞書が変わった場合、変更点を読み直し、影響する検証を再実行して再提出する。提出後のハッシュは `get_review_history` で確認できる。
 - `workflow.config.approval_gates[].automated_checks` に `verification_complete` / `no_stale_evidence` / `controls_passed` が設定されている場合、`approve_review` およびステータス遷移時に未検証・`stale`・否定対照失敗があると自動でブロックされる。
 
 ---

@@ -3,6 +3,7 @@
 import {
   SRSRuleError,
   type LifecycleContext,
+  type E2EWorkflowContext,
   type LifecycleRequest,
   type StatusChange,
   type DependencyEvidence,
@@ -12,6 +13,7 @@ import { core } from '../core.js';
 import { installDocumentChange } from '../io/documentStorage.js';
 import { aggregateSRS, readOrderedDocuments } from '../io/project.js';
 import { readReviews } from '../io/reviewStorage.js';
+import { e2eReviewHashes } from './e2eTraceability.js';
 import { commitFile } from '../io/git.js';
 import { withRuleResult } from '../protocol/result.js';
 import { openStorageRoot, type StorageRoot, type StoragePath } from '../io/storageRoot.js';
@@ -76,10 +78,14 @@ export async function prepareStatusChange(
   try {
     const snapshot = await readOrderedDocuments(root);
     const reviews = context.reviews ?? (await readReviews(root, request.element_id));
-    const change = core.planElementStatusChange(snapshot.documents, request, {
+    const current: LifecycleContext & E2EWorkflowContext = {
       ...context,
       reviews,
-    });
+      e2eReviewHashes: reviews.length
+        ? await e2eReviewHashes(root, snapshot.srs, request.element_id)
+        : undefined,
+    };
+    const change = core.planElementStatusChange(snapshot.documents, request, current);
     if (!change.no_op) {
       const srs = (await aggregateSRS(root)).srs;
       if (workflowUsesVerificationChecks(srs)) {

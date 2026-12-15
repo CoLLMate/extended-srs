@@ -52,8 +52,16 @@ export interface VerificationTarget {
   [key: `x-${string}`]: unknown;
 }
 
+export interface E2ESuiteReference {
+  id: string;
+  index: string;
+  operations: string;
+  ref_prefix?: string;
+}
+
 export interface VerificationPolicy {
   required_lanes?: Record<string, string[]>;
+  e2e?: { suites: E2ESuiteReference[] };
   model_check?: {
     profiles?: ModelCheckProfile[];
     [key: `x-${string}`]: unknown;

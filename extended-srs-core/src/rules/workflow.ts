@@ -18,7 +18,7 @@ import {
   reviewSubjectMatches,
   workflowApproval,
 } from './decisionGuards';
-import type { ReviewRecord } from './reviews';
+import type { E2EReviewRecord, ReviewRecord } from './reviews';
 
 export type GateType = 'content' | 'implementation' | 'verification' | 'architecture';
 export const GATE_TYPES: readonly string[] = Object.freeze([
@@ -59,6 +59,12 @@ export interface WorkflowContext {
   evaluateCondition?: (condition: string) => boolean | undefined;
   /** The schema does not specify how conditions override gate; the host supplies that policy. */
   resolveAutonomyGate?: (operation: string, level: Readonly<AutonomyLevel>) => boolean | undefined;
+}
+
+/** Current hashes come from the host's project reader, never from client-supplied checks. */
+export interface E2EWorkflowContext extends WorkflowContext {
+  reviews?: readonly E2EReviewRecord[];
+  e2eReviewHashes?: ReadonlyMap<string, string>;
 }
 
 // Validate only the workflow config here; incomplete SRS documents can still
@@ -173,11 +179,11 @@ export function gatesForTransition(
 function latestReview(
   srs: any,
   elementId: string,
-  reviews: readonly ReviewRecord[],
+  context: E2EWorkflowContext,
   gate: ApprovalGate | undefined,
   gateType?: GateType,
 ): ReviewRecord | undefined {
-  const matches = reviews.filter((review) =>
+  const matches = (context.reviews ?? []).filter((review) =>
     reviewMatchesGate(
       review.element_id,
       elementId,
@@ -187,7 +193,9 @@ function latestReview(
   );
   const id = latestReviewId(matches.map((review) => review.review_id));
   const latest = matches.find((review) => review.review_id === id);
-  return latest && reviewSubjectMatches(latest.subject ?? '', reviewSubject(srs, elementId))
+  return latest &&
+    latest.e2e_review_hash === context.e2eReviewHashes?.get(elementId) &&
+    reviewSubjectMatches(latest.subject ?? '', reviewSubject(srs, elementId))
     ? latest
     : undefined;
 }
@@ -201,13 +209,12 @@ export function assertWorkflowTransition(
   context: WorkflowContext = {},
 ): void {
   const config = getWorkflowConfig(srs);
-  const reviews = context.reviews ?? [];
   const gates = gatesForTransition(config, from, to);
   const failedGate = gates.find((gate) => {
     if (gate.blocking === false) {
       return false;
     }
-    const review = latestReview(srs, elementId, reviews, gate);
+    const review = latestReview(srs, elementId, context, gate);
     const valid = isBlockingGateReviewValid(
       review?.status ?? '',
       review ? requiredChecksPass(gate, review.checks) : false,
@@ -243,8 +250,8 @@ export function assertWorkflowTransition(
   let hasHumanApproval = false;
   if (humanRequired) {
     const relevant = gates.length
-      ? gates.map((gate) => latestReview(srs, elementId, reviews, gate))
-      : [latestReview(srs, elementId, reviews, undefined, gateType)];
+      ? gates.map((gate) => latestReview(srs, elementId, context, gate))
+      : [latestReview(srs, elementId, context, undefined, gateType)];
     hasHumanApproval = relevant.some(
       (review) =>
         review?.status === 'approved' &&

@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Copyright (c) 2026 CoLLMate, Inc. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>在庫管理 — Stockroom</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#146554" />
+            <path
+              d="M7 11l9-5 9 5v10l-9 5-9-5zM7 11l9 5 9-5m-9 5v10M12 8l9 5"
+              stroke="white"
+              stroke-width="1.65"
+              fill="none"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Stockroom
+        </div>
+        <span class="warehouse">デモ倉庫</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="bar title">
+        <h1>在庫管理</h1>
+        <button id="reset" class="reset" type="button">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8a7 7 0 1 1 1.4 6M3 3v5h5" />
+          </svg>
+          リセット
+        </button>
+      </div>
+      <div class="grid">
+        <section class="stock" aria-label="商品の在庫">
+          <div class="hero">
+            <div class="identity">
+              <span id="badge">未登録</span>
+              <h2 id="product"></h2>
+              <output aria-label="表示中の商品コード" id="code"></output>
+            </div>
+            <img src="/lamp.svg" alt="" width="226" height="210" />
+          </div>
+          <div class="numbers">
+            <div class="primary">
+              <div>引当可能数</div>
+              <output id="availability" aria-label="引当可能数"></output> 個
+            </div>
+            <div>
+              <div>入庫累計</div>
+              <span id="received"></span> 個
+            </div>
+            <div>
+              <div>引当済み</div>
+              <span id="reserved"></span> 個
+            </div>
+          </div>
+        </section>
+        <section class="actions">
+          <h2>在庫操作</h2>
+          <label for="sku">商品コード</label>
+          <div class="field">
+            <input
+              id="sku"
+              value="LMP-001"
+              required
+              pattern="[A-Za-z0-9_\-]+"
+              maxlength="24"
+              autocomplete="off"
+            />
+            <button type="button" id="lookup">照会</button>
+          </div>
+          <label for="quantity">数量</label>
+          <div class="field">
+            <input id="quantity" value="1" required type="number" min="1" max="99999" step="1" />
+            <span class="unit">個</span>
+          </div>
+          <div class="buttons">
+            <button type="button" id="receive">入庫する</button>
+            <button type="button" id="allocate">引き当てる</button>
+          </div>
+          <div id="notice" aria-live="polite">商品コードを入力して照会できます</div>
+        </section>
+      </div>
+      <section class="history">
+        <h2>入出庫履歴</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>時刻</th>
+              <th>商品コード</th>
+              <th>操作</th>
+              <th>数量（個）</th>
+            </tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+        <p id="empty">操作の履歴はありません</p>
+      </section>
+    </main>
+  </body>
+</html>

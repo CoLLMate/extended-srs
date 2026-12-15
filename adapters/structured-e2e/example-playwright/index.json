@@ -1,0 +1,16 @@
+{
+  "scenarios": [
+    {
+      "id": "UC001-01",
+      "file": "cases.json"
+    },
+    {
+      "id": "missing",
+      "ref": "AC-UC001-02",
+      "file": "cases.json"
+    }
+  ],
+  "fixture_files": {
+    "empty": "empty.json"
+  }
+}

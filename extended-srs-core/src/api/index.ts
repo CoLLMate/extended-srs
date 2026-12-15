@@ -1,6 +1,8 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
 export { createCoreApi } from './core';
+export type { E2EReviewRecord } from '../rules/reviews';
+export type { E2EWorkflowContext } from '../rules/workflow';
 export type {
   CoreApiV1,
   CoreDocument,

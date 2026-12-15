@@ -114,7 +114,7 @@ manifest:
 | [schemadocs-generator/](schemadocs-generator/) | Schema から仕様書と利用ガイドを生成する Python ツール |
 | [extended-srs-core/](extended-srs-core/README.md) | 公式 core ライブラリ。TypeScript による解析・検証・集約 |
 | [mcp-server/](mcp-server/README.md) | 公式 MCP サーバー。stdio 接続で SRS を参照・更新するツールとガイドリソース |
-| [adapters/](adapters/README.md) | 選択して導入できる検証アダプター。Quint・MBT・Lean・BDD / E2E・PBT / Mutation を実行して証拠を生成する |
+| [adapters/](adapters/README.md) | 選択して導入できる検証アダプター。Quint・MBT・Lean・BDD / E2E・構造化 E2E・PBT / Mutation を実行して証拠を生成する |
 | [skills/](skills/extended-srs-verification/SKILL.md) | AI エージェント向け Agent Skill（`SKILL.md`）。MCP ツール・ガイドリソース・外付け検証アダプターの運用手順 |
 
 Schema と仕様書は、SRS を記述する人と対応ツールを実装する人のための資料です。core と MCP サーバーは、CoLLMate, Inc. が開発・提供する公式実装です。公式 MCP サーバーを AI エージェントに接続して仕様書の検証・操作に利用でき、core ライブラリはアプリケーションに組み込めます。
@@ -132,7 +132,7 @@ Schema と仕様書は、SRS を記述する人と対応ツールを実装する
 
 ## 検証アダプターの選び方
 
-本体と同じリリースの [`adapters/`](adapters/README.md) に5種の実装があります。必要なアダプターを選んでインストールし、CLI または TypeScript API に対象プロジェクトの SRS を渡します。公式 MCP は各ツールの結果（`VerificationOutcome`）を要件 ID に結び付け、網羅状況・証拠の鮮度・否定対照の結果を返します。
+本体と同じリリースの [`adapters/`](adapters/README.md) に6種の実装があります。必要なアダプターを選んでインストールし、CLI または TypeScript API に対象プロジェクトの SRS を渡します。公式 MCP は各ツールの結果（`VerificationOutcome`）を要件 ID に結び付け、網羅状況・証拠の鮮度・否定対照の結果を返します。
 
 | 確かめたいこと | 導入・実行手順 |
 | --- | --- |
@@ -140,6 +140,7 @@ Schema と仕様書は、SRS を記述する人と対応ツールを実装する
 | 実装がモデルの状態遷移を再現するか | [MBT](adapters/mbt/README.md) |
 | 仕様や実装の性質を証明できるか | [Lean](adapters/lean/README.md) |
 | 実装が受け入れ条件を満たすか | [BDD / E2E](adapters/bdd-e2e/README.md) |
+| 更新前後の値や複数の操作・観測が受け入れ条件を満たすか | [構造化 E2E](adapters/structured-e2e/README.md) |
 | 性質を破る入力や、既存テストを通り抜ける変異があるか | [PBT / Mutation](adapters/pbt-mutation/README.md) |
 
 初回は [Quint の結果を MCP に登録する例](examples/order-saga/quint/README.md#quint-の結果を-mcp-に登録する)で、ひとつの要件を最後まで確認できます。正常なモデルと否定対照を実行し、生成した JSON を `record_verification` で登録した後、`get_verification_gaps` で残った検証項目を確認します。

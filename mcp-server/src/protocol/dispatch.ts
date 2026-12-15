@@ -1,6 +1,7 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
 import { handleValidate } from '../tools/validate.js';
+import { handleInspectE2ETraceability } from '../tools/e2eTraceability.js';
 import { handleGetProjectState, handleGetUnblockedElements } from '../tools/project.js';
 import { handleCheckConsistency } from '../tools/consistency.js';
 import { handleGetStatusHistory, handleGetChangeLog } from '../tools/history.js';
@@ -46,6 +47,7 @@ const handlers = new Map([
   ['get_verification_coverage', adapt(handleGetVerificationCoverage)],
   ['record_verification', adapt(handleRecordVerification)],
   ['inspect_formal_traceability', adapt(handleInspectFormalTraceability)],
+  ['inspect_e2e_traceability', adapt(handleInspectE2ETraceability)],
 ]);
 
 export async function dispatchTool(

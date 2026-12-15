@@ -1,0 +1,21 @@
+{
+  "operations": [
+    {
+      "id": "inventory.clear"
+    },
+    {
+      "id": "inventory.create"
+    },
+    {
+      "id": "inventory.reserve"
+    }
+  ],
+  "observations": [
+    {
+      "id": "inventory.get"
+    },
+    {
+      "id": "operation.result"
+    }
+  ]
+}

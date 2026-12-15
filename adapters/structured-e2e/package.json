@@ -1,0 +1,23 @@
+{
+  "name": "extended-srs-structured-e2e-adapter",
+  "private": true,
+  "description": "Run ordered E2E operations and observations from verification-policy suites",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "cli": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "extended-srs-core": "file:../../extended-srs-core"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

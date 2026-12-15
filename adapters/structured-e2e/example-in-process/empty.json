@@ -1,0 +1,21 @@
+{
+  "id": "empty",
+  "steps": [
+    {
+      "id": "reset",
+      "operation": "inventory.clear",
+      "input": {}
+    },
+    {
+      "id": "ready",
+      "observe": "inventory.get",
+      "scope": {
+        "sku": "first"
+      },
+      "expected": {
+        "count": 0
+      },
+      "comparison": "exact"
+    }
+  ]
+}

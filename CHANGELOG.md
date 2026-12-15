@@ -1,5 +1,30 @@
 # Changelog
 
+## [v1.2.0] - 2026-12-15
+
+### 構造化 E2E アダプター
+
+- 受入条件の ID と実行シナリオを結び付け、前提の準備、操作、途中の観測、期待値との比較を手順ごとに定義できます。観測ドライバーが返す実測値をアダプターが比較します。
+- [同一プロセスでの実行例](https://github.com/CoLLMate/extended-srs/tree/v1.2.0/adapters/structured-e2e/example-in-process) と [Playwright で在庫管理アプリを操作する例](https://github.com/CoLLMate/extended-srs/tree/v1.2.0/adapters/structured-e2e/example-playwright) を追加しました。それぞれに独立した仕様、受入条件、シナリオがあります。
+
+### MCP での照合とレビュー
+
+- `inspect_e2e_traceability` で、受入条件の Given・When・Then と、対応する前提、操作、観測、期待値を並べて確認できます。`matched` は ID の対応を示します。条件の意味や境界値の一致はレビューで確認してください。
+- 構造化 E2E の定義がレビュー中に変わると、承認前の再照合で変更を検出します。定義を変更した場合は、対象のスイートを再実行し、最新の結果でレビューしてください。
+
+### BDD / E2E の修正
+
+- 前提の準備や実行中に例外が起きた場合は `error` を記録し、否定対照を不合格とします。保存済みの証拠は自動更新されません。旧版で例外が起きた可能性のある否定対照は再実行し、`record_verification` で結果を更新してください。
+- 等価性の比較では、両方の対象が指定した経路を実際に使ったことを確認します。UI を指定した場合、API 経由の結果が一致しても合格しません。
+
+### 導入
+
+MCP は `@collmate/extended-srs-mcp-server@1.2.0` に更新してください。外付けアダプターは [v1.2.0 のソース一式](https://github.com/CoLLMate/extended-srs/tree/v1.2.0/adapters) から導入します。構造化 E2E を使う場合は、[導入手順](https://github.com/CoLLMate/extended-srs/blob/v1.2.0/adapters/structured-e2e/README.md) に従って `verification-policy` の `e2e.suites` を設定します。既存の `extended-srs/v1` と `schema_version: 1.0.0` は引き続き利用できます。
+
+### 既知の制約
+
+汎用 Lean アダプターには、v1.1.1 で記載した複数の不変条件の扱い、日本語の集約名からのファイル生成、leanfran の出力判定に関する制約が引き続きあります。
+
 ## [v1.1.1] - 2026-12-14
 
 v1.0.3 から更新する利用者向けの変更です。

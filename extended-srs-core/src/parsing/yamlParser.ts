@@ -62,12 +62,14 @@ export function extractYAMLBlocks(content: string): YAMLBlock[] {
   // Full notation. The specification fixes the delimiters as `<!--@srs` and `@srs-->`
   // with no whitespace; the optional whitespace below is a deliberate tolerance for
   // hand-written documents, not an alternative form.
-  const fullSrsRegex = /<!--\s*@srs\s*\n([\s\S]*?)\s*@srs-->/g;
+  // Trim after locating the delimiter. Retrying a trailing whitespace match at
+  // every position repeatedly scans long indentation in large SRS documents.
+  const fullSrsRegex = /<!--\s*@srs\s*\n([\s\S]*?)@srs-->/g;
 
   let match;
   while ((match = fullSrsRegex.exec(content)) !== null) {
     const fullMatch = match[0];
-    const yamlContent = match[1] || ''; // Handle empty content
+    const yamlContent = match[1].trimEnd();
 
     // Calculate line numbers (0-based for internal use)
     const beforeMatch = content.substring(0, match.index);
@@ -85,11 +87,11 @@ export function extractYAMLBlocks(content: string): YAMLBlock[] {
   }
 
   // Partial notation: `<!--@srs: path` ... `@srs-->` (same deliberate whitespace tolerance).
-  const partialSrsRegex = /<!--\s*@srs\s*:\s*([^\n]+)\n([\s\S]*?)\s*@srs-->/g;
+  const partialSrsRegex = /<!--\s*@srs\s*:\s*([^\n]+)\n([\s\S]*?)@srs-->/g;
 
   while ((match = partialSrsRegex.exec(content)) !== null) {
     const pathStr = match[1].trim();
-    const yamlContent = match[2];
+    const yamlContent = match[2].trimEnd();
     const fullMatch = match[0];
 
     // Calculate line numbers (0-based for internal use)

@@ -18,5 +18,5 @@ export async function aggregateSRS(projectPath: StoragePath) {
 export async function readOrderedDocuments(projectPath: StoragePath) {
   const snapshot = await readDocuments(projectPath);
   const project = await aggregateDocuments(snapshot, true);
-  return { root: snapshot.root, documents: project.documents };
+  return { root: snapshot.root, documents: project.documents, srs: project.aggregate.srs };
 }

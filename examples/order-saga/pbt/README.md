@@ -24,8 +24,12 @@ Lean 証明の外側に残る 3 言語の作用外殻（`mbt/ts/shell.ts`、`mbt
 
 ## 実行コマンド
 
+Node.js 24 を使い、リポジトリのルートから実行する。テストは [mbt/](../mbt/) にあり、[TypeScript のテスト](../mbt/ts/test/pbt.test.ts) は `fast-check` と [集約実装](../impl/ts/) の `leanfran` を使う。Go と Rust のテストにはそれぞれのツールチェーンが必要になる。
+
 ```bash
 cd examples/order-saga/mbt
+npm ci --include=dev
+npm --prefix ../impl/ts ci
 
 # TypeScript (fast-check)
 npm run pbt:ts
@@ -36,6 +40,8 @@ npm run pbt:go
 # Rust (proptest)
 npm run pbt:rust
 
-# 負の対照（金額計算を quantity + UNIT_PRICE に壊し、最小反例 qty=1 で失敗することを確認）
+# 負の対照。金額の期待値を quantity + UNIT_PRICE に切り替える
 npm run pbt:ts:negative
 ```
+
+この対照では実装の乗算を維持し、テスト側の期待値だけを変える。数量 1、単価 100 のとき、実測値 100 と期待値 101 が一致せず、最小反例 `[1]` を表示して非ゼロで終了する。ここで確認できるのは、金額の不一致でテストが失敗することまでである。実装に変更を加えて検出力を測る手順は [ミューテーションテスト](../mutation/README.md) を参照する。

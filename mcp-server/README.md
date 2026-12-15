@@ -74,12 +74,13 @@ test の前処理でサーバーを再ビルドする。テストは、状態遷
 
 ## ツール
 
-現行の 17 ツールを用途別に示す。
+現行の 18 ツールを用途別に示す。
 
 | 操作 | ツール |
 | --- | --- |
 | 文書の検証・集約 | `validate_extended_srs` |
 | SRS の説明・ルール原文と形式モデルの定義・注釈の照合 | `inspect_formal_traceability` |
+| 受入条件と構造化 E2E の前提・手順・期待値の照合 | `inspect_e2e_traceability` |
 | 外部ツールが生成した検証証拠の登録 | `record_verification` |
 | 要件ごとの網羅状況・鮮度と、未検証項目・不足した否定対照の取得 | `get_verification_coverage`、`get_verification_gaps` |
 | 要素の状態と着手可能な要素の取得 | `get_project_state`、`get_unblocked_elements` |
@@ -89,6 +90,15 @@ test の前処理でサーバーを再ビルドする。テストは、状態遷
 | 要素の状態変更・承認・差戻し | `set_element_status`、`approve_element`、`reject_element` |
 
 `check_consistency` は評価対象の本文とメタデータの組を返す。意味的な整合性の判定は、呼び出し側の AI エージェントや利用者が行う。入力パラメーターは [test/mcp-tools.json](test/mcp-tools.json) を参照する。
+
+### 受入条件と構造化 E2E を照合する
+
+`EXTENDED_SRS_ROOT` を [Playwright の例](../adapters/structured-e2e/example-playwright/README.md) のディレクトリに設定し、`validate_extended_srs` の後に `inspect_e2e_traceability` を呼ぶ。`{}` で全件、`{"suite_id":"reservations","ref":"AC-UC001-01"}` で個別に確認できる。両方の引数は任意。
+
+- `items[].srs` に受入条件の原文と出典、`mapping` に索引と手順ファイル、`fixtures` と `scenario.steps` に前提と順序付き手順が入る。`matched` は ID の対応、`unmapped` は選択範囲内に対応がないことを示す。意味の一致はレビューで判断する。アプリの実行や証拠の登録は行わない。
+- `ref` を指定しなければ、ID がない受入条件も `ref: null`、`status: "unmapped"`、`reason: "missing_id"` で返る。`srs.criterion_index` は UC 内の 0 始まりの位置。対応を作るには受入条件に安定した ID を付ける。
+- レビュー時は対象 UC の全件を確認し、`result.e2e_review_hashes["UC-001"]` の値を `submit_for_review` の `consistency_check_result.e2e_review_hash` に渡す。絞り込んだ場合もハッシュは UC 全体を対象とする。値を渡すと照合後の変更を提出時に検出できる。
+- サーバーは提出時のハッシュを自ら計算して保存する。承認時と承認を要する状態遷移時にも照合する。受入条件・対応・辞書・手順・参照する前提を変更した場合は、再照合して再提出する。ドライバーや対象アプリの実行結果は別に検証する。
 
 ### 外部ツールの結果を登録する
 

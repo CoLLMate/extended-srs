@@ -171,6 +171,13 @@ const E2E_AND_BROWNFIELD_WORKFLOW_GUIDE = `# E2E アダプター契約とブラ�
 ## 1. E2E アダプター契約（ツール非依存）
 \`extended-srs-core\` と \`mcp-server\` 本体は Playwright・Cucumber 等のテストランナーへ依存しない。外部の BDD / E2E アダプターが \`srs.md\` を正本として実行し、\`VerificationOutcome\` JSON を \`manifest.verification_evidence_dir\` 配下へ出力する。
 
+### 途中の観測を含むシナリオ
+1. \`verification-policy.e2e.suites[]\` に一意な \`id\` と仕様ルート相対の \`index\`、\`operations\` を書く。索引の \`ref\` または \`ref_prefix\` とシナリオ ID の連結で受入条件に結び付ける。
+2. \`validate_extended_srs\` の後で \`inspect_e2e_traceability\` を \`{}\` で呼ぶ。個別調査には \`suite_id\` と \`ref\` を使う。Given・When・Then を前提、操作順、入力、観測範囲、期待値、比較規則に照らし、抜けや余分な条件を報告する。\`matched\` は ID の対応だけを示す。
+3. 外部の \`adapters/structured-e2e\` で \`check\` を実行し、対象と経路ごとにドライバーを用意して \`runStructuredSuite\` を呼ぶ。MCP はアプリを起動しない。
+4. 観測には取得条件だけを渡し、期待値はアダプターで比較する。否定対照は意図した観測の不一致を確認し、前提・通信・後始末の失敗や経路不明を検出成功に数えない。受入条件ごとの結果を \`record_verification\` に渡す。
+5. 対象 UC 全体を確認し、照合時の \`e2e_review_hashes\` の該当値を \`submit_for_review\` の \`consistency_check_result.e2e_review_hash\` に渡す。承認・状態遷移時にも提出時の値と照合する。変更があれば再照合して再提出する。
+
 ### 必須契約
 1. **安定 ID による紐付け**: \`use-cases.list[].acceptance_criteria[].id\`（例: \`AC-UC001-01\`）を Gherkin（\`.feature\`）の \`@AC-...\` タグおよび \`VerificationOutcome.outcomes[].ref\` へ対応付ける。シナリオの並び替えで紐付けが壊れないようにする。
 2. **シナリオごとの完全分離**: データ名前空間・認証主体・業務日・外部連携スタブをシナリオ単位で分離し、前後の実行結果に依存しないようにする。

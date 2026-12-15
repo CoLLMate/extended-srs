@@ -360,4 +360,25 @@ export const tools: Tool[] = [
       },
     },
   },
+  {
+    name: 'inspect_e2e_traceability',
+    description:
+      'Review acceptance criteria against structured E2E scenarios without running a driver. Returns Given/When/Then, fixture definitions, ordered steps, inputs, observation scopes, expected values, comparison rules and review hashes. A matched ID does not establish semantic agreement or test success.',
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        suite_id: {
+          type: 'string',
+          minLength: 1,
+          description: 'Optional verification-policy.e2e.suites[].id filter.',
+        },
+        ref: {
+          type: 'string',
+          minLength: 1,
+          description: 'Optional acceptance criterion ID, e.g. AC-UC001-01.',
+        },
+      },
+    },
+  },
 ];

@@ -1,10 +1,11 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
-import type { DependencyEvidence } from 'extended-srs-core/api';
+import type { DependencyEvidence, E2EWorkflowContext } from 'extended-srs-core/api';
 import { core } from '../core.js';
 import { aggregateSRS } from '../io/project.js';
 import { withRuleResult } from '../protocol/result.js';
 import { readReviews } from '../io/reviewStorage.js';
+import { e2eReviewHashes } from './e2eTraceability.js';
 
 export async function handleGetProjectState(
   projectPath: string,
@@ -33,9 +34,13 @@ export async function handleGetUnblockedElements(
             )
           ).flat()
         : [];
+    const context: E2EWorkflowContext = {
+      reviews,
+      e2eReviewHashes: reviews.length ? await e2eReviewHashes(projectPath, srs) : undefined,
+    };
     return {
       success: true,
-      ...core.getUnblockedElements(srs, args.work_type, args.dependency_evidence, { reviews }),
+      ...core.getUnblockedElements(srs, args.work_type, args.dependency_evidence, context),
     };
   });
 }

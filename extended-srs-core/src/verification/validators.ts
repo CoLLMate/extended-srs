@@ -4,11 +4,45 @@
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import outcomeSchema from '../../schema/schemas/verification-outcome-schema.json';
-import type { VerificationDiagnostic } from './types';
+import policySchema from '../../schema/schemas/verification-policy-schema.json';
+import type { VerificationDiagnostic, VerificationPolicy } from './types';
 
 const outcomeAjv = new Ajv({ strict: false, allErrors: true, ownProperties: true });
 addFormats(outcomeAjv);
 const matchesOutcomeSchema = outcomeAjv.compile(outcomeSchema);
+
+const policyAjv = new Ajv({ strict: false, allErrors: true, ownProperties: true });
+const matchesE2E = policyAjv.compile<NonNullable<VerificationPolicy['e2e']>>(
+  policySchema.properties.e2e,
+);
+
+function validateE2ESuites(e2e: unknown): VerificationDiagnostic[] {
+  const path = 'verification-policy.e2e';
+  if (!matchesE2E(e2e)) {
+    return [
+      {
+        severity: 'error',
+        code: 'POLICY_INVALID_E2E',
+        path,
+        message: policyAjv.errorsText(matchesE2E.errors, { dataVar: path }),
+      },
+    ];
+  }
+  const ids = new Set<string>();
+  const diagnostics: VerificationDiagnostic[] = [];
+  for (const [i, suite] of e2e.suites.entries()) {
+    if (ids.has(suite.id)) {
+      diagnostics.push({
+        severity: 'error',
+        code: 'POLICY_DUPLICATE_E2E_SUITE',
+        path: path + '.suites[' + i + '].id',
+        message: 'Duplicate E2E suite ID: ' + suite.id,
+      });
+    }
+    ids.add(suite.id);
+  }
+  return diagnostics;
+}
 
 const VALID_RESULTS = new Set<string>([
   'proved',
@@ -145,6 +179,9 @@ export function validateVerificationPolicy(policy: unknown): VerificationDiagnos
   }
   if (policy.targets !== undefined) {
     validateTargetsPolicy(policy.targets, diagnostics);
+  }
+  if (policy.e2e !== undefined) {
+    diagnostics.push(...validateE2ESuites(policy.e2e));
   }
   return diagnostics;
 }

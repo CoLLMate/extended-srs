@@ -400,7 +400,7 @@ depends_on:
   development-implementation:       # 開発実装詳細： 開発マイルストーンの管理とデプロイメント設定に特化したスキーマ
   domain-model:                     # ドメインモデル（DDD）： ビジネスドメインの概念モデル
   workflow:                         # ワークフロー設定： Human-Agent 協調ワークフローの設定と意思決定記録
-  verification-policy:              # 検証ポリシー： 必須とする検証の段、モデル検査の検査範囲、対象実装ターゲットを宣言する最小設定
+  verification-policy:              # 検証ポリシー： 必須の検証レーン、モデル検査の範囲、対象実装、任意の E2E スイートの参照を宣言する設定
 ```
 
 
@@ -1833,7 +1833,7 @@ development-implementation（マイルストーン・デプロイ詳細）
 
 ```text
 @srs:
-  verification-policy:  # 検証ポリシー：必須とする検証の段、モデル検査の検査範囲、対象実装ターゲットを宣言する最小設定
+  verification-policy:  # 検証ポリシー：必須の検証レーン、モデル検査の範囲、対象実装、任意の E2E スイートの参照を宣言する設定
     required_lanes:  # 必須検証レーン：性質の区分ごとに必須とする検証の段（例: model-check, lean-spec, lean-impl, mbt, e2e, pbt, mutation）の対応表
       invariant:  # 集約不変条件の必須レーン：集約の不変条件（INV）に対して必須とする検証レーン一覧
         - "string"  #
@@ -1848,6 +1848,13 @@ development-implementation（マイルストーン・デプロイ詳細）
     model_check:  # モデル検査設定：モデル検査で使用する検査範囲（プロファイルと構造化bounds）の定義
       profiles:  # 検査プロファイル：モデル検査の規模・境界設定プロファイル一覧
         - #
+    e2e:  # 手順を記述した E2E の設定：構造化 E2E アダプターが実行するスイートの参照。必須レーンや対象経路は required_lanes と targets で指定する。
+      suites:  # ✅ E2E スイート：受入条件に対応する実行定義の索引と操作・観測辞書の一覧
+        - # 実行定義への参照
+          id: "string"  # ✅ スイート ID：プロジェクト内で一意なスイートの識別子
+          index: "string"  # ✅ 実行定義の索引：仕様ルート相対の JSON ファイル。シナリオと受入条件の対応、定義ファイルと前提の配置を記述する。
+          operations: "string"  # ✅ 操作・観測辞書：使用できる操作と観測を列挙する仕様ルート相対の JSON ファイル
+          ref_prefix: "string"  # 受入条件 ID の接頭辞：索引に ref がないときシナリオ ID の先頭に付ける文字列。省略時は ID をそのまま使用する。
     targets:  # 対象実装ターゲット：MBT・実装証明・E2E等の対象となる実装ターゲットの定義一覧
       - #
         id: "string"  # ✅ ターゲットID：実装ターゲットの一意識別子（例: "app-ts", "app-go"）

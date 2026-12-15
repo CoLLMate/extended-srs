@@ -13,5 +13,6 @@ export {
 } from './formalSrsRefChecks';
 export { analyzeFormalModels } from './formalModels';
 export * from './formalTraceability';
+export * as structuredE2E from './structuredE2E';
 export * from './validators';
 export * from './evaluator';

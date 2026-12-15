@@ -67,7 +67,7 @@ test('stdio server: tool definitions match the snapshot and the SRS root validat
   try {
     await withServer(fx, async (client) => {
       const { tools } = await client.listTools();
-      assert.equal(tools.length, 17);
+      assert.equal(tools.length, 18);
 
       const snapshot = JSON.stringify({ tools }, null, 2) + '\n';
       if (process.env.UPDATE_SNAPSHOT) {

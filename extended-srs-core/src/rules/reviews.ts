@@ -17,6 +17,7 @@ import {
   type ApprovalGate,
   type WorkflowConfig,
   type WorkflowContext,
+  type E2EWorkflowContext,
 } from './workflow';
 
 export type ReviewerRole = 'human' | 'agent';
@@ -41,6 +42,10 @@ export interface ReviewRecord {
   comment?: string;
   reason?: string;
   requested_changes?: string[];
+}
+/** Optional host extension. Old or unrelated records have no E2E snapshot. */
+export interface E2EReviewRecord extends ReviewRecord {
+  e2e_review_hash?: string;
 }
 export interface ReviewSubmission {
   element_id: string;
@@ -92,11 +97,11 @@ export function createReview(
 
 function decideReview(
   srs: any,
-  reviews: readonly ReviewRecord[],
+  reviews: readonly E2EReviewRecord[],
   args: ReviewResolution,
   decision: 'approved' | 'rejected',
   metadata: { actor: string; timestamp: string },
-  context: WorkflowContext = {},
+  context: E2EWorkflowContext = {},
 ) {
   if (
     rejectionNeedsReason(decision, typeof args.reason === 'string' && Boolean(args.reason.trim()))
@@ -119,6 +124,11 @@ function decideReview(
   const config = getWorkflowConfig(srs);
   const gate = selectApprovalGate(config, review.gate_type, review.gate_id);
   if (decision === 'approved') {
+    if (review.e2e_review_hash !== context.e2eReviewHashes?.get(review.element_id)) {
+      throw new SRSRuleError(
+        'Structured E2E review is stale; inspect the scenarios and submit a new review',
+      );
+    }
     if (review.subject === undefined) {
       throw new SRSRuleError('Submission snapshot unavailable; submit a new review');
     }

@@ -1,8 +1,14 @@
 // Copyright (c) 2026 CoLLMate, Inc.
 // SPDX-License-Identifier: Apache-2.0
-import type { ReviewSubmission, ReviewResolution } from 'extended-srs-core/api';
+import type {
+  E2EReviewRecord,
+  E2EWorkflowContext,
+  ReviewSubmission,
+  ReviewResolution,
+} from 'extended-srs-core/api';
 import { core } from '../core.js';
 import { aggregateSRS } from '../io/project.js';
+import { e2eReviewHashes } from './e2eTraceability.js';
 import {
   assertReviewElementId,
   readReviews,
@@ -28,11 +34,24 @@ export async function handleSubmitForReview(projectPath: string, args: ReviewSub
       async (root) => {
         assertReviewElementId(args.element_id);
         const srs = (await aggregateSRS(root)).srs;
-        const record = core.createReview(srs, args, {
+        const record: E2EReviewRecord = core.createReview(srs, args, {
           id: await nextReviewId(root, args.element_id),
           actor: process.env.USER_ID || process.env.USER || 'agent',
           timestamp: new Date().toISOString(),
         });
+        const hash = (await e2eReviewHashes(root, srs, args.element_id))?.get(args.element_id);
+        const consistency = args.consistency_check_result;
+        if (
+          consistency &&
+          typeof consistency === 'object' &&
+          'e2e_review_hash' in consistency &&
+          consistency.e2e_review_hash !== hash
+        ) {
+          throw new Error('Structured E2E changed since inspection; inspect the scenarios again');
+        }
+        if (hash) {
+          record.e2e_review_hash = hash;
+        }
         const reviewId = await writeReview(root, args.element_id, record, true);
         const commitSha = commitFile(
           root,
@@ -72,6 +91,7 @@ export async function handleSubmitForReview(projectPath: string, args: ReviewSub
           element_id: args.element_id,
           gate_type: args.gate_type,
           gate_id: record.gate_id,
+          ...(hash ? { e2e_review_hash: hash } : {}),
           commit_sha: commitSha,
           ...(verificationAttachment ? { verification: verificationAttachment } : {}),
         };
@@ -88,10 +108,15 @@ export async function handleSubmitForReview(projectPath: string, args: ReviewSub
 }
 
 export async function handleGetReviewHistory(projectPath: string, args: { element_id: string }) {
-  return withRuleResult(async () => ({
-    success: true,
-    reviews: core.getReviewHistory(await readReviews(projectPath, args.element_id)),
-  }));
+  return withRuleResult(async () => {
+    const records: E2EReviewRecord[] = await readReviews(projectPath, args.element_id);
+    const hashes = new Map(records.map((record) => [record.review_id, record.e2e_review_hash]));
+    const reviews = core.getReviewHistory(records).map((entry) => {
+      const hash = hashes.get(entry.review_id);
+      return hash ? { ...entry, e2e_review_hash: hash } : entry;
+    });
+    return { success: true, reviews };
+  });
 }
 
 async function resolve(
@@ -126,10 +151,20 @@ async function resolve(
         subject === undefined
           ? reviews
           : reviews.map((r) => (r === original ? { ...r, subject } : r));
-      const resolution = core.resolveReview(srs, submitted, effectiveArgs, decision, {
-        actor: process.env.USER_ID || process.env.USER || args.reviewer_role || 'human',
-        timestamp: new Date().toISOString(),
-      });
+      const hashes =
+        decision === 'approved' ? await e2eReviewHashes(root, srs, args.element_id) : undefined;
+      const context: E2EWorkflowContext = { e2eReviewHashes: hashes };
+      const resolution = core.resolveReview(
+        srs,
+        submitted,
+        effectiveArgs,
+        decision,
+        {
+          actor: process.env.USER_ID || process.env.USER || args.reviewer_role || 'human',
+          timestamp: new Date().toISOString(),
+        },
+        context,
+      );
       // Validate configured status changes before saving approval. Include the
       // candidate decision so core can check all gates and dependency rules.
       const prepared =
