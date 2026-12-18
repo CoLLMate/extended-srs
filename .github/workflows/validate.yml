@@ -6,6 +6,8 @@ on:
     branches:
       - main
   pull_request:
+  merge_group:
+    types: [checks_requested]
 permissions:
   contents: read
 jobs:
@@ -30,6 +32,8 @@ jobs:
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          MERGE_GROUP_BASE_SHA: ${{ github.event.merge_group.base_sha }}
+          MERGE_GROUP_HEAD_SHA: ${{ github.event.merge_group.head_sha }}
         run: |
           if [ -d _dev ]; then
             node _dev/ci/validate-checks.mjs
@@ -48,6 +52,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
@@ -56,11 +62,11 @@ jobs:
       - run: npm ci
       - run: npm run check:style
 
-  check-packages:
+  check-core:
     needs: plan-validate
-    if: needs.plan-validate.outputs.packages == 'run'
+    if: needs.plan-validate.outputs.packages == 'run' || needs.plan-validate.outputs.dev_suites == 'run' || needs.plan-validate.outputs.self_hosting == 'run'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -68,9 +74,52 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: extended-srs-core/package-lock.json
       - run: npm --prefix extended-srs-core ci
-      - run: npm --prefix extended-srs-core run build
-      - run: npm --prefix extended-srs-core run test:coverage
+      - name: Build and test extended-srs-core with coverage
+        if: needs.plan-validate.outputs.packages == 'run'
+        run: npm --prefix extended-srs-core run test:coverage
+      - name: Build extended-srs-core for downstream suites
+        if: needs.plan-validate.outputs.packages != 'run'
+        run: npm --prefix extended-srs-core run build
+      - name: Upload extended-srs-core build artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: extended-srs-core-build
+          path: |
+            extended-srs-core/dist/
+            extended-srs-core/schema/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Upload extended-srs-core coverage report
+        if: always() && needs.plan-validate.outputs.packages == 'run'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-core
+          path: extended-srs-core/coverage/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  check-mcp-server:
+    needs: [plan-validate, check-core]
+    if: needs.plan-validate.outputs.packages == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: mcp-server/package-lock.json
+      - name: Download extended-srs-core build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extended-srs-core-build
+          path: extended-srs-core
       - run: npm --prefix mcp-server ci
       - run: npm --prefix mcp-server run test:coverage
         env:
@@ -86,6 +135,39 @@ jobs:
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: user.useConfigOnly
           GIT_CONFIG_VALUE_0: 'true'
+      - name: Upload mcp-server coverage report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-mcp-server
+          path: mcp-server/coverage/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # Builds extended-srs-core directly from a public-only git archive snapshot so
+  # release-source buildability is verified without prebuilt artifacts or _dev/.
+  check-public-install:
+    needs: plan-validate
+    if: needs.plan-validate.outputs.packages == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            extended-srs-core/package-lock.json
+            adapters/quint/package-lock.json
+            adapters/mbt/package-lock.json
+            adapters/lean/package-lock.json
+            adapters/bdd-e2e/package-lock.json
+            adapters/pbt-mutation/package-lock.json
+            adapters/structured-e2e/package-lock.json
+            adapters/structured-e2e/example-playwright/package-lock.json
       - name: Install and exercise the adapters from public sources only
         shell: bash
         run: |
@@ -105,23 +187,13 @@ jobs:
           npm --prefix "$sample" ci --include=dev
           npm --prefix "$sample" run browser -- --only-shell
           npm --prefix "$sample" test
-      - name: Upload coverage reports
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: coverage
-          path: |
-            extended-srs-core/coverage/
-            mcp-server/coverage/
-          retention-days: 14
-          if-no-files-found: ignore
 
   # Development-only checks; the public copy has no _dev/ and skips them.
-  check-dev-suites:
-    needs: plan-validate
+  check-core-qa:
+    needs: [plan-validate, check-core]
     if: needs.plan-validate.outputs.dev_suites == 'run'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -129,22 +201,91 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
-      - run: npm --prefix extended-srs-core ci
-      - run: npm --prefix extended-srs-core run build
-      - run: npm --prefix mcp-server ci
-      - run: npm --prefix mcp-server run build
+          cache: 'npm'
+          cache-dependency-path: |
+            extended-srs-core/package-lock.json
+            _dev/core-qa/package-lock.json
+      - name: Download extended-srs-core build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extended-srs-core-build
+          path: extended-srs-core
+      - run: npm --prefix extended-srs-core ci --omit=dev
       - run: npm --prefix _dev/core-qa ci
       - run: npm --prefix _dev/core-qa run check
-      - run: npm --prefix _dev/adapters/quint ci
-      - run: npm --prefix _dev/adapters/quint run check
-      - run: npm --prefix _dev/adapters/mbt ci
-      - run: npm --prefix _dev/adapters/mbt run check
-      - run: npm --prefix _dev/adapters/lean ci
-      - run: npm --prefix _dev/adapters/lean run check
-      - run: npm --prefix _dev/adapters/bdd-e2e ci
-      - run: npm --prefix _dev/adapters/bdd-e2e run check
-      - run: npm --prefix _dev/adapters/pbt-mutation ci
-      - run: npm --prefix _dev/adapters/pbt-mutation run check
+
+  check-adapters:
+    needs: [plan-validate, check-core]
+    if: needs.plan-validate.outputs.dev_suites == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: [quint, mbt, lean, bdd-e2e, pbt-mutation]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            extended-srs-core/package-lock.json
+            mcp-server/package-lock.json
+            _dev/adapters/${{ matrix.adapter }}/package-lock.json
+            adapters/${{ matrix.adapter }}/package-lock.json
+      - name: Download extended-srs-core build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extended-srs-core-build
+          path: extended-srs-core
+      - run: npm --prefix extended-srs-core ci --omit=dev
+      - run: npm --prefix mcp-server ci
+      - run: npm --prefix mcp-server run build
+      - run: npm --prefix "_dev/adapters/${{ matrix.adapter }}" ci
+      - run: npm --prefix "_dev/adapters/${{ matrix.adapter }}" run check
+
+  check-dogfood:
+    needs: [plan-validate, check-core]
+    if: needs.plan-validate.outputs.dev_suites == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            extended-srs-core/package-lock.json
+            mcp-server/package-lock.json
+            _dev/adapters/quint/package-lock.json
+            _dev/adapters/mbt/package-lock.json
+            _dev/adapters/lean/package-lock.json
+            _dev/adapters/bdd-e2e/package-lock.json
+            _dev/adapters/pbt-mutation/package-lock.json
+            adapters/quint/package-lock.json
+            adapters/mbt/package-lock.json
+            adapters/lean/package-lock.json
+            adapters/bdd-e2e/package-lock.json
+            adapters/pbt-mutation/package-lock.json
+            _dev/dogfood-order-saga/package-lock.json
+      - name: Download extended-srs-core build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extended-srs-core-build
+          path: extended-srs-core
+      - run: npm --prefix extended-srs-core ci --omit=dev
+      - run: npm --prefix mcp-server ci
+      - run: npm --prefix mcp-server run build
+      - run: |
+          for adapter in quint mbt lean bdd-e2e pbt-mutation; do
+            npm --prefix "_dev/adapters/$adapter" ci
+          done
       - run: npm --prefix _dev/dogfood-order-saga ci
       - run: npm --prefix _dev/dogfood-order-saga run check
         env:
@@ -156,10 +297,10 @@ jobs:
 
   # Development-only self-hosting SRS checks; the public copy has no _dev/ and skips them.
   check-self-hosting:
-    needs: plan-validate
+    needs: [plan-validate, check-core]
     if: needs.plan-validate.outputs.self_hosting == 'run'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -167,11 +308,31 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            extended-srs-core/package-lock.json
+            mcp-server/package-lock.json
+            _dev/core-qa/package-lock.json
+            _dev/adapters/quint/package-lock.json
+            _dev/adapters/mbt/package-lock.json
+            _dev/adapters/lean/package-lock.json
+            _dev/adapters/bdd-e2e/package-lock.json
+            _dev/adapters/pbt-mutation/package-lock.json
+            adapters/quint/package-lock.json
+            adapters/mbt/package-lock.json
+            adapters/lean/package-lock.json
+            adapters/bdd-e2e/package-lock.json
+            adapters/pbt-mutation/package-lock.json
+            _dev/self-hosting/package-lock.json
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.12'
-      - run: npm --prefix extended-srs-core ci
-      - run: npm --prefix extended-srs-core run build
+      - name: Download extended-srs-core build artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: extended-srs-core-build
+          path: extended-srs-core
+      - run: npm --prefix extended-srs-core ci --omit=dev
       - run: npm --prefix _dev/core-qa ci
       - run: npm --prefix mcp-server ci
       - run: npm --prefix mcp-server run build
@@ -190,7 +351,16 @@ jobs:
 
   validate:
     if: always()
-    needs: [plan-validate, check-base, check-packages, check-dev-suites, check-self-hosting]
+    needs:
+      - plan-validate
+      - check-base
+      - check-core
+      - check-mcp-server
+      - check-public-install
+      - check-core-qa
+      - check-adapters
+      - check-dogfood
+      - check-self-hosting
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -201,13 +371,21 @@ jobs:
           PLAN: ${{ needs.plan-validate.result }}
           BASE: ${{ needs.check-base.result }}
           DECISION_PACKAGES: ${{ needs.plan-validate.outputs.packages }}
-          RESULT_PACKAGES: ${{ needs.check-packages.result }}
           DECISION_DEV_SUITES: ${{ needs.plan-validate.outputs.dev_suites }}
-          RESULT_DEV_SUITES: ${{ needs.check-dev-suites.result }}
           DECISION_SELF_HOSTING: ${{ needs.plan-validate.outputs.self_hosting }}
+          RESULT_CORE: ${{ needs.check-core.result }}
+          RESULT_MCP: ${{ needs.check-mcp-server.result }}
+          RESULT_PUBLIC_INSTALL: ${{ needs.check-public-install.result }}
+          RESULT_CORE_QA: ${{ needs.check-core-qa.result }}
+          RESULT_ADAPTERS: ${{ needs.check-adapters.result }}
+          RESULT_DOGFOOD: ${{ needs.check-dogfood.result }}
           RESULT_SELF_HOSTING: ${{ needs.check-self-hosting.result }}
         run: |
-          echo "Mode $MODE · Plan $PLAN · base $BASE · packages $DECISION_PACKAGES/$RESULT_PACKAGES · dev_suites $DECISION_DEV_SUITES/$RESULT_DEV_SUITES · self_hosting $DECISION_SELF_HOSTING/$RESULT_SELF_HOSTING" | tee -a "$GITHUB_STEP_SUMMARY"
+          DECISION_CORE=skip
+          if [[ "$DECISION_PACKAGES" == run || "$DECISION_DEV_SUITES" == run || "$DECISION_SELF_HOSTING" == run ]]; then
+            DECISION_CORE=run
+          fi
+          echo "Mode $MODE · Plan $PLAN · base $BASE · core $DECISION_CORE/$RESULT_CORE · mcp $DECISION_PACKAGES/$RESULT_MCP · public-install $DECISION_PACKAGES/$RESULT_PUBLIC_INSTALL · core-qa $DECISION_DEV_SUITES/$RESULT_CORE_QA · adapters $DECISION_DEV_SUITES/$RESULT_ADAPTERS · dogfood $DECISION_DEV_SUITES/$RESULT_DOGFOOD · self-hosting $DECISION_SELF_HOSTING/$RESULT_SELF_HOSTING" | tee -a "$GITHUB_STEP_SUMMARY"
           if [[ "$PLAN" != success || "$BASE" != success ]]; then
             exit 1
           fi
@@ -222,13 +400,19 @@ jobs:
                 [[ "$decision/$result" == run/success ]] || exit 1
               fi
             elif [[ "$MODE" == dev ]]; then
-              [[ "$decision/$result" == run/success || ( "$GITHUB_EVENT_NAME" == pull_request && "$decision/$result" == skip/skipped ) ]] || exit 1
+              [[ "$decision/$result" == run/success ||
+                 ( "$decision/$result" == skip/skipped &&
+                   ( "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == merge_group ) ) ]] || exit 1
             else
               exit 1
             fi
           }
-          check_lane "$DECISION_PACKAGES" "$RESULT_PACKAGES" false
-          check_lane "$DECISION_DEV_SUITES" "$RESULT_DEV_SUITES" true
+          check_lane "$DECISION_CORE" "$RESULT_CORE" false
+          check_lane "$DECISION_PACKAGES" "$RESULT_MCP" false
+          check_lane "$DECISION_PACKAGES" "$RESULT_PUBLIC_INSTALL" false
+          check_lane "$DECISION_DEV_SUITES" "$RESULT_CORE_QA" true
+          check_lane "$DECISION_DEV_SUITES" "$RESULT_ADAPTERS" true
+          check_lane "$DECISION_DEV_SUITES" "$RESULT_DOGFOOD" true
           check_lane "$DECISION_SELF_HOSTING" "$RESULT_SELF_HOSTING" true
       - if: cancelled()
         run: exit 1

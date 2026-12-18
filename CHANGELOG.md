@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.2.1] - 2026-12-17
+
+### セキュリティ
+
+`extended-srs-core` の開発依存である Vite を 8.3.5 から 8.3.7 に更新しました。Vite の開発サーバーをネットワークに公開した場合に、第三者がリモートからコードを実行できる脆弱性（[CVE-2026-140097](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7)）に対応しています。
+
+ソースから開発・テストする場合は、v1.2.1 に更新後、リポジトリのルートで `npm --prefix extended-srs-core ci` を実行してください。Vite は MCP サーバーの実行時依存に含まれません。既存の SRS や MCP の設定を変更する必要はありません。
+
 ## [v1.2.0] - 2026-12-15
 
 ### 構造化 E2E アダプター
